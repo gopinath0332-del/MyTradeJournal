@@ -197,6 +197,7 @@ export function useMultiYearHeatmap() {
   return {
     // State
     availableYears,
+    allTrades,
     heatmapData,
 
     // Loading states

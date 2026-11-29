@@ -43,15 +43,7 @@
       @month-change="onPieChartMonthChange"
     />
 
-    <MonthlyBreakdown
-      v-if="availableYears.length > 0"
-      :monthly-data="monthlyData"
-      :selected-year="selectedYear"
-      :available-years="availableYears"
-      :is-loading="isLoadingMonthly"
-      :error="monthlyError"
-      :on-retry="retryMonthly"
-    />
+    <YearlyPnLOverview v-if="availableYears.length > 0" />
   </div>
 </template>
 
@@ -59,10 +51,10 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import StatsGrid from './StatsGrid.vue'
 import EquityCurve from './EquityCurve.vue'
-import MonthlyBreakdown from './MonthlyBreakdown.vue'
 import YearSelector from './YearSelector.vue'
 import SymbolPieChart from './SymbolPieChart.vue'
 import TradeCounter from './TradeCounter.vue'
+import YearlyPnLOverview from '../charts/YearlyPnLOverview.vue'
 import { useDashboardStats } from '../../composables/useDashboardStats.ts'
 
 const tradeCounterRef = ref(null)
@@ -70,7 +62,6 @@ const tradeCounterRef = ref(null)
 const {
   // State
   stats,
-  monthlyData,
   selectedYear,
   availableYears,
   currentYearTrades,
@@ -85,20 +76,17 @@ const {
 
   // Loading states
   isLoadingStats,
-  isLoadingMonthly,
   isLoadingEquityCurve,
 
   // Error states
   statsError,
-  monthlyError,
 
   // Methods
   initializeDashboard,
   onYearChange,
   onEquityMonthChange,
   onEquityScopeChange,
-  retryStats,
-  retryMonthly
+  retryStats
 } = useDashboardStats()
 
 // Handle pie chart month change

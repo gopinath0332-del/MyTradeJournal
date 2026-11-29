@@ -244,6 +244,7 @@
         <!-- Monthly Returns Heatmap Tab -->
         <div v-if="activeTab === 'returns'" class="tab-panel">
           <section class="stats-section">
+            <YearlyPnLOverview />
             <MonthlyReturnHeatmap :trades="trades" />
           </section>
         </div>
@@ -291,6 +292,7 @@ import CohortAnalytics from './analytics/CohortAnalytics.vue'
 import EquityDriftAnalytics from './analytics/EquityDriftAnalytics.vue'
 import TradeNotesNLP from './analytics/TradeNotesNLP.vue'
 import MonthlyReturnHeatmap from './charts/MonthlyReturnHeatmap.vue'
+import YearlyPnLOverview from './charts/YearlyPnLOverview.vue'
 import TradeDistributionHeatmap from './analytics/TradeDistributionHeatmap.vue'
 import PsychologyAnalytics from './analytics/PsychologyAnalytics.vue'
 import EquityStressTest from './analytics/EquityStressTest.vue'

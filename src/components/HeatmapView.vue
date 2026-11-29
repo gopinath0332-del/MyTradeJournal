@@ -4,6 +4,12 @@
       <h2>Trading Heatmap</h2>
     </div>
 
+    <YearlyPnLOverview
+      v-if="availableYears.length > 0"
+      :trades="allTrades"
+      :is-loading="isLoadingHeatmap"
+    />
+
     <TradingHeatmap
       v-if="availableYears.length > 0"
       :heatmap-data="heatmapData"
@@ -21,11 +27,13 @@
 <script setup>
 import { onMounted, onUnmounted } from 'vue'
 import TradingHeatmap from './dashboard/TradingHeatmap.vue'
+import YearlyPnLOverview from './charts/YearlyPnLOverview.vue'
 import { useMultiYearHeatmap } from '../composables/useMultiYearHeatmap.js'
 
 const {
   // State
   availableYears,
+  allTrades,
 
   // Heatmap
   heatmapData,

@@ -152,24 +152,28 @@
         </article>
 
         <article class="insight-card weekday-insight">
-          <h4>Recurring Weekday Patterns</h4>
-          <p class="insight-caption">Trailing 12 months · requires 3 or more trading sessions to flag a pattern</p>
+          <h4>Average results by weekday</h4>
+          <p class="insight-caption">
+            Average net P&amp;L per day traded over the past year. A result label needs at least 3 trading days.
+          </p>
           <p v-if="weekdayHistoryError" class="insight-error" role="alert">{{ weekdayHistoryError }}</p>
           <p v-else-if="weekdayHistoryLoading" class="empty-insight">Loading historical weekday data...</p>
           <div v-else-if="!weekdayHistory.length" class="empty-insight">Not enough historical data yet.</div>
           <div v-else class="weekday-list">
             <div v-for="day in weekdayInsights" :key="day.name" class="weekday-row">
               <span class="weekday-name">{{ day.name }}</span>
-              <span class="weekday-sessions">{{ day.sessions }} sessions</span>
+              <span class="weekday-sessions">{{ day.sessions }} trading {{ day.sessions === 1 ? 'day' : 'days' }}</span>
               <span
                 v-if="day.sessions >= 3"
                 class="weekday-badge"
                 :class="day.avgPnL > 0 ? 'profit' : day.avgPnL < 0 ? 'loss' : 'neutral'"
               >
-                {{ day.avgPnL > 0 ? 'Profitable' : day.avgPnL < 0 ? 'Losing' : 'Flat' }}
+                {{ day.avgPnL > 0 ? 'Avg. profit' : day.avgPnL < 0 ? 'Avg. loss' : 'Break-even' }}
               </span>
-              <span v-else class="weekday-badge neutral">Building sample</span>
-              <strong :class="pnlClass(day.avgPnL)">{{ formatSignedCurrency(day.avgPnL) }}<small>/session</small></strong>
+              <span v-else class="weekday-badge neutral">
+                {{ day.sessions ? `Need ${3 - day.sessions} more` : 'No trades yet' }}
+              </span>
+              <strong :class="pnlClass(day.avgPnL)">{{ formatSignedCurrency(day.avgPnL) }}<small>/day</small></strong>
             </div>
           </div>
         </article>

@@ -73,6 +73,7 @@
 
 <script setup>
 import { ref, computed, inject, watch, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '@/utils/logger'
 import { formatToISODate } from '@/utils/dateUtils'
@@ -111,11 +112,15 @@ const uniqueSymbols = ref([])
 const sortKey = ref('entryDate')
 const sortDir = ref('desc')
 const activeTab = ref('closed') // Default to closed trades
+const route = useRoute()
+const routeDate = typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date)
+  ? route.query.date
+  : ''
 
 const filters = ref({
-  dateRange: 'all',
-  startDate: '',
-  endDate: '',
+  dateRange: routeDate ? 'custom' : 'all',
+  startDate: routeDate,
+  endDate: routeDate,
   symbol: 'all',
   type: 'all',
   profitability: 'all'
@@ -153,7 +158,9 @@ const loadTrades = async() => {
     const filterParams = {
       dateRange: filters.value.dateRange,
       startDate: filters.value.startDate,
-      endDate: filters.value.endDate,
+      endDate: /^\d{4}-\d{2}-\d{2}$/.test(filters.value.endDate)
+        ? `${filters.value.endDate}T23:59:59.999Z`
+        : filters.value.endDate,
       symbol: filters.value.symbol,
       type: filters.value.type,
       profitability: filters.value.profitability
@@ -259,7 +266,7 @@ const openTrades = computed(() => {
       const multiplier = trade.type === 'SELL' ? -1 : 1
       const quantity = trade.lots || trade.quantity || 0
       const lotMultiplier = trade.lotMultiplier || 1
-      
+
       const pnlAmount = (livePrice - trade.entryPrice) * quantity * lotMultiplier * multiplier
       const pnlPercentage = ((livePrice - trade.entryPrice) / trade.entryPrice) * 100 * multiplier
 

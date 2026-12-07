@@ -1,4 +1,4 @@
-import { ref, computed, watch, type Ref } from 'vue'
+import { ref, computed, type Ref } from 'vue'
 import { tradeService } from '@/firebase/tradeService'
 import { logger } from '@/utils/logger'
 import type { Trade } from '@/types'
@@ -7,6 +7,9 @@ interface CalendarComposable {
   currentMonth: Ref<number>
   currentYear: Ref<number>
   calendarData: Ref<Trade[]>
+  weekdayHistory: Ref<Trade[]>
+  weekdayHistoryLoading: Ref<boolean>
+  weekdayHistoryError: Ref<string | null>
   isLoading: Ref<boolean>
   error: Ref<string | null>
   initializeCalendar: () => Promise<void>
@@ -23,6 +26,11 @@ export function useCalendar(): CalendarComposable {
   const currentYear = ref<number>(new Date().getFullYear())
   const calendarData = ref<Trade[]>([])
   const tradesCache = ref<Map<string, Trade[]>>(new Map())
+  const weekdayHistory = ref<Trade[]>([])
+  const weekdayHistoryLoading = ref<boolean>(false)
+  const weekdayHistoryError = ref<string | null>(null)
+  const weekdayHistoryCache = ref<Map<string, Trade[]>>(new Map())
+  let loadVersion = 0
 
   // Loading states
   const isLoading = ref<boolean>(false)
@@ -59,7 +67,7 @@ export function useCalendar(): CalendarComposable {
       const trades = await tradeService.getFilteredTrades({
         dateRange: 'custom' as const,
         startDate,
-        endDate,
+        endDate: `${endDate}T23:59:59.999Z`,
         symbol: 'all' as const,
         type: 'all' as const,
         profitability: 'all' as const
@@ -74,20 +82,76 @@ export function useCalendar(): CalendarComposable {
     }
   }
 
-  // Load calendar data for current month
-  const loadCalendarData = async(): Promise<void> => {
-    isLoading.value = true
-    error.value = null
+  const getWeekdayHistory = async(year: number, month: number): Promise<Trade[]> => {
+    const cacheKey = `${year}-${month}`
+    if (weekdayHistoryCache.value.has(cacheKey)) {
+      return weekdayHistoryCache.value.get(cacheKey) || []
+    }
+
+    const rangeEnd = new Date(year, month + 1, 0)
+    const rangeStart = new Date(year, month - 11, 1)
+    const toLocalISO = (date: Date): string => {
+      const monthPart = String(date.getMonth() + 1).padStart(2, '0')
+      const dayPart = String(date.getDate()).padStart(2, '0')
+      return `${date.getFullYear()}-${monthPart}-${dayPart}`
+    }
 
     try {
-      const trades = await getTradesForMonth(currentYear.value, currentMonth.value)
+      const trades = await tradeService.getFilteredTrades({
+        dateRange: 'custom',
+        startDate: toLocalISO(rangeStart),
+        endDate: `${toLocalISO(rangeEnd)}T23:59:59.999Z`,
+        symbol: 'all',
+        type: 'all',
+        profitability: 'all'
+      })
+
+      weekdayHistoryCache.value.set(cacheKey, trades)
+      return trades
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : String(err)
+      logger.error(
+        'Error fetching historical weekday data:',
+        `Year: ${year}, Month: ${month}, Error: ${errorMessage}`
+      )
+      throw new Error('Unable to load historical weekday insights. Please try again.')
+    }
+  }
+
+  // Load calendar data for current month
+  const loadCalendarData = async(): Promise<void> => {
+    const requestVersion = ++loadVersion
+    const year = currentYear.value
+    const month = currentMonth.value
+    isLoading.value = true
+    error.value = null
+    weekdayHistory.value = []
+    weekdayHistoryLoading.value = true
+    weekdayHistoryError.value = null
+
+    try {
+      const trades = await getTradesForMonth(year, month)
+      if (requestVersion !== loadVersion) return
       calendarData.value = trades
     } catch (err) {
+      if (requestVersion !== loadVersion) return
       const errorMessage = err instanceof Error ? err.message : String(err)
       error.value = errorMessage
       calendarData.value = []
     } finally {
-      isLoading.value = false
+      if (requestVersion === loadVersion) isLoading.value = false
+    }
+
+    try {
+      const trades = await getWeekdayHistory(year, month)
+      if (requestVersion !== loadVersion) return
+      weekdayHistory.value = trades
+    } catch (err) {
+      if (requestVersion !== loadVersion) return
+      weekdayHistory.value = []
+      weekdayHistoryError.value = err instanceof Error ? err.message : String(err)
+    } finally {
+      if (requestVersion === loadVersion) weekdayHistoryLoading.value = false
     }
   }
 
@@ -130,6 +194,7 @@ export function useCalendar(): CalendarComposable {
   const retryCalendar = async(): Promise<void> => {
     // Clear cache for current month and reload
     tradesCache.value.delete(currentDateKey.value)
+    weekdayHistoryCache.value.delete(currentDateKey.value)
     await loadCalendarData()
   }
 
@@ -138,16 +203,14 @@ export function useCalendar(): CalendarComposable {
     error.value = null
   }
 
-  // Watch for month/year changes to update data
-  watch([currentMonth, currentYear], () => {
-    loadCalendarData()
-  })
-
   return {
     // State
     currentMonth,
     currentYear,
     calendarData,
+    weekdayHistory,
+    weekdayHistoryLoading,
+    weekdayHistoryError,
 
     // Loading states
     isLoading,

@@ -54,7 +54,7 @@ This document tracks the planned enhancements and future features for the MyTrad
 ### Phase 4 - Advanced Reports and Product Polish
 - [ ] **Trade Explorer**: Display trades in an interactive scatter plot with P&L, R multiple, duration, entry time, size, and confidence dimensions.
 - [ ] **Advanced Report Filters**: Support saved filters, comparison groups, and cross-analysis between two performance dimensions.
-- [ ] **Calendar Insights**: Surface recurring profitable weekdays, losing periods, weekly totals, and links to daily trade details.
+- [x] **Calendar Insights**: Surface recurring profitable weekdays, losing periods, weekly totals, and links to daily trade details.
 - [ ] **Rolling Performance Trends**: Compare recent win rate, average P&L, profit factor, and expectancy against the full history.
 - [ ] **Privacy Mode**: Mask monetary values, prices, balances, and P&L across the interface while preserving chart shapes.
 - [ ] **Named Dashboard Layouts**: Let users hide cards, rearrange widgets, and save or restore named layouts.

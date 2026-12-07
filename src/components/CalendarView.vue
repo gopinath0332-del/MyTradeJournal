@@ -37,6 +37,105 @@
       </div>
     </div>
 
+    <section v-if="!isLoading && !error" class="insights-section" aria-labelledby="insights-title">
+      <h3 id="insights-title">Calendar Insights</h3>
+
+      <div class="insights-grid">
+        <article class="insight-card weekly-insight">
+          <h4>Weekly P&amp;L</h4>
+          <p v-if="weeklyTotals.length === 0" class="empty-insight">No weekly trading activity this month.</p>
+          <div v-else class="weekly-list">
+            <div v-for="week in weeklyTotals" :key="week.label" class="weekly-row">
+              <span>{{ week.label }}</span>
+              <span class="weekly-session-count">{{ week.sessions }} trading day{{ week.sessions !== 1 ? 's' : '' }}</span>
+              <strong :class="pnlClass(week.pnl)">{{ formatSignedCurrency(week.pnl) }}</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="insight-card curve-insight">
+          <h4>Daily P&amp;L Curve</h4>
+          <p class="insight-caption">Cumulative P&amp;L across this month's trading days</p>
+          <div v-if="dailyPnlCurve.length === 0" class="empty-insight">No daily results to chart yet.</div>
+          <svg
+            v-else
+            class="pnl-chart"
+            viewBox="0 0 640 180"
+            role="img"
+            :aria-label="`Cumulative daily P&L chart for ${currentMonthName} ${currentYear}`"
+          >
+            <line
+              x1="20"
+              :y1="curveZeroY"
+              x2="620"
+              :y2="curveZeroY"
+              class="chart-zero-line"
+            />
+            <polyline :points="dailyPnlCurvePoints" class="chart-curve" />
+            <circle
+              v-for="point in dailyPnlCurve"
+              :key="point.date"
+              :cx="point.x"
+              :cy="point.y"
+              r="3"
+              class="chart-point"
+            >
+              <title>{{ formatDate(point.date) }}: {{ formatSignedCurrency(point.dailyPnL) }} daily, {{ formatSignedCurrency(point.cumulativePnL) }} cumulative</title>
+            </circle>
+          </svg>
+          <div v-if="dailyPnlCurve.length > 0" class="chart-axis-labels">
+            <span>{{ formatDate(dailyPnlCurve[0].date) }}</span>
+            <span>{{ formatDate(dailyPnlCurve[dailyPnlCurve.length - 1].date) }}</span>
+          </div>
+        </article>
+
+        <article class="insight-card weekday-insight">
+          <h4>Recurring Weekday Patterns</h4>
+          <p class="insight-caption">Trailing 12 months · requires 3 or more trading sessions to flag a pattern</p>
+          <p v-if="weekdayHistoryError" class="insight-error" role="alert">{{ weekdayHistoryError }}</p>
+          <p v-else-if="weekdayHistoryLoading" class="empty-insight">Loading historical weekday data...</p>
+          <div v-else-if="!weekdayHistory.length" class="empty-insight">Not enough historical data yet.</div>
+          <div v-else class="weekday-list">
+            <div v-for="day in weekdayInsights" :key="day.name" class="weekday-row">
+              <span class="weekday-name">{{ day.name }}</span>
+              <span class="weekday-sessions">{{ day.sessions }} sessions</span>
+              <span
+                v-if="day.sessions >= 3"
+                class="weekday-badge"
+                :class="day.avgPnL > 0 ? 'profit' : day.avgPnL < 0 ? 'loss' : 'neutral'"
+              >
+                {{ day.avgPnL > 0 ? 'Profitable' : day.avgPnL < 0 ? 'Losing' : 'Flat' }}
+              </span>
+              <span v-else class="weekday-badge neutral">Building sample</span>
+              <strong :class="pnlClass(day.avgPnL)">{{ formatSignedCurrency(day.avgPnL) }}<small>/session</small></strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="insight-card intraday-insight">
+          <h4>Intraday Entry-Time Patterns</h4>
+          <p class="insight-caption">P&amp;L grouped by local entry hour</p>
+          <div v-if="intradayPatterns.length === 0" class="empty-insight">
+            No entry timestamps with a time of day are available for this month.
+          </div>
+          <div v-else class="intraday-list">
+            <div v-for="pattern in intradayPatterns" :key="pattern.hour" class="intraday-row">
+              <span class="intraday-hour">{{ formatHour(pattern.hour) }}</span>
+              <span class="intraday-track">
+                <span
+                  class="intraday-bar"
+                  :class="pattern.pnl >= 0 ? 'profit' : 'loss'"
+                  :style="{ width: `${pattern.width}%` }"
+                />
+              </span>
+              <strong :class="pnlClass(pattern.pnl)">{{ formatSignedCurrency(pattern.pnl) }}</strong>
+              <small>{{ pattern.trades }} trade{{ pattern.trades !== 1 ? 's' : '' }}</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <div v-if="isLoading" class="loading-state">
       <p>Loading calendar data...</p>
     </div>
@@ -66,7 +165,12 @@
             'loss-day': day.trades && day.trades.length > 0 && day.totalPnL < 0,
             'neutral-day': day.trades && day.trades.length > 0 && day.totalPnL === 0
           }"
-          @click="day.trades && day.trades.length > 0 ? showTradeDetails(day) : null"
+          :role="day.trades.length > 0 ? 'button' : null"
+          :tabindex="day.trades.length > 0 ? 0 : -1"
+          :aria-label="dayAriaLabel(day)"
+          @click="showTradeDetails(day)"
+          @keydown.enter.prevent="showTradeDetails(day)"
+          @keydown.space.prevent="showTradeDetails(day)"
         >
           <div class="day-number">{{ day.dayNumber }}</div>
 
@@ -115,30 +219,44 @@
             </div>
           </div>
 
+          <div class="day-actions">
+            <button type="button" class="history-link" @click="goToTradeHistory(selectedDay.date)">
+              View these trades in Trade History
+            </button>
+          </div>
+
           <div class="trades-detail-list">
             <div
               v-for="trade in selectedDay.trades"
-              :key="trade.id"
+              :key="trade.id || `${trade.symbol}-${trade.entryDate}`"
               class="trade-detail-item"
               :class="{
-                'profit': trade.pnlAmount > 0,
-                'loss': trade.pnlAmount < 0,
-                'neutral': trade.pnlAmount === 0
+                'profit': getTradePnL(trade) > 0,
+                'loss': getTradePnL(trade) < 0,
+                'neutral': getTradePnL(trade) === 0
               }"
             >
               <div class="trade-main-info">
                 <span class="trade-symbol">{{ trade.symbol }}</span>
-                <span class="trade-type" :class="trade.type.toLowerCase()">{{ trade.type }}</span>
+                <span class="trade-type" :class="getTradeType(trade).toLowerCase()">{{ getTradeType(trade) }}</span>
               </div>
               <div class="trade-prices">
                 <span>Entry: {{ currencySymbol }}{{ formatCurrency(trade.entryPrice) }}</span>
-                <span>Exit: {{ currencySymbol }}{{ formatCurrency(trade.exitPrice) }}</span>
+                <span>Exit: {{ trade.exitPrice ? `${currencySymbol}${formatCurrency(trade.exitPrice)}` : 'Open' }}</span>
               </div>
               <div class="trade-pnl">
-                {{ trade.pnlAmount >= 0 ? '+' : '' }}{{ currencySymbol }}{{ formatCurrency(Math.abs(trade.pnlAmount)) }}
+                {{ formatSignedCurrency(getTradePnL(trade)) }}
+              </div>
+              <div v-if="trade.notes || trade.lessonsLearned || trade.lessons" class="trade-journal-notes">
+                <p v-if="trade.notes"><strong>Trade notes:</strong> {{ trade.notes }}</p>
+                <p v-if="trade.lessonsLearned || trade.lessons"><strong>Lessons:</strong> {{ trade.lessonsLearned || trade.lessons }}</p>
               </div>
             </div>
           </div>
+
+          <p v-if="!selectedDay.trades.some(trade => trade.notes || trade.lessonsLearned || trade.lessons)" class="no-journal-notes">
+            No notes or lessons are attached to this day's trades.
+          </p>
         </div>
       </div>
     </div>
@@ -147,17 +265,22 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useCalendar } from '@/composables/useCalendar'
 import { useProfiles } from '@/composables/useProfiles'
 import { formatToISODate } from '@/utils/dateUtils'
 
 const { currencySymbol } = useProfiles()
+const router = useRouter()
 
 const {
   // State
   currentMonth,
   currentYear,
   calendarData,
+  weekdayHistory,
+  weekdayHistoryLoading,
+  weekdayHistoryError,
 
   // Loading states
   isLoading,
@@ -220,6 +343,105 @@ const winRate = computed(() => {
   return Math.round((winCount.value / totalTrades.value) * 100)
 })
 
+const weeklyTotals = computed(() => {
+  const weeks = []
+  for (let index = 0; index < calendarDays.value.length; index += 7) {
+    const days = calendarDays.value.slice(index, index + 7).filter(day => day.isCurrentMonth)
+    if (!days.length) continue
+
+    const tradingDays = days.filter(day => day.trades.length > 0)
+    const firstDate = new Date(`${days[0].date}T12:00:00`)
+    const lastDate = new Date(`${days[days.length - 1].date}T12:00:00`)
+    weeks.push({
+      label: `${firstDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}–${lastDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`,
+      sessions: tradingDays.length,
+      pnl: tradingDays.reduce((sum, day) => sum + day.totalPnL, 0)
+    })
+  }
+  return weeks
+})
+
+const dailyPnlCurve = computed(() => {
+  const tradingDays = calendarDays.value.filter(day => day.isCurrentMonth && day.trades.length > 0)
+  let cumulativePnL = 0
+  const values = tradingDays.map(day => {
+    cumulativePnL += day.totalPnL
+    return { date: day.date, dailyPnL: day.totalPnL, cumulativePnL }
+  })
+
+  if (!values.length) return []
+
+  const allValues = values.map(point => point.cumulativePnL)
+  const minimum = Math.min(0, ...allValues)
+  const maximum = Math.max(0, ...allValues)
+  const range = maximum - minimum || 1
+  return values.map((point, index) => ({
+    ...point,
+    x: values.length === 1 ? 320 : 20 + (index * 600) / (values.length - 1),
+    y: 12 + ((maximum - point.cumulativePnL) / range) * 136
+  }))
+})
+
+const dailyPnlCurvePoints = computed(() =>
+  dailyPnlCurve.value.map(point => `${point.x},${point.y}`).join(' ')
+)
+
+const curveZeroY = computed(() => {
+  if (!dailyPnlCurve.value.length) return 80
+  const values = dailyPnlCurve.value.map(point => point.cumulativePnL)
+  const minimum = Math.min(0, ...values)
+  const maximum = Math.max(0, ...values)
+  const range = maximum - minimum || 1
+  return 12 + (maximum / range) * 136
+})
+
+const weekdayInsights = computed(() => {
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  const stats = names.map(name => ({ name, dates: new Map() }))
+
+  weekdayHistory.value.forEach(trade => {
+    const date = formatToISODate(trade.entryDate)
+    if (!date) return
+    const weekday = new Date(`${date}T12:00:00`).getDay()
+    const day = stats[weekday]
+    if (!day) return
+    day.dates.set(date, (day.dates.get(date) || 0) + getTradePnL(trade))
+  })
+
+  return stats.map(day => {
+    const sessions = day.dates.size
+    const totalPnL = Array.from(day.dates.values()).reduce((sum, pnl) => sum + pnl, 0)
+    return {
+      name: day.name,
+      sessions,
+      avgPnL: sessions ? totalPnL / sessions : 0
+    }
+  })
+})
+
+const intradayPatterns = computed(() => {
+  const hourlyStats = new Map()
+  calendarData.value.forEach(trade => {
+    const entryDate = String(trade.entryDate || '')
+    if (!/(?:T|\s)\d{2}:\d{2}/.test(entryDate)) return
+
+    const parsedDate = new Date(entryDate)
+    if (Number.isNaN(parsedDate.getTime())) return
+    const hour = parsedDate.getHours()
+    const stats = hourlyStats.get(hour) || { hour, pnl: 0, trades: 0 }
+    stats.pnl += getTradePnL(trade)
+    stats.trades++
+    hourlyStats.set(hour, stats)
+  })
+
+  const patterns = Array.from(hourlyStats.values()).sort((a, b) => a.hour - b.hour)
+  const maxPnL = Math.max(...patterns.map(pattern => Math.abs(pattern.pnl)), 1)
+  return patterns.map(pattern => ({
+    ...pattern,
+    width: Math.max(4, (Math.abs(pattern.pnl) / maxPnL) * 100)
+  }))
+})
+
 // Calendar days with trade data
 const calendarDays = computed(() => {
   const firstDay = new Date(currentYear.value, currentMonth.value, 1)
@@ -240,13 +462,13 @@ const calendarDays = computed(() => {
     const _ly = currentDate.getFullYear()
     const _lm = String(currentDate.getMonth() + 1).padStart(2, '0')
     const _ld = String(currentDate.getDate()).padStart(2, '0')
-    const dateStr = _ly + '-' + _lm + '-' + _ld
+    const dateStr = `${_ly}-${_lm}-${_ld}`
     const dayTrades = calendarData.value.filter(trade => {
       const tradeDate = formatToISODate(trade.entryDate)
       return tradeDate === dateStr
     })
 
-    const totalPnL = dayTrades.reduce((sum, trade) => sum + (trade.pnlAmount || 0), 0)
+    const totalPnL = dayTrades.reduce((sum, trade) => sum + getTradePnL(trade), 0)
 
     days.push({
       date: dateStr,
@@ -268,6 +490,20 @@ const formatCurrency = (amount) => {
   return Math.abs(amount).toLocaleString('en-IN')
 }
 
+const getTradePnL = (trade) => {
+  const pnl = Number(trade.pnlAmount ?? trade.pnl ?? 0)
+  return Number.isFinite(pnl) ? pnl : 0
+}
+
+const formatSignedCurrency = (amount) =>
+  `${amount > 0 ? '+' : amount < 0 ? '−' : ''}${currencySymbol.value}${formatCurrency(amount)}`
+
+const pnlClass = (amount) => amount > 0 ? 'profit' : amount < 0 ? 'loss' : 'neutral'
+
+const formatHour = (hour) => `${String(hour).padStart(2, '0')}:00`
+
+const getTradeType = (trade) => trade.type || trade.tradeType || ''
+
 const formatDate = (dateString) => {
   return new Date(dateString).toLocaleDateString('en-IN', {
     day: 'numeric',
@@ -277,11 +513,23 @@ const formatDate = (dateString) => {
 }
 
 const showTradeDetails = (day) => {
-  selectedDay.value = day
+  if (day.trades.length > 0) selectedDay.value = day
+}
+
+const dayAriaLabel = (day) => {
+  const date = formatDate(day.date)
+  return day.trades.length
+    ? `${date}, ${day.trades.length} trades, ${formatSignedCurrency(day.totalPnL)}`
+    : date
 }
 
 const closeTradeDetails = () => {
   selectedDay.value = null
+}
+
+const goToTradeHistory = (date) => {
+  closeTradeDetails()
+  router.push({ name: 'TradeHistory', query: { date } })
 }
 
 onMounted(() => {
@@ -315,6 +563,214 @@ onMounted(() => {
   margin-bottom: 2rem;
   display: flex;
   justify-content: center;
+}
+
+.insights-section {
+  margin: 0 0 2rem;
+}
+
+.insights-section > h3 {
+  margin: 0 0 1rem;
+  color: #374151;
+  font-size: 1.25rem;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.insight-card {
+  min-width: 0;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.insight-card h4 {
+  margin: 0 0 0.35rem;
+  color: #374151;
+  font-size: 1rem;
+}
+
+.insight-caption {
+  margin: 0 0 0.75rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.empty-insight,
+.insight-error {
+  margin: 0.75rem 0 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.insight-error {
+  color: #b91c1c;
+}
+
+.weekly-list,
+.weekday-list,
+.intraday-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.weekly-row,
+.weekday-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #f3f4f6;
+  font-size: 0.875rem;
+}
+
+.weekly-row:first-child,
+.weekday-row:first-child {
+  border-top: 0;
+}
+
+.weekly-session-count,
+.weekday-sessions {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.weekly-row strong,
+.weekday-row strong,
+.intraday-row strong {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.weekly-row strong.profit,
+.weekday-row strong.profit,
+.intraday-row strong.profit {
+  color: #15803d;
+}
+
+.weekly-row strong.loss,
+.weekday-row strong.loss,
+.intraday-row strong.loss {
+  color: #b91c1c;
+}
+
+.weekly-row strong.neutral,
+.weekday-row strong.neutral,
+.intraday-row strong.neutral {
+  color: #6b7280;
+}
+
+.weekday-row {
+  grid-template-columns: minmax(4.5rem, 0.8fr) auto minmax(7rem, 1fr) auto;
+}
+
+.weekday-name {
+  font-weight: 600;
+}
+
+.weekday-badge {
+  justify-self: start;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.weekday-badge.profit {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.weekday-badge.loss {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.weekday-badge.neutral {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.weekday-row strong small {
+  margin-left: 0.2rem;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.pnl-chart {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  overflow: visible;
+}
+
+.chart-zero-line {
+  stroke: #d1d5db;
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.chart-curve {
+  fill: none;
+  stroke: #2563eb;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.chart-point {
+  fill: #fff;
+  stroke: #2563eb;
+  stroke-width: 2;
+}
+
+.chart-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 0.7rem;
+}
+
+.intraday-row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(2rem, 1fr) auto 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+}
+
+.intraday-hour,
+.intraday-row small {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.intraday-track {
+  height: 0.65rem;
+  overflow: hidden;
+  background: #f3f4f6;
+  border-radius: 999px;
+}
+
+.intraday-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.intraday-bar.profit {
+  background: #22c55e;
+}
+
+.intraday-bar.loss {
+  background: #ef4444;
 }
 
 .total-pnl-card {
@@ -480,6 +936,12 @@ onMounted(() => {
 
 .calendar-day:hover {
   background: #f9fafb;
+}
+
+.calendar-day:focus-visible {
+  z-index: 1;
+  outline: 3px solid #2563eb;
+  outline-offset: -3px;
 }
 
 .calendar-day.other-month {
@@ -744,8 +1206,62 @@ onMounted(() => {
   text-align: right;
 }
 
+.day-actions {
+  margin: -0.5rem 0 1rem;
+  text-align: right;
+}
+
+.history-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2563eb;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.trade-journal-notes {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #e5e7eb;
+  color: #4b5563;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.trade-journal-notes p {
+  margin: 0.35rem 0 0;
+}
+
+.trade-journal-notes p:first-child {
+  margin-top: 0;
+}
+
+.no-journal-notes {
+  margin: 1rem 0 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weekday-row {
+    grid-template-columns: minmax(4rem, 0.8fr) auto minmax(6rem, 1fr) auto;
+    gap: 0.4rem;
+  }
+
+  .weekday-row strong {
+    font-size: 0.7rem;
+  }
+
   .calendar-view {
     padding: 0.25rem;
   }

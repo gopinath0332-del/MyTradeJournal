@@ -294,8 +294,8 @@
             class="extreme-row"
             @click="openDay(bestDay.date)"
           >
-            <span>Best day</span>
-            <strong class="profit">{{ formatSignedCurrency(bestDay.pnl) }}</strong>
+            <span>{{ bestDay.pnl < 0 ? 'Least losing day' : 'Best day' }}</span>
+            <strong :class="pnlClass(bestDay.pnl)">{{ formatSignedCurrency(bestDay.pnl) }}</strong>
             <span class="extreme-date">{{ shortDate(bestDay.date) }} ↗</span>
           </button>
           <button

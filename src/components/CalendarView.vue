@@ -838,8 +838,10 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  max-width: 1540px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 .calendar-header {

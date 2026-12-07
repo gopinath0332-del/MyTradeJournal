@@ -1,4 +1,4 @@
-import { ref, computed, type Ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { tradeService } from '@/firebase/tradeService'
 import { logger } from '@/utils/logger'
 import type { Trade } from '@/types'
@@ -12,12 +12,12 @@ interface CalendarComposable {
   weekdayHistoryError: Ref<string | null>
   isLoading: Ref<boolean>
   error: Ref<string | null>
-  initializeCalendar: () => Promise<void>
-  goToPreviousMonth: () => Promise<void>
-  goToNextMonth: () => Promise<void>
-  retryCalendar: () => Promise<void>
+  initializeCalendar: (_profileId?: string) => Promise<void>
+  goToPreviousMonth: (_profileId?: string) => Promise<void>
+  goToNextMonth: (_profileId?: string) => Promise<void>
+  retryCalendar: (_profileId?: string) => Promise<void>
   clearErrors: () => void
-  loadCalendarData: () => Promise<void>
+  loadCalendarData: (_profileId?: string) => Promise<void>
 }
 
 export function useCalendar(): CalendarComposable {
@@ -38,12 +38,9 @@ export function useCalendar(): CalendarComposable {
   // Error states
   const error = ref<string | null>(null)
 
-  // Computed current date key for caching
-  const currentDateKey = computed(() => `${currentYear.value}-${currentMonth.value}`)
-
   // Get trades for current month (with caching)
-  const getTradesForMonth = async(year: number, month: number): Promise<Trade[]> => {
-    const cacheKey = `${year}-${month}`
+  const getTradesForMonth = async(year: number, month: number, profileId?: string): Promise<Trade[]> => {
+    const cacheKey = `${year}-${month}:${profileId || 'active'}`
     if (tradesCache.value.has(cacheKey)) {
       return tradesCache.value.get(cacheKey) || []
     }
@@ -70,7 +67,8 @@ export function useCalendar(): CalendarComposable {
         endDate: `${endDate}T23:59:59.999Z`,
         symbol: 'all' as const,
         type: 'all' as const,
-        profitability: 'all' as const
+        profitability: 'all' as const,
+        profileId
       })
 
       tradesCache.value.set(cacheKey, trades)
@@ -82,8 +80,8 @@ export function useCalendar(): CalendarComposable {
     }
   }
 
-  const getWeekdayHistory = async(year: number, month: number): Promise<Trade[]> => {
-    const cacheKey = `${year}-${month}`
+  const getWeekdayHistory = async(year: number, month: number, profileId?: string): Promise<Trade[]> => {
+    const cacheKey = `${year}-${month}:${profileId || 'active'}`
     if (weekdayHistoryCache.value.has(cacheKey)) {
       return weekdayHistoryCache.value.get(cacheKey) || []
     }
@@ -103,7 +101,8 @@ export function useCalendar(): CalendarComposable {
         endDate: `${toLocalISO(rangeEnd)}T23:59:59.999Z`,
         symbol: 'all',
         type: 'all',
-        profitability: 'all'
+        profitability: 'all',
+        profileId
       })
 
       weekdayHistoryCache.value.set(cacheKey, trades)
@@ -119,7 +118,7 @@ export function useCalendar(): CalendarComposable {
   }
 
   // Load calendar data for current month
-  const loadCalendarData = async(): Promise<void> => {
+  const loadCalendarData = async(profileId?: string): Promise<void> => {
     const requestVersion = ++loadVersion
     const year = currentYear.value
     const month = currentMonth.value
@@ -130,7 +129,7 @@ export function useCalendar(): CalendarComposable {
     weekdayHistoryError.value = null
 
     try {
-      const trades = await getTradesForMonth(year, month)
+      const trades = await getTradesForMonth(year, month, profileId)
       if (requestVersion !== loadVersion) return
       calendarData.value = trades
     } catch (err) {
@@ -143,7 +142,7 @@ export function useCalendar(): CalendarComposable {
     }
 
     try {
-      const trades = await getWeekdayHistory(year, month)
+      const trades = await getWeekdayHistory(year, month, profileId)
       if (requestVersion !== loadVersion) return
       weekdayHistory.value = trades
     } catch (err) {
@@ -156,24 +155,24 @@ export function useCalendar(): CalendarComposable {
   }
 
   // Navigation methods
-  const goToPreviousMonth = async(): Promise<void> => {
+  const goToPreviousMonth = async(profileId?: string): Promise<void> => {
     if (currentMonth.value === 0) {
       currentMonth.value = 11
       currentYear.value--
     } else {
       currentMonth.value--
     }
-    await loadCalendarData()
+    await loadCalendarData(profileId)
   }
 
-  const goToNextMonth = async(): Promise<void> => {
+  const goToNextMonth = async(profileId?: string): Promise<void> => {
     if (currentMonth.value === 11) {
       currentMonth.value = 0
       currentYear.value++
     } else {
       currentMonth.value++
     }
-    await loadCalendarData()
+    await loadCalendarData(profileId)
   }
 
   // Helper function to get month name
@@ -186,16 +185,17 @@ export function useCalendar(): CalendarComposable {
   }
 
   // Initialize calendar
-  const initializeCalendar = async(): Promise<void> => {
-    await loadCalendarData()
+  const initializeCalendar = async(profileId?: string): Promise<void> => {
+    await loadCalendarData(profileId)
   }
 
   // Retry function
-  const retryCalendar = async(): Promise<void> => {
+  const retryCalendar = async(profileId?: string): Promise<void> => {
     // Clear cache for current month and reload
-    tradesCache.value.delete(currentDateKey.value)
-    weekdayHistoryCache.value.delete(currentDateKey.value)
-    await loadCalendarData()
+    const cacheKey = `${currentYear.value}-${currentMonth.value}:${profileId || 'active'}`
+    tradesCache.value.delete(cacheKey)
+    weekdayHistoryCache.value.delete(cacheKey)
+    await loadCalendarData(profileId)
   }
 
   // Clear errors

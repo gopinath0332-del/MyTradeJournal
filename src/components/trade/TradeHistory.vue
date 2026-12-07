@@ -113,17 +113,29 @@ const sortKey = ref('entryDate')
 const sortDir = ref('desc')
 const activeTab = ref('closed') // Default to closed trades
 const route = useRoute()
+const isValidRouteDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
 const routeDate = typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date)
   ? route.query.date
   : ''
+const routeStartDate = routeDate || (isValidRouteDate(route.query.startDate) ? route.query.startDate : '')
+const routeEndDate = routeDate || (isValidRouteDate(route.query.endDate) ? route.query.endDate : '')
+const routeProfileId = typeof route.query.profileId === 'string' ? route.query.profileId : undefined
+const routeStrategy = typeof route.query.strategy === 'string' && route.query.strategy !== 'all'
+  ? route.query.strategy
+  : undefined
+const routeOutcome = route.query.outcome === 'profit' || route.query.outcome === 'loss' || route.query.outcome === 'breakeven'
+  ? route.query.outcome
+  : undefined
 
 const filters = ref({
-  dateRange: routeDate ? 'custom' : 'all',
-  startDate: routeDate,
-  endDate: routeDate,
-  symbol: 'all',
-  type: 'all',
-  profitability: 'all'
+  dateRange: routeStartDate && routeEndDate ? 'custom' : 'all',
+  startDate: routeStartDate,
+  endDate: routeEndDate,
+  symbol: typeof route.query.symbol === 'string' ? route.query.symbol : 'all',
+  type: route.query.type === 'BUY' || route.query.type === 'SELL' ? route.query.type : 'all',
+  profitability: route.query.profitability === 'profit' || route.query.profitability === 'loss'
+    ? route.query.profitability
+    : 'all'
 })
 
 const { activeProfile } = useProfiles()
@@ -163,7 +175,10 @@ const loadTrades = async() => {
         : filters.value.endDate,
       symbol: filters.value.symbol,
       type: filters.value.type,
-      profitability: filters.value.profitability
+      profitability: filters.value.profitability,
+      profileId: routeProfileId,
+      strategy: routeStrategy,
+      outcome: routeOutcome
     }
 
     // Always load ALL trades without date filter for open trades display
@@ -173,7 +188,9 @@ const loadTrades = async() => {
       endDate: '',
       symbol: filters.value.symbol,
       type: filters.value.type,
-      profitability: 'all' // open trades don't have pnl, profitability filter not relevant
+      profitability: 'all', // open trades don't have pnl, profitability filter not relevant
+      profileId: routeProfileId,
+      strategy: routeStrategy
     }
 
     const [filteredTrades, allTrades] = await Promise.all([

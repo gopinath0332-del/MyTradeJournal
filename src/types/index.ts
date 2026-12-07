@@ -126,7 +126,9 @@ export interface TradeFilters {
   year?: number
   month?: number
   symbol?: string | 'all'
-  strategy?: string
+  profileId?: string | undefined
+  strategy?: string | 'all'
+  outcome?: 'all' | 'profit' | 'loss' | 'breakeven'
   type?: 'BUY' | 'SELL' | 'all' | ''
   profitability?: 'profitable' | 'loss' | 'profit' | 'all' | ''
   startDate?: string

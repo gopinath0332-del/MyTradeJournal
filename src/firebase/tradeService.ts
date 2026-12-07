@@ -80,11 +80,13 @@ export const tradeService = {
   },
 
   // Helper to filter trades by profile on client side
-  async _filterByProfile(trades: Trade[]): Promise<Trade[]> {
-    const profileId = this._getCurrentProfileId()
-    if (!profileId) {
+  async _filterByProfile(trades: Trade[], selectedProfileId?: string): Promise<Trade[]> {
+    if (selectedProfileId === 'all') {
       return trades
     }
+
+    const profileId = selectedProfileId || this._getCurrentProfileId()
+    if (!profileId) return trades
 
     // Get default profile ID for comparison
     const defaultProfileId = await this._getDefaultProfileId()
@@ -417,11 +419,6 @@ export const tradeService = {
         conditions.push(where('symbol', '==', filters.symbol))
       }
 
-      // Apply type filter
-      if (filters.type && filters.type !== 'all') {
-        conditions.push(where('type', '==', filters.type))
-      }
-
       // Build query with conditions
       if (conditions.length > 0) {
         q = query(collection(db, COLLECTION_NAME), ...conditions, orderBy('entryDate', 'desc'))
@@ -436,12 +433,34 @@ export const tradeService = {
       })) as Trade[]
 
       // Apply profile filter first
-      trades = await this._filterByProfile(trades)
+      trades = await this._filterByProfile(trades, filters.profileId)
+
+      if (filters.type && filters.type !== 'all') {
+        trades = trades.filter(trade => {
+          const side = 'type' in trade && typeof trade.type === 'string'
+            ? trade.type
+            : trade.tradeType
+          return side === filters.type
+        })
+      }
+
+      if (filters.strategy && filters.strategy !== 'all') {
+        trades = trades.filter(trade => trade.strategy === filters.strategy)
+      }
+
+      if (filters.outcome && filters.outcome !== 'all') {
+        trades = trades.filter(trade => {
+          const pnl = Number(trade.pnlAmount ?? trade.pnl ?? 0)
+          if (filters.outcome === 'profit') return pnl > 0
+          if (filters.outcome === 'loss') return pnl < 0
+          return pnl === 0
+        })
+      }
 
       // Apply profitability filter on client-side (since we can't easily do complex calculations in Firestore)
       if (filters.profitability && filters.profitability !== 'all') {
         trades = trades.filter(trade => {
-          const pnl = trade.pnlAmount || 0
+          const pnl = Number(trade.pnlAmount ?? trade.pnl ?? 0)
           if (filters.profitability === 'profit') {
             return pnl > 0
           } else if (filters.profitability === 'loss') {

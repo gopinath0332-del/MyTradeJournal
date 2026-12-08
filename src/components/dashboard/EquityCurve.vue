@@ -49,10 +49,9 @@
     </div>
 
     <div v-if="equityData.length > 0" class="chart-container" @mouseleave="hideTooltip">
-      <div class="chart-wrapper">
+      <div ref="chartWrapperRef" class="chart-wrapper">
         <svg
           :viewBox="`0 0 ${chartWidth} ${chartHeight}`"
-          preserveAspectRatio="none"
           class="equity-chart"
           @mousemove="onChartMouseMove"
         >
@@ -63,7 +62,7 @@
               <rect
                 :x="margin.left"
                 :y="margin.top"
-                :width="chartWidth - margin.left - margin.right"
+                :width="Math.max(0, chartWidth - margin.left - margin.right)"
                 :height="Math.max(0, zeroLineY - margin.top)"
               />
             </clipPath>
@@ -73,7 +72,7 @@
               <rect
                 :x="margin.left"
                 :y="zeroLineY"
-                :width="chartWidth - margin.left - margin.right"
+                :width="Math.max(0, chartWidth - margin.left - margin.right)"
                 :height="Math.max(0, chartHeight - margin.bottom - zeroLineY)"
               />
             </clipPath>
@@ -197,8 +196,8 @@
           <rect
             :x="margin.left"
             :y="margin.top"
-            :width="chartWidth - margin.left - margin.right"
-            :height="chartHeight - margin.top - margin.bottom"
+            :width="Math.max(0, chartWidth - margin.left - margin.right)"
+            :height="Math.max(0, chartHeight - margin.top - margin.bottom)"
             fill="transparent"
             class="interaction-overlay"
           />
@@ -245,7 +244,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import EmptyState from '../ui/EmptyState.vue'
 import { useProfiles } from '@/composables/useProfiles'
@@ -299,10 +298,36 @@ const props = defineProps({
 
 const emit = defineEmits(['month-change', 'scope-change'])
 
-// Chart dimensions
-const chartWidth = 950
-const chartHeight = 440
+// Chart dimensions (tracked via ResizeObserver so 1 SVG unit = 1 CSS pixel and text never stretches)
+const chartWrapperRef = ref(null)
+const chartWidth = ref(950)
+const chartHeight = ref(440)
 const margin = { top: 25, right: 30, bottom: 50, left: 75 }
+
+const updateChartSize = (width, height) => {
+  const nextWidth = Math.round(width)
+  const nextHeight = Math.round(height)
+  if (nextWidth > 0) chartWidth.value = nextWidth
+  if (nextHeight > 0) chartHeight.value = nextHeight
+}
+
+watch(
+  chartWrapperRef,
+  (el, _, onCleanup) => {
+    if (!el) return
+    updateChartSize(el.clientWidth, el.clientHeight)
+
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        updateChartSize(entry.contentRect.width, entry.contentRect.height)
+      }
+    })
+    observer.observe(el)
+    onCleanup(() => observer.disconnect())
+  },
+  { immediate: true }
+)
 
 // Hover state
 const hoveredIndex = ref(null)
@@ -389,7 +414,7 @@ const yScale = computed(() => {
 
 // Chart coordinates
 const getX = (index) => {
-  const dataWidth = chartWidth - margin.left - margin.right
+  const dataWidth = Math.max(1, chartWidth.value - margin.left - margin.right)
   if (props.equityData.length <= 1) {
     return margin.left + dataWidth / 2
   }
@@ -398,9 +423,9 @@ const getX = (index) => {
 
 const getY = (pnl) => {
   const { niceMin, niceMax } = yScale.value
-  const dataHeight = chartHeight - margin.top - margin.bottom
+  const dataHeight = Math.max(1, chartHeight.value - margin.top - margin.bottom)
   const range = niceMax - niceMin || 1
-  return chartHeight - margin.bottom - ((pnl - niceMin) / range) * dataHeight
+  return chartHeight.value - margin.bottom - ((pnl - niceMin) / range) * dataHeight
 }
 
 // Zero line Y position (in SVG coordinates)
@@ -538,9 +563,9 @@ const onChartMouseMove = (event) => {
 
   const svg = event.currentTarget
   const rect = svg.getBoundingClientRect()
-  const mouseSvgX = ((event.clientX - rect.left) / rect.width) * chartWidth
+  const mouseSvgX = ((event.clientX - rect.left) / rect.width) * chartWidth.value
 
-  const dataWidth = chartWidth - margin.left - margin.right
+  const dataWidth = Math.max(1, chartWidth.value - margin.left - margin.right)
   const normalizedX = (mouseSvgX - margin.left) / dataWidth
   let index = Math.round(normalizedX * (data.length - 1))
   index = Math.max(0, Math.min(data.length - 1, index))
@@ -551,8 +576,8 @@ const onChartMouseMove = (event) => {
   const container = svg.closest('.chart-container').getBoundingClientRect()
   const pointSvgX = getX(index)
   const pointSvgY = getY(point.cumulativePnL)
-  const pointScreenX = rect.left + (pointSvgX / chartWidth) * rect.width
-  const pointScreenY = rect.top + (pointSvgY / chartHeight) * rect.height
+  const pointScreenX = rect.left + (pointSvgX / chartWidth.value) * rect.width
+  const pointScreenY = rect.top + (pointSvgY / chartHeight.value) * rect.height
 
   tooltip.value = {
     visible: true,

@@ -394,6 +394,8 @@ provide('navigateTo', navigateTo)
 /* App Container with Sidebar Layout */
 .app-container {
   display: flex;
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
   background: #f8f9fa;
 }
@@ -951,6 +953,7 @@ provide('navigateTo', navigateTo)
 /* Main Content Area */
 .main-wrapper {
   flex: 1;
+  min-width: 0;
   margin-left: 280px;
   min-height: 100vh;
   background: #f8f9fa;
@@ -972,6 +975,8 @@ provide('navigateTo', navigateTo)
 }
 
 main {
+  width: 100%;
+  box-sizing: border-box;
   padding: 1.5rem;
   min-height: calc(100vh - 3rem);
 }

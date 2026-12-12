@@ -75,13 +75,13 @@ defineEmits(['cancel'])
 }
 
 .cancel-button {
-  background-color: #f9fafb;
-  color: #374151;
+  background-color: var(--bg-f9fafb);
+  color: var(--fg-374151);
   border: 1px solid var(--border-color);
 }
 
 .cancel-button:hover:not(:disabled) {
-  background-color: #f3f4f6;
+  background-color: var(--bg-f3f4f6);
 }
 
 .submit-button {

@@ -33,7 +33,7 @@ defineProps({
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f3f3;
+  border: 4px solid var(--bd-f3f3f3);
   border-top: 4px solid #42b883;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -45,7 +45,7 @@ defineProps({
 }
 
 .loading-text {
-  color: #666;
+  color: var(--fg-666666);
   font-size: 0.875rem;
   margin: 0;
 }

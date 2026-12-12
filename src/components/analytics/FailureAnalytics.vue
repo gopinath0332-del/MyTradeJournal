@@ -344,7 +344,7 @@ onMounted(async() => {
 <style scoped>
 .failure-analytics {
   padding: 1.5rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 12px;
 }
 
@@ -354,7 +354,7 @@ onMounted(async() => {
 
 .analytics-header h3 {
   margin: 0 0 0.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -367,7 +367,7 @@ onMounted(async() => {
 
 .subtitle {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
@@ -384,12 +384,12 @@ onMounted(async() => {
 
 .empty-state h4 {
   margin: 0 0 0.5rem 0;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .empty-state p {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Summary Cards */
@@ -405,7 +405,7 @@ onMounted(async() => {
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
@@ -422,13 +422,13 @@ onMounted(async() => {
 .card-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   line-height: 1.2;
 }
 
 .card-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-top: 0.25rem;
 }
 
@@ -437,7 +437,7 @@ onMounted(async() => {
 .category-breakdown-section,
 .recent-failures-section,
 .insights-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -449,7 +449,7 @@ onMounted(async() => {
 .recent-failures-section h4,
 .insights-section h4 {
   margin: 0 0 1.25rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -478,17 +478,17 @@ onMounted(async() => {
 .failure-label {
   flex: 1;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .failure-count {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .failure-bar-container {
   height: 12px;
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   border-radius: 6px;
   overflow: hidden;
 }
@@ -503,7 +503,7 @@ onMounted(async() => {
   display: flex;
   justify-content: space-between;
   font-size: 0.8125rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .stat.loss {
@@ -520,7 +520,7 @@ onMounted(async() => {
 
 .category-card {
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border: 2px solid var(--category-color);
   border-radius: 8px;
   text-align: center;
@@ -547,7 +547,7 @@ onMounted(async() => {
 .category-name {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .category-count {
@@ -559,7 +559,7 @@ onMounted(async() => {
 
 .category-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-top: 0.25rem;
 }
 
@@ -579,7 +579,7 @@ onMounted(async() => {
 
 .recent-trade-card {
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
   border-left: 4px solid #ef4444;
 }
@@ -593,13 +593,13 @@ onMounted(async() => {
 
 .trade-symbol {
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
 .trade-date {
   flex: 1;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
@@ -624,7 +624,7 @@ onMounted(async() => {
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.5rem;
-  background: white;
+  background: var(--bg-ffffff);
   border: 1px solid var(--tag-color);
   color: var(--tag-color);
   border-radius: 4px;
@@ -634,7 +634,7 @@ onMounted(async() => {
 
 .trade-notes {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   line-height: 1.4;
   font-style: italic;
 }
@@ -651,7 +651,7 @@ onMounted(async() => {
   align-items: flex-start;
   gap: 0.75rem;
   padding: 1rem;
-  background: #fefce8;
+  background: var(--bg-fefce8);
   border-left: 4px solid #fbbf24;
   border-radius: 6px;
 }
@@ -663,7 +663,7 @@ onMounted(async() => {
 
 .insight-text {
   flex: 1;
-  color: #78350f;
+  color: var(--fg-78350f);
   line-height: 1.5;
 }
 

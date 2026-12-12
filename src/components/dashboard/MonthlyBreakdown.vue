@@ -153,7 +153,7 @@ const _props = defineProps({
 .monthly-breakdown {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid var(--bd-e2e8f0);
 }
 
 .section-header {
@@ -204,8 +204,8 @@ const _props = defineProps({
 }
 
 .monthly-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-ffffff);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 8px;
   padding: 1rem;
   transition: all 0.2s ease;
@@ -219,12 +219,12 @@ const _props = defineProps({
 
 .monthly-card.profitable {
   border-left: 4px solid #00C853;
-  background: linear-gradient(135deg, rgba(0, 200, 83, 0.02) 0%, rgba(255, 255, 255, 1) 100%);
+  background: linear-gradient(135deg, rgba(0, 200, 83, 0.02) 0%, var(--bg-ffffff) 100%);
 }
 
 .monthly-card.loss {
   border-left: 4px solid #D50000;
-  background: linear-gradient(135deg, rgba(213, 0, 0, 0.02) 0%, rgba(255, 255, 255, 1) 100%);
+  background: linear-gradient(135deg, rgba(213, 0, 0, 0.02) 0%, var(--bg-ffffff) 100%);
 }
 
 .monthly-header {
@@ -243,7 +243,7 @@ const _props = defineProps({
 .trade-count {
   font-size: 0.85rem;
   color: var(--text-muted);
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   padding: 0.25rem 0.5rem;
   border-radius: 12px;
 }
@@ -312,7 +312,7 @@ const _props = defineProps({
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   border-radius: 8px;
   position: relative;
 }
@@ -322,14 +322,14 @@ const _props = defineProps({
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   border-radius: 8px;
   position: relative;
 }
 
 .error-card {
-  background: #fff;
-  border: 1px solid #fecaca;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-fecaca);
   border-radius: 8px;
   padding: 2rem;
   text-align: center;
@@ -366,7 +366,7 @@ const _props = defineProps({
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f3f3;
+  border: 4px solid var(--bd-f3f3f3);
   border-top: 4px solid #3498db;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -386,7 +386,7 @@ const _props = defineProps({
   text-align: center;
   padding: 2rem;
   color: var(--text-muted);
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   border-radius: 8px;
   margin-top: 1rem;
 }
@@ -398,7 +398,7 @@ const _props = defineProps({
 .remarks-section {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--bd-e2e8f0);
 }
 
 .remarks-header {
@@ -438,7 +438,7 @@ const _props = defineProps({
 .remark-count {
   font-weight: 600;
   color: var(--text-color);
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   padding: 0.125rem 0.375rem;
   border-radius: 8px;
   font-size: 0.75rem;

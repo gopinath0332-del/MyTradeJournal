@@ -82,7 +82,7 @@ const sizeClass = computed(() => `spinner--${props.size}`)
 }
 
 .loading-message {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
   font-weight: 500;
   margin: 0;
@@ -92,17 +92,5 @@ const sizeClass = computed(() => `spinner--${props.size}`)
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .spinner-circle {
-    border: 3px solid rgba(99, 102, 241, 0.1);
-    border-top: 3px solid #6366f1;
-  }
-
-  .loading-message {
-    color: #9ca3af;
-  }
 }
 </style>

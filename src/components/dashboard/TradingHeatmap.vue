@@ -200,10 +200,10 @@ const hideTooltip = () => {
 .heatmap-section {
   margin: 2rem 0;
   padding: 1.5rem;
-  background: #ffffff;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .heatmap-header {
@@ -216,26 +216,26 @@ const hideTooltip = () => {
 .heatmap-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
 .heatmap-year {
   font-size: 1rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .heatmap-years {
   font-size: 1rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .loading-state, .error-state {
   text-align: center;
   padding: 2rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .error-state {
@@ -269,11 +269,11 @@ const hideTooltip = () => {
 .year-header h4 {
   margin: 0;
   font-size: 1.125rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
   padding: 0.5rem;
-  background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background-color: var(--bg-f9fafb);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 6px;
   display: inline-block;
 }
@@ -304,7 +304,7 @@ const hideTooltip = () => {
 }
 
 .month-label.has-trades {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 600;
 }
 
@@ -341,13 +341,13 @@ const hideTooltip = () => {
 
 /* Base colors */
 .day-cell.no-trade {
-  background-color: #ebedf0;
+  background-color: var(--bg-ebedf0);
 }
 
 /* Profit intensity levels */
 .day-cell.profit.intensity-1 {
   background-color: #c6e48b;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .day-cell.profit.intensity-2 {
@@ -367,13 +367,13 @@ const hideTooltip = () => {
 
 /* Loss intensity levels */
 .day-cell.loss.intensity-1 {
-  background-color: #fecaca;
-  color: #1f2937;
+  background-color: var(--bg-fecaca);
+  color: var(--fg-1f2937);
 }
 
 .day-cell.loss.intensity-2 {
-  background-color: #fca5a5;
-  color: #1f2937;
+  background-color: var(--bg-fca5a5);
+  color: var(--fg-1f2937);
 }
 
 .day-cell.loss.intensity-3 {
@@ -388,8 +388,8 @@ const hideTooltip = () => {
 
 /* Neutral (breakeven) */
 .day-cell.neutral {
-  background-color: #d1d5db;
-  color: #374151;
+  background-color: var(--bg-d1d5db);
+  color: var(--fg-374151);
 }
 
 .trade-indicator {
@@ -410,7 +410,7 @@ const hideTooltip = () => {
   gap: 4px;
   margin-top: 1rem;
   font-size: 11px;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .legend-levels {
@@ -425,7 +425,7 @@ const hideTooltip = () => {
 }
 
 .legend-cell.no-trade {
-  background-color: #ebedf0;
+  background-color: var(--bg-ebedf0);
 }
 
 .legend-cell.intensity-1 {
@@ -444,10 +444,47 @@ const hideTooltip = () => {
   background-color: #196127;
 }
 
+/* Dark theme: scales run from dim to bright so "more" stays more visible */
+:root[data-theme='dark'] .day-cell.profit.intensity-1,
+:root[data-theme='dark'] .legend-cell.intensity-1 {
+  background-color: #0e4429;
+}
+
+:root[data-theme='dark'] .day-cell.profit.intensity-2,
+:root[data-theme='dark'] .legend-cell.intensity-2 {
+  background-color: #006d32;
+}
+
+:root[data-theme='dark'] .day-cell.profit.intensity-3,
+:root[data-theme='dark'] .legend-cell.intensity-3 {
+  background-color: #26a641;
+}
+
+:root[data-theme='dark'] .day-cell.profit.intensity-4,
+:root[data-theme='dark'] .legend-cell.intensity-4 {
+  background-color: #39d353;
+}
+
+:root[data-theme='dark'] .day-cell.loss.intensity-1 {
+  background-color: #4c1d1d;
+}
+
+:root[data-theme='dark'] .day-cell.loss.intensity-2 {
+  background-color: #7f1d1d;
+}
+
+:root[data-theme='dark'] .day-cell.loss.intensity-3 {
+  background-color: #b91c1c;
+}
+
+:root[data-theme='dark'] .day-cell.loss.intensity-4 {
+  background-color: #ef4444;
+}
+
 .legend-label {
   margin: 0 4px;
   font-size: 11px;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Custom Tooltip */
@@ -469,27 +506,27 @@ const hideTooltip = () => {
 
 /* Tooltip colors based on P&L */
 .profit-tooltip {
-  background-color: #dcfce7;
+  background-color: var(--bg-dcfce7);
   border-color: #22c55e;
-  color: #166534;
+  color: var(--fg-166534);
 }
 
 .loss-tooltip {
-  background-color: #fef2f2;
+  background-color: var(--bg-fef2f2);
   border-color: #ef4444;
-  color: #991b1b;
+  color: var(--fg-991b1b);
 }
 
 .neutral-tooltip {
-  background-color: #f3f4f6;
+  background-color: var(--bg-f3f4f6);
   border-color: #6b7280;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .no-trade-tooltip {
-  background-color: #f9fafb;
-  border-color: #d1d5db;
-  color: #6b7280;
+  background-color: var(--bg-f9fafb);
+  border-color: var(--bd-d1d5db);
+  color: var(--fg-6b7280);
 }
 
 .tooltip-content {
@@ -517,7 +554,7 @@ const hideTooltip = () => {
 }
 
 .neutral-text {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .tooltip-trades {

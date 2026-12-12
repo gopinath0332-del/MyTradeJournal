@@ -1,0 +1,102 @@
+/*
+ * Theme tokens.
+ *
+ * The active theme is set as data-theme="light" | "dark" on <html> by the
+ * inline script in index.html (before first paint) and by stores/ui.ts.
+ *
+ * Use these semantic tokens in new code. theme-palette.css holds the
+ * generated per-colour variables that existing components were migrated to.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-canvas: #ffffff;        /* html/body behind everything */
+  --color-bg: #f8f9fa;            /* main content background */
+  --color-surface: #ffffff;       /* cards, panels, modals */
+  --color-surface-muted: #f9fafb; /* inset areas, table headers, hovers */
+  --color-surface-strong: #f3f4f6;
+
+  /* Text */
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #9ca3af;
+
+  /* Lines */
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  /* Form fields */
+  --color-field: #ffffff;
+  --color-field-text: FieldText; /* browser default, as before */
+
+  /* Brand and meaning */
+  --color-accent: #42b883;
+  --color-profit: #10b981;
+  --color-profit-soft: #d1fae5;
+  --color-loss: #ef4444;
+  --color-loss-soft: #fee2e2;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+  --color-info: #3b82f6;
+  --color-info-soft: #dbeafe;
+
+  --color-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Legacy names from style.css, kept for existing components */
+  --primary-color: #42b883;
+  --danger-color: #ef4444;
+  --text-color: #213547;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --bg-light: #f8fafc;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #0f1218;
+  --color-bg: #0f1218;
+  --color-surface: #1a1e28;
+  --color-surface-muted: #1e232f;
+  --color-surface-strong: #232937;
+
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --color-text-subtle: #6b7280;
+
+  --color-border: #2f3746;
+  --color-border-strong: #3e4961;
+
+  --color-field: #161a23;
+  --color-field-text: #e5e7eb;
+
+  --color-accent: #42b883;
+  --color-profit: #34d399;
+  --color-profit-soft: #1c5437;
+  --color-loss: #f87171;
+  --color-loss-soft: #4b1919;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #574b1d;
+  --color-info: #60a5fa;
+  --color-info-soft: #1a304e;
+
+  --color-overlay: rgba(0, 0, 0, 0.65);
+
+  --text-color: #e5e7eb;
+  --text-muted: #9ca3af;
+  --border-color: #2f3746;
+  --bg-light: #1e232f;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/*
+ * Form fields. Components don't set a field background, so without this the
+ * browser's own dark-mode grey shows through. :where() keeps specificity at
+ * zero so any component rule (tinted Buy/Sell selects, read-only fields) wins.
+ */
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset']), select, textarea) {
+  background-color: var(--color-field);
+  color: var(--color-field-text);
+}

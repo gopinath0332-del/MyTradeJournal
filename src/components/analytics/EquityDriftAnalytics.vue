@@ -199,7 +199,7 @@
                   :cy="getChartY(getPointAt(change.changeIndex)?.cumulativePnL || 0)"
                   r="7"
                   :fill="getRegimeColor(change.newRegime)"
-                  stroke="#ffffff"
+                  style="stroke: var(--color-surface)"
                   stroke-width="2.5"
                   class="regime-marker"
                 />
@@ -819,7 +819,7 @@ onMounted(async() => {
 <style scoped>
 .drift-analytics {
   padding: 1.5rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 12px;
 }
 
@@ -829,7 +829,7 @@ onMounted(async() => {
 
 .analytics-header h3 {
   margin: 0 0 0.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -842,14 +842,14 @@ onMounted(async() => {
 
 .subtitle {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
 .empty-state {
   padding: 3rem;
   text-align: center;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 10px;
 }
 
@@ -860,12 +860,12 @@ onMounted(async() => {
 
 .empty-state h4 {
   margin: 0 0 0.5rem 0;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .empty-state p {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Alerts */
@@ -886,17 +886,17 @@ onMounted(async() => {
 }
 
 .alert-card.info {
-  background: #dbeafe;
+  background: var(--bg-dbeafe);
   border-color: #3b82f6;
 }
 
 .alert-card.warning {
-  background: #fef3c7;
+  background: var(--bg-fef3c7);
   border-color: #f59e0b;
 }
 
 .alert-card.critical {
-  background: #fee2e2;
+  background: var(--bg-fee2e2);
   border-color: #ef4444;
 }
 
@@ -910,13 +910,13 @@ onMounted(async() => {
 
 .alert-message {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin-bottom: 0.25rem;
 }
 
 .alert-recommendation {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 /* Status Grid */
@@ -928,7 +928,7 @@ onMounted(async() => {
 }
 
 .status-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 10px;
   padding: 1.25rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -948,7 +948,7 @@ onMounted(async() => {
 
 .status-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
@@ -957,7 +957,7 @@ onMounted(async() => {
 .status-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .status-value.critical {
@@ -980,12 +980,12 @@ onMounted(async() => {
 
 /* Charts */
 .chart-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid #f1f5f9;
+  border: 1px solid var(--bd-f1f5f9);
 }
 
 .chart-header {
@@ -999,7 +999,7 @@ onMounted(async() => {
 
 .chart-header h4 {
   margin: 0;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -1025,28 +1025,28 @@ onMounted(async() => {
 
 /* Grid & Baseline */
 .grid-line {
-  stroke: #f1f5f9;
+  stroke: var(--bd-f1f5f9);
   stroke-width: 1;
 }
 
 .grid-line.is-zero {
-  stroke: #e2e8f0;
+  stroke: var(--bd-e2e8f0);
   stroke-width: 1.5;
 }
 
 .zero-baseline {
-  stroke: #cbd5e1;
+  stroke: var(--bd-cbd5e1);
   stroke-width: 1.5;
 }
 
 /* Dual-zone Equity Area Fills */
 .area-positive {
-  fill: #c6f6d5;
+  fill: var(--bg-c6f6d5);
   opacity: 0.7;
 }
 
 .area-negative {
-  fill: #fecaca;
+  fill: var(--bg-fecaca);
   opacity: 0.75;
 }
 
@@ -1067,13 +1067,13 @@ onMounted(async() => {
 
 /* Beaded Data Points */
 .data-point {
-  stroke: #ffffff;
+  stroke: var(--bd-ffffff);
   stroke-width: 1.5;
   transition: r 0.15s ease, stroke-width 0.15s ease;
 }
 
 .data-point.profit {
-  fill: #16a34a;
+  fill: var(--fg-16a34a);
 }
 
 .data-point.loss {
@@ -1100,7 +1100,7 @@ onMounted(async() => {
 }
 
 .hover-halo {
-  fill: #ffffff;
+  fill: var(--bg-ffffff);
   stroke-width: 3;
   pointer-events: none;
 }
@@ -1200,7 +1200,7 @@ onMounted(async() => {
   height: 10px;
   border-radius: 50%;
   background: #16a34a;
-  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 2.5px #16a34a;
+  box-shadow: 0 0 0 1.5px var(--bd-ffffff), 0 0 0 2.5px #16a34a;
 }
 
 .legend-marker {
@@ -1219,7 +1219,7 @@ onMounted(async() => {
 
 .legend-marker.regime-change {
   background: #f59e0b;
-  border: 2px solid white;
+  border: 2px solid var(--bd-ffffff);
 }
 
 /* CUSUM Charts */
@@ -1230,7 +1230,7 @@ onMounted(async() => {
 }
 
 .cusum-chart {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
   padding: 1rem;
 }
@@ -1238,7 +1238,7 @@ onMounted(async() => {
 .cusum-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
   margin-bottom: 0.5rem;
 }
 
@@ -1252,15 +1252,15 @@ onMounted(async() => {
   justify-content: space-between;
   margin-top: 0.5rem;
   padding: 0.5rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 6px;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Events */
 .events-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -1269,7 +1269,7 @@ onMounted(async() => {
 
 .events-section h4 {
   margin: 0 0 1rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -1286,17 +1286,17 @@ onMounted(async() => {
 }
 
 .event-card.positive {
-  background: #d1fae5;
+  background: var(--bg-d1fae5);
   border-color: #10b981;
 }
 
 .event-card.negative {
-  background: #fee2e2;
+  background: var(--bg-fee2e2);
   border-color: #ef4444;
 }
 
 .event-card.volatility {
-  background: #fef3c7;
+  background: var(--bg-fef3c7);
   border-color: #f59e0b;
 }
 
@@ -1314,7 +1314,7 @@ onMounted(async() => {
 .event-type {
   flex: 1;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 0.875rem;
 }
 
@@ -1343,13 +1343,13 @@ onMounted(async() => {
 
 .event-dates {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 0.5rem;
 }
 
 .event-description {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--fg-374151);
   margin-bottom: 0.5rem;
 }
 
@@ -1357,12 +1357,12 @@ onMounted(async() => {
   display: flex;
   gap: 1rem;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Timeline */
 .regime-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -1371,7 +1371,7 @@ onMounted(async() => {
 
 .regime-section h4 {
   margin: 0 0 1.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -1390,7 +1390,7 @@ onMounted(async() => {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
 }
 
 .timeline-item {
@@ -1406,7 +1406,7 @@ onMounted(async() => {
   border-radius: 50%;
   position: absolute;
   left: -2rem;
-  border: 3px solid white;
+  border: 3px solid var(--bd-ffffff);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -1429,7 +1429,7 @@ onMounted(async() => {
 .timeline-content {
   flex: 1;
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
 }
 
@@ -1442,13 +1442,13 @@ onMounted(async() => {
 
 .timeline-date {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .confidence-badge {
   padding: 0.125rem 0.5rem;
   border-radius: 12px;
-  background: #dbeafe;
+  background: var(--bg-dbeafe);
   color: #1e40af;
   font-size: 0.625rem;
   font-weight: 600;
@@ -1456,7 +1456,7 @@ onMounted(async() => {
 
 .timeline-change {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin-bottom: 0.25rem;
 }
 
@@ -1467,12 +1467,12 @@ onMounted(async() => {
 
 .timeline-metrics {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Stats Summary */
 .stats-summary {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -1480,7 +1480,7 @@ onMounted(async() => {
 
 .stats-summary h4 {
   margin: 0 0 1rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -1492,7 +1492,7 @@ onMounted(async() => {
 
 .summary-item {
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -1501,7 +1501,7 @@ onMounted(async() => {
 
 .summary-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1509,7 +1509,7 @@ onMounted(async() => {
 .summary-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 @media (max-width: 768px) {

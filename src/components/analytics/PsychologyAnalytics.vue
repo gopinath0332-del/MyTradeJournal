@@ -139,10 +139,10 @@ const bottomMindset = computed(() => {
 .psychology-analytics {
   margin: 2rem 0;
   padding: 1.5rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .analytics-header {
@@ -152,14 +152,14 @@ const bottomMindset = computed(() => {
 .analytics-title {
   margin: 0;
   font-size: 1.5rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-weight: 700;
 }
 
 .analytics-subtitle {
   margin: 0.25rem 0 0 0;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .analytics-content {
@@ -169,10 +169,10 @@ const bottomMindset = computed(() => {
 }
 
 .chart-section {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 1.5rem;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .section-header {
@@ -185,13 +185,13 @@ const bottomMindset = computed(() => {
 .section-header h4 {
   margin: 0;
   font-size: 1.125rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
 .section-hint {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-style: italic;
 }
 
@@ -213,7 +213,7 @@ const bottomMindset = computed(() => {
   gap: 1rem;
   padding: 1.25rem;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .metric-icon {
@@ -228,7 +228,7 @@ const bottomMindset = computed(() => {
 .metric-label {
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 600;
   letter-spacing: 0.025em;
 }
@@ -236,21 +236,21 @@ const bottomMindset = computed(() => {
 .metric-value {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .metric-detail {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .metric-card.success {
-  background-color: #f0fdf4;
-  border-color: #bbf7d0;
+  background-color: var(--bg-f0fdf4);
+  border-color: var(--bd-bbf7d0);
 }
 
 .metric-card.danger {
-  background-color: #fef2f2;
-  border-color: #fecaca;
+  background-color: var(--bg-fef2f2);
+  border-color: var(--bd-fecaca);
 }
 </style>

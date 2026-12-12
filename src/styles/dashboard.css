@@ -71,7 +71,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -84,14 +84,14 @@
   justify-content: center;
   align-items: center;
   padding: var(--dashboard-spacing-xl);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   border-radius: var(--dashboard-radius-md);
   position: relative;
 }
 
 .dashboard-error-card {
-  background: #fff;
-  border: 1px solid #fecaca;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-fecaca);
   border-radius: var(--dashboard-radius-md);
   padding: var(--dashboard-spacing-xl);
   text-align: center;
@@ -142,7 +142,7 @@
 
 /* Cards */
 .dashboard-card {
-  background-color: #ffffff;
+  background-color: var(--bg-ffffff);
   border: 1px solid var(--dashboard-gray-200);
   border-radius: var(--dashboard-radius-md);
   padding: var(--dashboard-spacing-md);
@@ -157,12 +157,12 @@
 
 .dashboard-card--profitable {
   border-left: 4px solid var(--dashboard-success);
-  background: linear-gradient(135deg, var(--dashboard-success-light) 0%, rgba(255, 255, 255, 1) 100%);
+  background: linear-gradient(135deg, var(--dashboard-success-light) 0%, var(--bg-ffffff) 100%);
 }
 
 .dashboard-card--loss {
   border-left: 4px solid var(--dashboard-danger);
-  background: linear-gradient(135deg, var(--dashboard-danger-light) 0%, rgba(255, 255, 255, 1) 100%);
+  background: linear-gradient(135deg, var(--dashboard-danger-light) 0%, var(--bg-ffffff) 100%);
 }
 
 /* Typography */
@@ -234,7 +234,7 @@
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--dashboard-gray-200);
   border-radius: var(--dashboard-radius-sm);
-  background: white;
+  background: var(--bg-ffffff);
   color: var(--text-color);
   font-size: var(--dashboard-text-sm);
   cursor: pointer;

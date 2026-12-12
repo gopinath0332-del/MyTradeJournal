@@ -38,9 +38,9 @@ const emit = defineEmits<{
 
 .year-selector select {
   padding: 0.4rem 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 4px;
-  background: white;
+  background: var(--bg-ffffff);
   color: var(--text-color);
   font-size: 0.9rem;
   cursor: pointer;

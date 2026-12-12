@@ -366,7 +366,7 @@ onMounted(async() => {
 <style scoped>
 .cohort-analytics {
   padding: 1.5rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 12px;
 }
 
@@ -376,7 +376,7 @@ onMounted(async() => {
 
 .analytics-header h3 {
   margin: 0 0 0.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -389,14 +389,14 @@ onMounted(async() => {
 
 .subtitle {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
 .empty-state {
   padding: 3rem;
   text-align: center;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 10px;
 }
 
@@ -407,12 +407,12 @@ onMounted(async() => {
 
 .empty-state h4 {
   margin: 0 0 0.5rem 0;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .empty-state p {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Trend Banner */
@@ -427,15 +427,15 @@ onMounted(async() => {
 }
 
 .trend-banner.improving {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
 }
 
 .trend-banner.declining {
-  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
 }
 
 .trend-banner.stable {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  background: linear-gradient(135deg, var(--bg-dbeafe) 0%, var(--bg-bfdbfe) 100%);
 }
 
 .trend-icon {
@@ -448,26 +448,26 @@ onMounted(async() => {
 
 .trend-content h4 {
   margin: 0 0 0.25rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.25rem;
 }
 
 .trend-content p {
   margin: 0;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 0.875rem;
 }
 
 .trend-score {
   text-align: center;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--bg-ffffff-a50);
   border-radius: 8px;
 }
 
 .score-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 0.25rem;
 }
 
@@ -477,7 +477,7 @@ onMounted(async() => {
 }
 
 .score-value.excellent {
-  color: #059669;
+  color: var(--fg-059669);
 }
 
 .score-value.good {
@@ -485,7 +485,7 @@ onMounted(async() => {
 }
 
 .score-value.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .score-value.caution {
@@ -505,7 +505,7 @@ onMounted(async() => {
 }
 
 .period-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -521,13 +521,13 @@ onMounted(async() => {
 
 .period-header h4 {
   margin: 0 0 0.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
 .date-range {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .period-stats {
@@ -542,19 +542,19 @@ onMounted(async() => {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 6px;
 }
 
 .stat-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .stat-value {
   font-size: 1rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .stat-value.positive {
@@ -567,7 +567,7 @@ onMounted(async() => {
 
 /* Insights */
 .insights-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -576,7 +576,7 @@ onMounted(async() => {
 
 .insights-section h4 {
   margin: 0 0 1rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -588,16 +588,16 @@ onMounted(async() => {
 
 .insight-card {
   padding: 1rem;
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  background: linear-gradient(135deg, var(--bg-fef3c7) 0%, var(--bg-fde68a) 100%);
   border-radius: 8px;
   font-size: 0.875rem;
-  color: #78350f;
+  color: var(--fg-78350f);
   font-weight: 500;
 }
 
 /* Metrics Comparison */
 .metrics-comparison {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -606,7 +606,7 @@ onMounted(async() => {
 
 .metrics-comparison > h4 {
   margin: 0 0 1.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -620,7 +620,7 @@ onMounted(async() => {
 
 .metric-category h5 {
   margin: 0 0 1rem 0;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -634,13 +634,13 @@ onMounted(async() => {
 .metric-card {
   padding: 1rem;
   border-radius: 8px;
-  border: 2px solid #e5e7eb;
-  background: #f9fafb;
+  border: 2px solid var(--bd-e5e7eb);
+  background: var(--bg-f9fafb);
 }
 
 .metric-card.high {
   border-color: #f59e0b;
-  background: #fffbeb;
+  background: var(--bg-fffbeb);
 }
 
 .metric-header {
@@ -657,7 +657,7 @@ onMounted(async() => {
 .metric-name {
   flex: 1;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 0.875rem;
 }
 
@@ -670,18 +670,18 @@ onMounted(async() => {
 }
 
 .significance-badge.high {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--bg-fef3c7);
+  color: var(--fg-92400e);
 }
 
 .significance-badge.medium {
-  background: #dbeafe;
+  background: var(--bg-dbeafe);
   color: #1e40af;
 }
 
 .significance-badge.low {
-  background: #e5e7eb;
-  color: #6b7280;
+  background: var(--bg-e5e7eb);
+  color: var(--fg-6b7280);
 }
 
 .metric-values {
@@ -698,12 +698,12 @@ onMounted(async() => {
 }
 
 .value-label {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .value-amount {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .metric-change {
@@ -717,13 +717,13 @@ onMounted(async() => {
 }
 
 .metric-change.improvement {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--bg-d1fae5);
+  color: var(--fg-065f46);
 }
 
 .metric-change.deterioration {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
 }
 
 .change-arrow {
@@ -739,16 +739,16 @@ onMounted(async() => {
 
 .stable-metric-tag {
   padding: 0.5rem 1rem;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-f3f4f6);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 6px;
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 /* Evolution Chart */
 .evolution-chart {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -756,7 +756,7 @@ onMounted(async() => {
 
 .evolution-chart h4 {
   margin: 0 0 1.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.125rem;
 }
 
@@ -776,7 +776,7 @@ onMounted(async() => {
 .bar-label {
   width: 120px;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 0.875rem;
 }
 
@@ -816,7 +816,7 @@ onMounted(async() => {
   gap: 2rem;
   justify-content: center;
   padding-top: 1rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
 }
 
 .legend-item {
@@ -824,7 +824,7 @@ onMounted(async() => {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .legend-color {

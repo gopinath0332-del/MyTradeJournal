@@ -267,7 +267,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .modal-content {
-  background: white;
+  background: var(--bg-ffffff);
   padding: 30px;
   border-radius: 8px;
   max-width: 600px;
@@ -284,7 +284,7 @@ const getFailureModeColor = (modeId: string): string => {
   display: flex;
   justify-content: space-between;
   padding: 10px 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--bd-e2e8f0);
 }
 
 .detail-row:last-child {
@@ -327,7 +327,7 @@ const getFailureModeColor = (modeId: string): string => {
 
 .detail-notes .value {
   white-space: pre-wrap;
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   padding: 15px;
   border-radius: 4px;
   font-weight: normal;
@@ -337,8 +337,8 @@ const getFailureModeColor = (modeId: string): string => {
 .detail-partial-exits {
   margin-top: 20px;
   padding: 16px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-f8fafc);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 8px;
 }
 
@@ -346,7 +346,7 @@ const getFailureModeColor = (modeId: string): string => {
   display: block;
   margin-bottom: 12px;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .partial-exits-table {
@@ -366,31 +366,31 @@ const getFailureModeColor = (modeId: string): string => {
 
 .partial-exit-header {
   font-weight: 600;
-  color: #6b7280;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--fg-6b7280);
+  border-bottom: 1px solid var(--bd-e2e8f0);
   padding-bottom: 8px;
 }
 
 .partial-exit-row {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
-  color: #374151;
+  border: 1px solid var(--bd-e2e8f0);
+  color: var(--fg-374151);
 }
 
 /* Failure Mode Styles */
 .detail-failure-modes {
   margin-top: 20px;
   padding: 20px;
-  background: #fef2f2;
-  border: 2px solid #fecaca;
+  background: var(--bg-fef2f2);
+  border: 2px solid var(--bd-fecaca);
   border-radius: 8px;
 }
 
 .detail-failure-modes .label {
   display: block;
   margin-bottom: 12px;
-  color: #991b1b;
+  color: var(--fg-991b1b);
   font-weight: 600;
   font-size: 1.05rem;
 }
@@ -407,7 +407,7 @@ const getFailureModeColor = (modeId: string): string => {
   align-items: center;
   gap: 4px;
   padding: 6px 12px;
-  background: white;
+  background: var(--bg-ffffff);
   border: 2px solid var(--tag-color);
   color: var(--tag-color);
   border-radius: 6px;
@@ -418,14 +418,14 @@ const getFailureModeColor = (modeId: string): string => {
 .failure-notes-section {
   margin-top: 12px;
   padding: 12px;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 6px;
   border-left: 4px solid #ef4444;
 }
 
 .failure-notes-section .value {
   margin: 0;
-  color: #374151;
+  color: var(--fg-374151);
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -439,7 +439,7 @@ const getFailureModeColor = (modeId: string): string => {
 
 .confidence-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
@@ -457,7 +457,7 @@ const getFailureModeColor = (modeId: string): string => {
   margin-top: 20px;
   width: 100%;
   padding: 10px;
-  background-color: #e2e8f0;
+  background-color: var(--bg-e2e8f0);
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -465,7 +465,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .close-btn:hover {
-  background-color: #cbd5e1;
+  background-color: var(--bg-cbd5e1);
 }
 
 /* Mobile Modal Optimizations */
@@ -483,7 +483,7 @@ const getFailureModeColor = (modeId: string): string => {
     font-size: 1.1rem;
     margin: 0 0 16px 0;
     text-align: center;
-    color: #1e293b;
+    color: var(--fg-1e293b);
   }
 
   .trade-details {
@@ -526,7 +526,7 @@ const getFailureModeColor = (modeId: string): string => {
     font-size: 0.85rem;
     line-height: 1.4;
     border-radius: 6px;
-    background: #f1f5f9;
+    background: var(--bg-f1f5f9);
   }
 
   .close-btn {
@@ -550,7 +550,7 @@ const getFailureModeColor = (modeId: string): string => {
 .mtf-details-section {
   margin-top: 20px;
   padding: 16px;
-  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+  background: linear-gradient(135deg, var(--bg-fff7ed) 0%, var(--bg-fef3c7) 100%);
   border: 2px solid #f59e0b;
   border-radius: 8px;
 }
@@ -559,13 +559,13 @@ const getFailureModeColor = (modeId: string): string => {
   display: flex;
   align-items: center;
   font-weight: 700;
-  color: #92400e;
+  color: var(--fg-92400e);
   margin-bottom: 12px;
   font-size: 1rem;
 }
 
 .mtf-details-section .detail-row {
-  border-bottom-color: #fde68a;
+  border-bottom-color: var(--bd-fde68a);
 }
 
 .value.highlight-blue {
@@ -584,10 +584,10 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .value.funding-type {
-  background: #fef3c7;
+  background: var(--bg-fef3c7);
   padding: 4px 8px;
   border-radius: 4px;
   font-weight: 600;
-  color: #92400e;
+  color: var(--fg-92400e);
 }
 </style>

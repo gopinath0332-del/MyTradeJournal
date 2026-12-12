@@ -71,7 +71,7 @@ const formatValue = (value) => {
 
 <style scoped>
 .horizontal-bar-chart {
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   border-radius: 0.5rem;
   padding: 1rem;
 }
@@ -161,7 +161,7 @@ const formatValue = (value) => {
 
 .item-name {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 0.9rem;
   flex-shrink: 0;
 }
@@ -180,7 +180,7 @@ const formatValue = (value) => {
 
 .item-subtitle {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   white-space: nowrap;
 }
 
@@ -200,7 +200,7 @@ const formatValue = (value) => {
     flex: 1;
     position: relative;
     height: 36px;
-    background: #e5e7eb;
+    background: var(--bg-e5e7eb);
     border-radius: 0.375rem;
     overflow: hidden;
     display: flex;
@@ -276,7 +276,7 @@ const formatValue = (value) => {
 
 .no-data-message {
   text-align: center;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-style: italic;
   padding: 2rem;
 }

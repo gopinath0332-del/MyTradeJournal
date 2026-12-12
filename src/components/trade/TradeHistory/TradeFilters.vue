@@ -137,9 +137,9 @@ const emitFilters = () => {
 .filter-group select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 4px;
-  background-color: white;
+  background-color: var(--bg-ffffff);
   font-size: 16px;
   min-height: 44px;
   -webkit-appearance: none;
@@ -174,7 +174,7 @@ const emitFilters = () => {
 .date-input input[type="date"] {
   width: 100%;
   padding: 6px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--bd-dddddd);
   border-radius: 4px;
   font-size: 14px;
 }

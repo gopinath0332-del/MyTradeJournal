@@ -480,7 +480,7 @@ defineExpose({ open })
 }
 
 .modal-content {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   width: 100%;
   max-width: 900px;
@@ -492,7 +492,7 @@ defineExpose({ open })
 
 .modal-header {
   padding: 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -501,7 +501,7 @@ defineExpose({ open })
 .modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .close-btn {
@@ -525,7 +525,7 @@ defineExpose({ open })
 }
 
 .upload-box {
-  border: 2px dashed #d1d5db;
+  border: 2px dashed var(--bd-d1d5db);
   border-radius: 12px;
   padding: 2.5rem;
   text-align: center;
@@ -537,7 +537,7 @@ defineExpose({ open })
 
 .upload-box:hover {
   border-color: #3b82f6;
-  background: #f0f9ff;
+  background: var(--bg-f0f9ff);
 }
 
 .upload-icon {
@@ -554,22 +554,22 @@ defineExpose({ open })
 }
 
 .summary-card {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   display: flex;
   flex-direction: column;
 }
 
 .summary-card.primary {
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  background: var(--bg-eff6ff);
+  border-color: var(--bd-bfdbfe);
 }
 
 .summary-card .label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -577,14 +577,14 @@ defineExpose({ open })
 .summary-card .value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .global-settings {
-  background: #fdf2f8;
+  background: var(--bg-fdf2f8);
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid #fbcfe8;
+  border: 1px solid var(--bd-fbcfe8);
   margin-bottom: 1.5rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -606,18 +606,18 @@ defineExpose({ open })
 .global-settings label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #9d174d;
+  color: var(--fg-9d174d);
 }
 
 .global-settings select {
   padding: 0.6rem;
-  border: 1px solid #f9a8d4;
+  border: 1px solid var(--bd-f9a8d4);
   border-radius: 6px;
   font-size: 0.9rem;
 }
 
 .table-container {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -629,17 +629,17 @@ table {
 }
 
 th {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 0.75rem 1rem;
   text-align: left;
   font-weight: 600;
-  color: #374151;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--fg-374151);
+  border-bottom: 1px solid var(--bd-e5e7eb);
 }
 
 td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
   vertical-align: middle;
 }
 
@@ -655,18 +655,18 @@ td {
 }
 
 .closure-badge {
-  background: #ede9fe;
+  background: var(--bg-ede9fe);
   color: #5b21b6;
   font-size: 0.6rem;
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   font-weight: 700;
-  border: 1px solid #ddd6fe;
+  border: 1px solid var(--bd-ddd6fe);
 }
 
 .trade-date {
   font-size: 0.7rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-top: 2px;
 }
 
@@ -677,8 +677,8 @@ td {
   font-weight: 600;
 }
 
-.type-badge.buy { background: #dcfce7; color: #166534; }
-.type-badge.sell { background: #fee2e2; color: #991b1b; }
+.type-badge.buy { background: var(--bg-dcfce7); color: var(--fg-166534); }
+.type-badge.sell { background: var(--bg-fee2e2); color: var(--fg-991b1b); }
 
 .row-actions {
   display: flex;
@@ -687,9 +687,9 @@ td {
 }
 
 .btn-edit {
-  background: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  background: var(--bg-f3f4f6);
+  color: var(--fg-374151);
+  border: 1px solid var(--bd-d1d5db);
   padding: 0.4rem 0.8rem;
   border-radius: 4px;
   font-size: 0.75rem;
@@ -707,7 +707,7 @@ td {
 
 .modal-footer {
   padding: 1.5rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -715,8 +715,8 @@ td {
 
 .btn-secondary {
   padding: 0.6rem 1.2rem;
-  border: 1px solid #d1d5db;
-  background: white;
+  border: 1px solid var(--bd-d1d5db);
+  background: var(--bg-ffffff);
   border-radius: 8px;
   cursor: pointer;
   font-weight: 500;
@@ -724,7 +724,7 @@ td {
 
 .btn-secondary.danger {
   color: #dc2626;
-  border-color: #fecaca;
+  border-color: var(--bd-fecaca);
 }
 
 .btn-primary {

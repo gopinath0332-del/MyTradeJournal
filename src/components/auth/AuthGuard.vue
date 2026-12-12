@@ -53,7 +53,7 @@ watch(isAuthenticated, (authenticated) => {
   width: 48px;
   height: 48px;
   border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
+  border-top-color: var(--bd-ffffff);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 1rem;

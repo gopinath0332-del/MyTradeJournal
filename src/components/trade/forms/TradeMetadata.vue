@@ -167,7 +167,7 @@ select:focus, textarea:focus {
   padding: 0.75rem;
   border: 2px dashed var(--border-color);
   border-radius: 0.375rem;
-  background-color: #f9fafb;
+  background-color: var(--bg-f9fafb);
   cursor: pointer;
   transition: border-color 0.2s ease;
 }
@@ -185,7 +185,7 @@ select:focus, textarea:focus {
 .range-input input[type="range"] {
   flex: 1;
   height: 6px;
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
   border-radius: 3px;
   outline: none;
   -webkit-appearance: none;

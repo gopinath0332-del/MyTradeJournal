@@ -185,21 +185,21 @@ const handleSortChange = (event: any) => {
   gap: 10px;
   margin-bottom: 1rem;
   padding: 12px;
-  background-color: #f8fafc;
+  background-color: var(--bg-f8fafc);
   border-radius: 8px;
 }
 
 .mobile-sort-controls label {
   font-weight: 500;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .mobile-sort-controls select {
   flex: 1;
   padding: 8px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 6px;
-  background-color: white;
+  background-color: var(--bg-ffffff);
   font-size: 14px;
 }
 
@@ -226,8 +226,8 @@ const handleSortChange = (event: any) => {
 }
 
 .trade-card {
-  background-color: white;
-  border: 1px solid #e5e7eb;
+  background-color: var(--bg-ffffff);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 12px;
   padding: 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -255,18 +255,18 @@ const handleSortChange = (event: any) => {
   align-items: center;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--bd-f3f4f6);
 }
 
 .trade-symbol {
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .trade-date {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
@@ -285,13 +285,13 @@ const handleSortChange = (event: any) => {
 
 .trade-label {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .trade-value {
   font-size: 14px;
-  color: #111827;
+  color: var(--fg-111827);
   font-weight: 600;
 }
 
@@ -329,13 +329,13 @@ const handleSortChange = (event: any) => {
 }
 
 .view-btn {
-  background-color: #e5e7eb;
-  color: #374151;
+  background-color: var(--bg-e5e7eb);
+  color: var(--fg-374151);
   border: none;
 }
 
 .view-btn:hover {
-  background-color: #d1d5db;
+  background-color: var(--bg-d1d5db);
 }
 
 .view-btn.has-remarks {

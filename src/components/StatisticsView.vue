@@ -502,7 +502,7 @@ onMounted(async() => {
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: 1px solid var(--border-color, var(--bd-e5e7eb));
 }
 
 @media (min-width: 480px) {
@@ -523,7 +523,7 @@ onMounted(async() => {
 .stats-header h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--text-color, #1f2937);
+  color: var(--text-color, var(--fg-1f2937));
   margin: 0;
   line-height: 1.3;
 }
@@ -568,12 +568,12 @@ onMounted(async() => {
 /* Tab Navigation */
 .tab-navigation {
   display: flex;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 0.75rem;
   padding: 0.5rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color, var(--bd-e5e7eb));
   overflow-x: auto;
   gap: 0.5rem;
   -webkit-overflow-scrolling: touch;
@@ -591,7 +591,7 @@ onMounted(async() => {
 }
 
 .tab-navigation::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--bg-cbd5e1);
   border-radius: 2px;
 }
 
@@ -610,7 +610,7 @@ onMounted(async() => {
   cursor: pointer;
   transition: all 0.2s ease;
   font-weight: 500;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, var(--fg-6b7280));
   white-space: nowrap;
   flex-shrink: 0;
   font-size: 0.875rem;
@@ -620,8 +620,8 @@ onMounted(async() => {
 }
 
 .tab-button:hover {
-  background: #f8fafc;
-  color: var(--text-color, #374151);
+  background: var(--bg-f8fafc);
+  color: var(--text-color, var(--fg-374151));
 }
 
 .tab-button.active {
@@ -676,7 +676,7 @@ onMounted(async() => {
 }
 
 .stats-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 0.5rem;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -692,7 +692,7 @@ onMounted(async() => {
   right: 0;
   width: 20px;
   height: 100%;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.8), transparent);
+  background: linear-gradient(to left, var(--bg-ffffff-a80), transparent);
   pointer-events: none;
   z-index: 5;
 }
@@ -707,7 +707,7 @@ onMounted(async() => {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0 0 1.5rem 0;
-  color: var(--text-color, #1f2937);
+  color: var(--text-color, var(--fg-1f2937));
 }
 
 
@@ -719,7 +719,7 @@ onMounted(async() => {
   scroll-behavior: smooth;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border-color, #e5e7eb);
+  border-top: 1px solid var(--border-color, var(--bd-e5e7eb));
 }
 
 /* Responsive visibility classes */
@@ -760,7 +760,7 @@ onMounted(async() => {
 .symbol-table table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 0.5rem;
   overflow: hidden;
 }
@@ -771,7 +771,7 @@ onMounted(async() => {
 .symbol-table td {
   padding: 0.5rem;
   text-align: left;
-  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: 1px solid var(--border-color, var(--bd-e5e7eb));
   font-size: 0.875rem;
   min-width: 80px;
 }
@@ -800,9 +800,9 @@ onMounted(async() => {
 
 .strategy-table th,
 .symbol-table th {
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   font-weight: 600;
-  color: var(--text-color, #1f2937);
+  color: var(--text-color, var(--fg-1f2937));
   position: sticky;
   top: 0;
   z-index: 10;
@@ -896,7 +896,7 @@ onMounted(async() => {
   font-size: 1rem;
   font-weight: 600;
   margin: 0 0 1.5rem 0;
-  color: var(--text-color, #1f2937);
+  color: var(--text-color, var(--fg-1f2937));
 }
 
 @media (min-width: 480px) {
@@ -927,11 +927,11 @@ onMounted(async() => {
 }
 
 .neutral {
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, var(--fg-6b7280));
 }
 
 .excellent {
-  color: #059669;
+  color: var(--fg-059669);
 }
 
 .good {

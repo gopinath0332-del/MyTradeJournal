@@ -48,7 +48,7 @@
               cy="100"
               r="80"
               :fill="symbolData[0].color"
-              stroke="#ffffff"
+              style="stroke: var(--color-surface)"
               stroke-width="2"
               :class="{ 'active': hoveredSegment === 0 }"
               @mouseenter="hoveredSegment = 0"
@@ -379,11 +379,11 @@ const formatCurrency = (amount) => {
 
 <style scoped>
 .symbol-pie-chart {
-  background: #ffffff;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   margin: 2rem 0;
 }
 
@@ -419,13 +419,13 @@ const formatCurrency = (amount) => {
 .chart-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
 .chart-info {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .chart-controls {
@@ -443,17 +443,17 @@ const formatCurrency = (amount) => {
 .month-selector label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--fg-374151);
   white-space: nowrap;
 }
 
 .month-selector select {
-  background: #ffffff;
-  border: 1px solid #d1d5db;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 6px;
   padding: 0.375rem 0.75rem;
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--fg-374151);
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.2s;
   min-width: 120px;
@@ -470,7 +470,7 @@ const formatCurrency = (amount) => {
 }
 
 .total-symbols {
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   font-weight: 500;
@@ -488,7 +488,7 @@ const formatCurrency = (amount) => {
 }
 
 .loader {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 1rem;
 }
 
@@ -500,7 +500,7 @@ const formatCurrency = (amount) => {
 
 .error-message,
 .empty-message {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 1rem;
 }
 
@@ -547,7 +547,7 @@ const formatCurrency = (amount) => {
 }
 
 .pie-chart path {
-  stroke: #ffffff;
+  stroke: var(--bd-ffffff);
   stroke-width: 2;
   cursor: pointer;
   transition: opacity 0.2s;
@@ -567,7 +567,7 @@ const formatCurrency = (amount) => {
   text-align: center;
   pointer-events: none;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   padding: 0.5rem;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -576,7 +576,7 @@ const formatCurrency = (amount) => {
 
 .center-title {
   font-size: 0.75rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -598,7 +598,7 @@ const formatCurrency = (amount) => {
 }
 
 .center-amount.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .chart-legend {
@@ -621,7 +621,7 @@ const formatCurrency = (amount) => {
 
 .legend-item:hover,
 .legend-item.active {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
 }
 
 .legend-color {
@@ -647,14 +647,14 @@ const formatCurrency = (amount) => {
 
 .legend-symbol {
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 0.95rem;
 }
 
 .legend-trades {
   color: #9ca3af;
   font-size: 0.75rem;
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   padding: 0.125rem 0.5rem;
   border-radius: 12px;
   white-space: nowrap;
@@ -685,11 +685,11 @@ const formatCurrency = (amount) => {
 }
 
 .legend-pnl.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .legend-percentage {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.8rem;
   font-weight: 500;
 }

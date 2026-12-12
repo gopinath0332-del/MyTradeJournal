@@ -158,8 +158,8 @@ const getStrategyClass = (strategyName) => {
 }
 
 .strategy-card {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 0.75rem;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -195,19 +195,19 @@ const getStrategyClass = (strategyName) => {
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--bd-f3f4f6);
 }
 
 .strategy-name {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin: 0;
 }
 
 .trade-count {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--bg-f3f4f6);
+  color: var(--fg-6b7280);
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
   font-size: 0.875rem;
@@ -237,20 +237,20 @@ const getStrategyClass = (strategyName) => {
   grid-column: 1 / -1;
   text-align: center;
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 0.5rem;
 }
 
 .metric-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .metric-value {
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .metric-item.primary .metric-value {
@@ -261,13 +261,13 @@ const getStrategyClass = (strategyName) => {
 .win-rate-bar {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--bd-f3f4f6);
 }
 
 .bar-background {
   width: 100%;
   height: 8px;
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 0.5rem;
@@ -281,13 +281,13 @@ const getStrategyClass = (strategyName) => {
 
 .bar-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 /* Performance classes */
 .positive {
-  color: #059669;
+  color: var(--fg-059669);
 }
 
 .negative {
@@ -295,13 +295,13 @@ const getStrategyClass = (strategyName) => {
 }
 
 .neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Win rate classes */
 .win-rate.excellent,
 .bar-fill.excellent {
-  color: #059669;
+  color: var(--fg-059669);
   background-color: #059669;
 }
 
@@ -325,7 +325,7 @@ const getStrategyClass = (strategyName) => {
 
 /* Profit factor classes */
 .excellent {
-  color: #059669;
+  color: var(--fg-059669);
 }
 
 .good {
@@ -342,12 +342,12 @@ const getStrategyClass = (strategyName) => {
 
 .no-data-message {
   text-align: center;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-style: italic;
   padding: 3rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 0.5rem;
-  border: 2px dashed #d1d5db;
+  border: 2px dashed var(--bd-d1d5db);
 }
 
 @media (max-width: 480px) {

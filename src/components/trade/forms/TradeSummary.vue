@@ -104,8 +104,8 @@ const handlePnLAmountChange = (event) => {
 
 <style scoped>
 .trade-summary {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-f8fafc);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 0.5rem;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -147,7 +147,7 @@ const handlePnLAmountChange = (event) => {
 .currency-prefix {
   position: absolute;
   left: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
   z-index: 1;
 }

@@ -198,8 +198,8 @@ watch(() => props.initialConfidence, (newVal) => {
 
 <style scoped>
 .failure-mode-selector {
-  background: #ffffff;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 12px;
   padding: 1.5rem;
   margin: 1rem 0;
@@ -211,7 +211,7 @@ watch(() => props.initialConfidence, (newVal) => {
 
 .failure-mode-header h3 {
   margin: 0 0 0.5rem 0;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.25rem;
   display: flex;
   align-items: center;
@@ -224,7 +224,7 @@ watch(() => props.initialConfidence, (newVal) => {
 
 .subtitle {
   margin: 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
@@ -241,8 +241,8 @@ watch(() => props.initialConfidence, (newVal) => {
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1rem;
-  background: #f9fafb;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-f9fafb);
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -251,7 +251,7 @@ watch(() => props.initialConfidence, (newVal) => {
 }
 
 .category-tab:hover {
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   transform: translateY(-1px);
 }
 
@@ -273,7 +273,7 @@ watch(() => props.initialConfidence, (newVal) => {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   color: var(--category-color);
   border-radius: 10px;
   font-size: 0.75rem;
@@ -281,7 +281,7 @@ watch(() => props.initialConfidence, (newVal) => {
 }
 
 .category-tab.active .category-badge {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-ffffff-a95);
 }
 
 /* Failure Mode Cards */
@@ -294,8 +294,8 @@ watch(() => props.initialConfidence, (newVal) => {
 
 .failure-mode-card {
   padding: 1rem;
-  background: #ffffff;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -336,14 +336,14 @@ watch(() => props.initialConfidence, (newVal) => {
   justify-content: center;
   width: 24px;
   height: 24px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-ffffff-a90);
   color: var(--mode-color);
   border-radius: 50%;
   font-weight: bold;
 }
 
 .failure-mode-card.selected .selected-badge {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-ffffff-a95);
 }
 
 .mode-description {
@@ -359,8 +359,8 @@ watch(() => props.initialConfidence, (newVal) => {
 
 /* Selected Summary */
 .selected-summary {
-  background: #f0fdf4;
-  border: 2px solid #86efac;
+  background: var(--bg-f0fdf4);
+  border: 2px solid var(--bd-86efac);
   border-radius: 8px;
   padding: 1rem;
   margin-bottom: 1.5rem;
@@ -368,7 +368,7 @@ watch(() => props.initialConfidence, (newVal) => {
 
 .selected-summary h4 {
   margin: 0 0 0.75rem 0;
-  color: #166534;
+  color: var(--fg-166534);
   font-size: 1rem;
 }
 
@@ -383,7 +383,7 @@ watch(() => props.initialConfidence, (newVal) => {
   align-items: center;
   gap: 0.375rem;
   padding: 0.5rem 0.75rem;
-  background: white;
+  background: var(--bg-ffffff);
   border: 2px solid var(--tag-color);
   border-radius: 6px;
   font-size: 0.875rem;
@@ -417,14 +417,14 @@ watch(() => props.initialConfidence, (newVal) => {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
 .failure-notes textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.875rem;
@@ -443,7 +443,7 @@ watch(() => props.initialConfidence, (newVal) => {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
@@ -477,7 +477,7 @@ watch(() => props.initialConfidence, (newVal) => {
 
 .confidence-label {
   margin-left: 0.5rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 600;
 }
 

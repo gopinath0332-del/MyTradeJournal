@@ -248,7 +248,7 @@
                 :y1="chartPadding + (chartHeight - 2 * chartPadding) / 4 * (i - 1)"
                 :x2="chartWidth - chartPadding"
                 :y2="chartPadding + (chartHeight - 2 * chartPadding) / 4 * (i - 1)"
-                stroke="#e5e7eb"
+                style="stroke: var(--color-border)"
                 stroke-width="1"
               />
             </g>
@@ -475,7 +475,7 @@ onMounted(() => {
   gap: 0.5rem;
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin: 0 0 0.5rem 0;
 }
 
@@ -484,7 +484,7 @@ onMounted(() => {
 }
 
 .subtitle {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.95rem;
   margin: 0;
 }
@@ -501,12 +501,12 @@ onMounted(() => {
 
 .empty-state h4 {
   font-size: 1.25rem;
-  color: #374151;
+  color: var(--fg-374151);
   margin: 0 0 0.5rem 0;
 }
 
 .empty-state p {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   max-width: 500px;
   margin: 0 auto;
 }
@@ -525,7 +525,7 @@ onMounted(() => {
 }
 
 .metric-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -534,15 +534,15 @@ onMounted(() => {
 }
 
 .metric-card.sentiment.positive {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
 }
 
 .metric-card.sentiment.negative {
-  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
 }
 
 .metric-card.sentiment.neutral {
-  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  background: linear-gradient(135deg, var(--bg-f3f4f6) 0%, var(--bg-e5e7eb) 100%);
 }
 
 .metric-icon {
@@ -555,25 +555,25 @@ onMounted(() => {
 
 .metric-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 0.25rem;
 }
 
 .metric-value {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .metric-info {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-top: 0.25rem;
 }
 
 /* Insights Section */
 .insights-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -582,7 +582,7 @@ onMounted(() => {
 .insights-section h4 {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .insights-grid {
@@ -594,7 +594,7 @@ onMounted(() => {
 .insight-card {
   padding: 1.25rem;
   border-radius: 10px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--bd-e5e7eb);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -604,22 +604,22 @@ onMounted(() => {
 }
 
 .insight-card.warning {
-  background: #fef3c7;
+  background: var(--bg-fef3c7);
   border-color: #fbbf24;
 }
 
 .insight-card.tip {
-  background: #dbeafe;
+  background: var(--bg-dbeafe);
   border-color: #3b82f6;
 }
 
 .insight-card.pattern {
-  background: #e9d5ff;
+  background: var(--bg-e9d5ff);
   border-color: #a855f7;
 }
 
 .insight-card.correlation {
-  background: #d1fae5;
+  background: var(--bg-d1fae5);
   border-color: #10b981;
 }
 
@@ -639,7 +639,7 @@ onMounted(() => {
   font-weight: 700;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--bg-000000-a10);
 }
 
 .insight-card.high .insight-impact {
@@ -650,13 +650,13 @@ onMounted(() => {
 .insight-card h5 {
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin: 0 0 0.5rem 0;
 }
 
 .insight-card p {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--fg-374151);
   margin: 0 0 0.75rem 0;
   line-height: 1.5;
 }
@@ -666,12 +666,12 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Discipline Section */
 .discipline-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -680,7 +680,7 @@ onMounted(() => {
 .discipline-section h4 {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .discipline-grid {
@@ -691,7 +691,7 @@ onMounted(() => {
 
 .discipline-card {
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
 }
 
@@ -704,7 +704,7 @@ onMounted(() => {
 
 .discipline-label {
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .discipline-score {
@@ -730,7 +730,7 @@ onMounted(() => {
 
 .discipline-bar {
   height: 8px;
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -770,19 +770,19 @@ onMounted(() => {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 8px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--bd-e5e7eb);
 }
 
 .stat-item.positive {
   border-color: #10b981;
-  background: #d1fae5;
+  background: var(--bg-d1fae5);
 }
 
 .stat-item.negative {
   border-color: #ef4444;
-  background: #fee2e2;
+  background: var(--bg-fee2e2);
 }
 
 .stat-icon {
@@ -792,18 +792,18 @@ onMounted(() => {
 .stat-label {
   flex: 1;
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .stat-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 /* Emotions Section */
 .emotions-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -812,7 +812,7 @@ onMounted(() => {
 .emotions-section h4 {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .emotions-grid {
@@ -823,8 +823,8 @@ onMounted(() => {
 
 .emotion-card {
   padding: 1.25rem;
-  background: #f9fafb;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-f9fafb);
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 10px;
   transition: transform 0.2s ease;
 }
@@ -848,7 +848,7 @@ onMounted(() => {
 .emotion-name {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .emotion-stats {
@@ -866,26 +866,26 @@ onMounted(() => {
 
 .emotion-stat .stat-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .emotion-stat .stat-value {
   font-size: 1rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .emotion-description {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-style: italic;
   padding-top: 0.75rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
 }
 
 /* Keywords Section */
 .keywords-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -894,7 +894,7 @@ onMounted(() => {
 .keywords-section h4 {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .keywords-cloud {
@@ -903,7 +903,7 @@ onMounted(() => {
   gap: 0.75rem;
   margin-bottom: 2rem;
   padding: 1.5rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
 }
 
@@ -920,33 +920,33 @@ onMounted(() => {
 }
 
 .keyword-tag.high-win {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--bg-d1fae5);
+  color: var(--fg-065f46);
   border: 2px solid #10b981;
 }
 
 .keyword-tag.low-win {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
   border: 2px solid #ef4444;
 }
 
 .keyword-tag.positive-sentiment {
-  background: #dbeafe;
+  background: var(--bg-dbeafe);
   color: #1e40af;
   border: 2px solid #3b82f6;
 }
 
 .keyword-tag.negative-sentiment {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--bg-fef3c7);
+  color: var(--fg-92400e);
   border: 2px solid #f59e0b;
 }
 
 .keyword-tag.neutral {
-  background: #f3f4f6;
-  color: #374151;
-  border: 2px solid #d1d5db;
+  background: var(--bg-f3f4f6);
+  color: var(--fg-374151);
+  border: 2px solid var(--bd-d1d5db);
 }
 
 .keywords-table {
@@ -961,25 +961,25 @@ onMounted(() => {
 .keywords-table th {
   text-align: left;
   padding: 0.75rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   font-weight: 600;
-  color: #374151;
-  border-bottom: 2px solid #e5e7eb;
+  color: var(--fg-374151);
+  border-bottom: 2px solid var(--bd-e5e7eb);
 }
 
 .keywords-table td {
   padding: 0.75rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
 }
 
 .keyword-name {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 /* Sentiment Trend Section */
 .sentiment-trend-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -988,7 +988,7 @@ onMounted(() => {
 .sentiment-trend-section h4 {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .trend-chart {
@@ -1005,7 +1005,7 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
   font-size: 0.875rem;
 }
@@ -1025,7 +1025,7 @@ onMounted(() => {
 }
 
 .neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 /* Mobile Responsive */

@@ -856,7 +856,7 @@ onMounted(() => {
   gap: 1rem;
   margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
 }
 
 .calendar-header h2 {
@@ -864,7 +864,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.55rem;
   margin: 0;
-  color: #242424;
+  color: var(--fg-242424);
   font-size: 1.15rem;
   font-weight: 650;
 }
@@ -875,8 +875,8 @@ onMounted(() => {
   height: 1.55rem;
   place-items: center;
   border-radius: 0.4rem;
-  background: #f1f3f5;
-  color: #555;
+  background: var(--bg-f1f3f5);
+  color: var(--fg-555555);
 }
 
 .calendar-toolbar {
@@ -891,10 +891,10 @@ onMounted(() => {
 .filter-toggle,
 .month-nav-button {
   min-height: 2rem;
-  border: 1px solid #dedede;
+  border: 1px solid var(--bd-dedede);
   border-radius: 0.5rem;
-  background: #fff;
-  color: #262626;
+  background: var(--bg-ffffff);
+  color: var(--fg-262626);
   font: inherit;
 }
 
@@ -907,9 +907,9 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 0.15rem;
-  border: 1px solid #dedede;
+  border: 1px solid var(--bd-dedede);
   border-radius: 0.55rem;
-  background: #f8f8f8;
+  background: var(--bg-f8f8f8);
 }
 
 .range-switch button {
@@ -919,14 +919,14 @@ onMounted(() => {
   border: 0;
   border-radius: 0.35rem;
   background: transparent;
-  color: #444;
+  color: var(--fg-444444);
   font: inherit;
   font-size: 0.75rem;
   cursor: pointer;
 }
 
 .range-switch button.active {
-  background: white;
+  background: var(--bg-ffffff);
   box-shadow: 0 1px 3px #0002;
   font-weight: 650;
 }
@@ -941,7 +941,7 @@ onMounted(() => {
 
 .filter-toggle.active {
   border-color: #9ca3af;
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
 }
 
 .filter-count {
@@ -950,7 +950,7 @@ onMounted(() => {
   height: 1.15rem;
   place-items: center;
   border-radius: 999px;
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
   font-size: 0.7rem;
 }
 
@@ -975,7 +975,7 @@ onMounted(() => {
 
 .current-month {
   min-width: 7.8rem;
-  color: #262626;
+  color: var(--fg-262626);
   font-size: 0.88rem;
   font-weight: 600;
   text-align: center;
@@ -989,16 +989,16 @@ onMounted(() => {
   gap: 0.75rem;
   margin: 0 0 0.75rem;
   padding: 0.85rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--bg-ffffff);
   box-shadow: 0 4px 12px #0000000a;
 }
 
 .filter-field label {
   display: block;
   margin-bottom: 0.3rem;
-  color: #626262;
+  color: var(--fg-626262);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -1007,10 +1007,10 @@ onMounted(() => {
   width: 100%;
   min-height: 2.2rem;
   padding: 0.4rem 0.55rem;
-  border: 1px solid #dedede;
+  border: 1px solid var(--bd-dedede);
   border-radius: 0.45rem;
-  background: #fff;
-  color: #262626;
+  background: var(--bg-ffffff);
+  color: var(--fg-262626);
   font: inherit;
   font-size: 0.8rem;
 }
@@ -1018,10 +1018,10 @@ onMounted(() => {
 .clear-filters {
   min-height: 2.2rem;
   padding: 0.4rem 0.7rem;
-  border: 1px solid #dedede;
+  border: 1px solid var(--bd-dedede);
   border-radius: 0.45rem;
-  background: #fff;
-  color: #444;
+  background: var(--bg-ffffff);
+  color: var(--fg-444444);
   font: inherit;
   font-size: 0.78rem;
   cursor: pointer;
@@ -1035,9 +1035,9 @@ onMounted(() => {
 .calendar-container {
   order: 2;
   overflow: hidden;
-  border: 1px solid #dedede;
+  border: 1px solid var(--bd-dedede);
   border-radius: 0.85rem;
-  background: #fff;
+  background: var(--bg-ffffff);
   box-shadow: 0 2px 6px #0000000c;
 }
 
@@ -1052,8 +1052,8 @@ onMounted(() => {
   min-height: 1.45rem;
   padding: 0.2rem 0.4rem;
   border: 0;
-  background: #fff;
-  color: #6b6b6b;
+  background: var(--bg-ffffff);
+  color: var(--fg-6b6b6b);
   font-size: 0.68rem;
   font-weight: 500;
   text-align: left;
@@ -1073,8 +1073,8 @@ onMounted(() => {
   padding: 0.4rem;
   border: 1px solid transparent;
   border-radius: 0.35rem;
-  background: #f7f7f7;
-  color: #333;
+  background: var(--bg-f7f7f7);
+  color: var(--fg-333333);
   cursor: default;
   transition: filter 0.15s ease;
 }
@@ -1101,22 +1101,22 @@ onMounted(() => {
 }
 
 .calendar-day.profit-day {
-  border-color: #d3ead5;
-  background: #e0f0e0;
+  border-color: var(--bd-d3ead5);
+  background: var(--bg-e0f0e0);
 }
 
 .calendar-day.loss-day {
-  border-color: #f0d7d4;
-  background: #f9e3e0;
+  border-color: var(--bd-f0d7d4);
+  background: var(--bg-f9e3e0);
 }
 
 .calendar-day.neutral-day {
-  border-color: #e5e7eb;
-  background: #f4f4f4;
+  border-color: var(--bd-e5e7eb);
+  background: var(--bg-f4f4f4);
 }
 
 .day-number {
-  color: #666;
+  color: var(--fg-666666);
   font-size: 0.68rem;
   line-height: 1;
 }
@@ -1128,13 +1128,13 @@ onMounted(() => {
 }
 
 .trade-count {
-  color: #595959;
+  color: var(--fg-595959);
   font-size: 0.66rem;
   line-height: 1.15;
 }
 
 .profit {
-  color: #16803c !important;
+  color: var(--fg-16803c) !important;
 }
 
 .loss {
@@ -1142,7 +1142,7 @@ onMounted(() => {
 }
 
 .neutral {
-  color: #555 !important;
+  color: var(--fg-555555) !important;
 }
 
 .week-total {
@@ -1154,7 +1154,7 @@ onMounted(() => {
   gap: 0.2rem;
   padding: 0.35rem;
   border-radius: 0.35rem;
-  background: #fafafa;
+  background: var(--bg-fafafa);
   text-align: right;
 }
 
@@ -1163,7 +1163,7 @@ onMounted(() => {
 }
 
 .week-total span {
-  color: #777;
+  color: var(--fg-777777);
   font-size: 0.63rem;
 }
 
@@ -1173,13 +1173,13 @@ onMounted(() => {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.6rem 0.85rem;
-  border-top: 1px solid #ededed;
-  color: #666;
+  border-top: 1px solid var(--bd-ededed);
+  color: var(--fg-666666);
   font-size: 0.75rem;
 }
 
 .calendar-footer strong {
-  color: #333;
+  color: var(--fg-333333);
   font-size: 0.85rem;
 }
 
@@ -1202,13 +1202,13 @@ onMounted(() => {
 
 .performance-heading h3 {
   margin: 0 0 0.2rem;
-  color: #252525;
+  color: var(--fg-252525);
   font-size: 0.95rem;
 }
 
 .performance-heading p {
   margin: 0;
-  color: #777;
+  color: var(--fg-777777);
   font-size: 0.7rem;
 }
 
@@ -1216,14 +1216,14 @@ onMounted(() => {
   padding: 0.25rem 0;
   border: 0;
   background: transparent;
-  color: #666;
+  color: var(--fg-666666);
   font: inherit;
   font-size: 0.7rem;
   cursor: pointer;
 }
 
 .matching-trades-link:hover {
-  color: #111;
+  color: var(--fg-111111);
 }
 
 .metric-grid {
@@ -1247,9 +1247,9 @@ onMounted(() => {
   flex-direction: column;
   gap: 0.4rem;
   padding: 0.9rem 1rem;
-  border: 1px solid #dedede;
+  border: 1px solid var(--bd-dedede);
   border-radius: 0.8rem;
-  background: #fff;
+  background: var(--bg-ffffff);
   box-shadow: 0 2px 5px #0000000c;
 }
 
@@ -1258,7 +1258,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  color: #656565;
+  color: var(--fg-656565);
   font-size: 0.62rem;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -1272,23 +1272,23 @@ onMounted(() => {
   height: 1rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid #bcbcbc;
+  border: 1px solid var(--bd-bcbcbc);
   border-radius: 50%;
-  color: #777;
+  color: var(--fg-777777);
   font-size: 0.65rem;
   letter-spacing: 0;
   cursor: help;
 }
 
 .metric-value {
-  color: #222;
+  color: var(--fg-222222);
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .metric-note {
-  color: #777;
+  color: var(--fg-777777);
   font-size: 0.68rem;
   line-height: 1.35;
 }
@@ -1308,7 +1308,7 @@ onMounted(() => {
   padding: 0.2rem 0;
   border: 0;
   background: transparent;
-  color: #555;
+  color: var(--fg-555555);
   font: inherit;
   font-size: 0.7rem;
   text-align: left;
@@ -1328,7 +1328,7 @@ onMounted(() => {
 }
 
 .extreme-date {
-  color: #555;
+  color: var(--fg-555555);
   white-space: nowrap;
 }
 
@@ -1343,12 +1343,12 @@ onMounted(() => {
 .additional-insights {
   order: 4;
   margin: 1rem 0 0;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
 }
 
 .additional-insights > summary {
   padding: 0.75rem 0;
-  color: #565656;
+  color: var(--fg-565656);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -1392,7 +1392,7 @@ onMounted(() => {
 
 .insights-section > h3 {
   margin: 0 0 1rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 1.25rem;
 }
 
@@ -1405,28 +1405,28 @@ onMounted(() => {
 .insight-card {
   min-width: 0;
   padding: 1rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .insight-card h4 {
   margin: 0 0 0.35rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 1rem;
 }
 
 .insight-caption {
   margin: 0 0 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.8rem;
 }
 
 .empty-insight,
 .insight-error {
   margin: 0.75rem 0 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
@@ -1448,7 +1448,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 0;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--bd-f3f4f6);
   font-size: 0.875rem;
 }
 
@@ -1459,7 +1459,7 @@ onMounted(() => {
 
 .weekly-session-count,
 .weekday-sessions {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.75rem;
 }
 
@@ -1473,7 +1473,7 @@ onMounted(() => {
 .weekly-row strong.profit,
 .weekday-row strong.profit,
 .intraday-row strong.profit {
-  color: #15803d;
+  color: var(--fg-15803d);
 }
 
 .weekly-row strong.loss,
@@ -1485,7 +1485,7 @@ onMounted(() => {
 .weekly-row strong.neutral,
 .weekday-row strong.neutral,
 .intraday-row strong.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .weekday-row {
@@ -1505,23 +1505,23 @@ onMounted(() => {
 }
 
 .weekday-badge.profit {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--bg-dcfce7);
+  color: var(--fg-166534);
 }
 
 .weekday-badge.loss {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
 }
 
 .weekday-badge.neutral {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--bg-f3f4f6);
+  color: var(--fg-6b7280);
 }
 
 .weekday-row strong small {
   margin-left: 0.2rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 400;
 }
 
@@ -1533,7 +1533,7 @@ onMounted(() => {
 }
 
 .chart-zero-line {
-  stroke: #d1d5db;
+  stroke: var(--bd-d1d5db);
   stroke-dasharray: 4 4;
   stroke-width: 1;
 }
@@ -1547,7 +1547,7 @@ onMounted(() => {
 }
 
 .chart-point {
-  fill: #fff;
+  fill: var(--bg-ffffff);
   stroke: #2563eb;
   stroke-width: 2;
 }
@@ -1555,7 +1555,7 @@ onMounted(() => {
 .chart-axis-labels {
   display: flex;
   justify-content: space-between;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.7rem;
 }
 
@@ -1569,14 +1569,14 @@ onMounted(() => {
 
 .intraday-hour,
 .intraday-row small {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.75rem;
 }
 
 .intraday-track {
   height: 0.65rem;
   overflow: hidden;
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   border-radius: 999px;
 }
 
@@ -1595,11 +1595,11 @@ onMounted(() => {
 }
 
 .total-pnl-card {
-  background: #ffffff;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   text-align: center;
   min-width: 280px;
 }
@@ -1607,7 +1607,7 @@ onMounted(() => {
 .total-pnl-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1628,7 +1628,7 @@ onMounted(() => {
 }
 
 .total-pnl-amount.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .monthly-stats {
@@ -1636,7 +1636,7 @@ onMounted(() => {
   justify-content: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   flex-wrap: wrap;
 }
 
@@ -1647,26 +1647,26 @@ onMounted(() => {
 }
 
 .stat-item {
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   font-weight: 500;
 }
 
 .stat-item.win {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--bg-d1fae5);
+  color: var(--fg-065f46);
 }
 
 .stat-item.loss {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
 }
 
 .calendar-header h2 {
   margin: 0;
   font-size: 1.5rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
@@ -1678,15 +1678,15 @@ onMounted(() => {
 
 .nav-button {
   padding: 0.5rem 1rem;
-  background: #f3f4f6;
-  border: 1px solid #d1d5db;
+  background: var(--bg-f3f4f6);
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .nav-button:hover:not(:disabled) {
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
 }
 
 .nav-button:disabled {
@@ -1697,7 +1697,7 @@ onMounted(() => {
 .current-month {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
   min-width: 200px;
   text-align: center;
 }
@@ -1705,7 +1705,7 @@ onMounted(() => {
 .loading-state, .error-state {
   text-align: center;
   padding: 3rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .retry-button {
@@ -1719,10 +1719,10 @@ onMounted(() => {
 }
 
 .calendar-container {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   overflow: hidden;
 }
 
@@ -1732,18 +1732,18 @@ onMounted(() => {
 }
 
 .day-header {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 0.75rem;
   text-align: center;
   font-weight: 600;
-  color: #6b7280;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--fg-6b7280);
+  border-bottom: 1px solid var(--bd-e5e7eb);
   font-size: 0.875rem;
 }
 
 .calendar-day {
-  border-right: 1px solid #e5e7eb;
-  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid var(--bd-e5e7eb);
+  border-bottom: 1px solid var(--bd-e5e7eb);
   min-height: 90px;
   padding: 0.375rem;
   position: relative;
@@ -1756,7 +1756,7 @@ onMounted(() => {
 }
 
 .calendar-day:hover {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
 }
 
 .calendar-day:focus-visible {
@@ -1766,18 +1766,18 @@ onMounted(() => {
 }
 
 .calendar-day.other-month {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   color: #9ca3af;
 }
 
 .calendar-day.today {
-  background: #eff6ff;
+  background: var(--bg-eff6ff);
   border: 2px solid #3b82f6;
 }
 
 .calendar-day.has-trades {
   cursor: pointer;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
 }
 
 .calendar-day.has-trades:hover {
@@ -1786,30 +1786,30 @@ onMounted(() => {
 }
 
 .calendar-day.profit-day {
-  background: #f0fdf4;
+  background: var(--bg-f0fdf4);
   border: 1px solid #22c55e;
 }
 
 .calendar-day.profit-day:hover {
-  background: #dcfce7;
+  background: var(--bg-dcfce7);
 }
 
 .calendar-day.loss-day {
-  background: #fef2f2;
+  background: var(--bg-fef2f2);
   border: 1px solid #ef4444;
 }
 
 .calendar-day.loss-day:hover {
-  background: #fee2e2;
+  background: var(--bg-fee2e2);
 }
 
 .calendar-day.neutral-day {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border: 1px solid #9ca3af;
 }
 
 .calendar-day.neutral-day:hover {
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
 }
 
 .day-number {
@@ -1824,7 +1824,7 @@ onMounted(() => {
 }
 
 .trade-count {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 0.125rem;
   line-height: 1.2;
   font-size: 0.75rem;
@@ -1837,7 +1837,7 @@ onMounted(() => {
 }
 
 .daily-pnl.profit {
-  color: #15803d;
+  color: var(--fg-15803d);
   /* background: rgba(34, 197, 94, 0.1); */
   padding: 0.125rem 0.25rem;
   border-radius: 4px;
@@ -1851,7 +1851,7 @@ onMounted(() => {
 }
 
 .daily-pnl.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   background: rgba(107, 114, 128, 0.1);
   padding: 0.125rem 0.25rem;
   border-radius: 4px;
@@ -1875,7 +1875,7 @@ onMounted(() => {
 }
 
 .trade-details-modal {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   max-width: 600px;
   width: 100%;
@@ -1889,13 +1889,13 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
 }
 
 .modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .close-button {
@@ -1903,12 +1903,12 @@ onMounted(() => {
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   padding: 0.25rem;
 }
 
 .close-button:hover {
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .modal-content {
@@ -1920,7 +1920,7 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
   margin-bottom: 1.5rem;
 }
@@ -1934,7 +1934,7 @@ onMounted(() => {
 
 .summary-item .label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .summary-item .value {
@@ -1943,7 +1943,7 @@ onMounted(() => {
 }
 
 .summary-item .value.profit {
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .summary-item .value.loss {
@@ -1951,7 +1951,7 @@ onMounted(() => {
 }
 
 .summary-item .value.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .trades-detail-list {
@@ -1964,7 +1964,7 @@ onMounted(() => {
   padding: 1rem;
   border-radius: 8px;
   border-left: 4px solid transparent;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
 }
 
 .trade-detail-item.profit {
@@ -1992,7 +1992,7 @@ onMounted(() => {
 .trade-symbol {
   font-weight: 700;
   font-size: 15px;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .trade-type {
@@ -2005,7 +2005,7 @@ onMounted(() => {
 
 .trade-type.buy {
   background: rgba(34, 197, 94, 0.1);
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .trade-type.sell {
@@ -2017,7 +2017,7 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.5rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
@@ -2046,8 +2046,8 @@ onMounted(() => {
 .trade-journal-notes {
   margin-top: 0.75rem;
   padding-top: 0.65rem;
-  border-top: 1px solid #e5e7eb;
-  color: #4b5563;
+  border-top: 1px solid var(--bd-e5e7eb);
+  color: var(--fg-4b5563);
   font-size: 0.85rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -2063,7 +2063,7 @@ onMounted(() => {
 
 .no-journal-notes {
   margin: 1rem 0 0;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
   text-align: center;
 }
@@ -2207,7 +2207,7 @@ onMounted(() => {
 
 .calendar-header h2 {
   font-size: 1.15rem;
-  color: #242424;
+  color: var(--fg-242424);
   font-weight: 650;
 }
 
@@ -2218,7 +2218,7 @@ onMounted(() => {
 .current-month {
   min-width: 7.8rem;
   font-size: 0.88rem;
-  color: #262626;
+  color: var(--fg-262626);
 }
 
 .calendar-container {
@@ -2236,7 +2236,7 @@ onMounted(() => {
   min-height: 1.45rem;
   padding: 0.2rem 0.4rem;
   border: 0;
-  background: #fff;
+  background: var(--bg-ffffff);
   font-size: 0.68rem;
   font-weight: 500;
   text-align: left;
@@ -2256,7 +2256,7 @@ onMounted(() => {
   padding: 0.4rem;
   border: 1px solid transparent;
   border-radius: 0.35rem;
-  background: #f7f7f7;
+  background: var(--bg-f7f7f7);
   cursor: default;
 }
 
@@ -2267,40 +2267,40 @@ onMounted(() => {
 }
 
 .calendar-day.other-month {
-  background: #f7f7f7;
+  background: var(--bg-f7f7f7);
 }
 
 .calendar-day.today {
   border: 1px solid #6b91e5;
-  background: #f7f7f7;
+  background: var(--bg-f7f7f7);
   box-shadow: inset 0 0 0 1px #6b91e5;
 }
 
 .calendar-day.profit-day {
-  border-color: #d3ead5;
-  background: #e0f0e0;
+  border-color: var(--bd-d3ead5);
+  background: var(--bg-e0f0e0);
 }
 
 .calendar-day.profit-day:hover {
-  background: #e0f0e0;
+  background: var(--bg-e0f0e0);
 }
 
 .calendar-day.loss-day {
-  border-color: #f0d7d4;
-  background: #f9e3e0;
+  border-color: var(--bd-f0d7d4);
+  background: var(--bg-f9e3e0);
 }
 
 .calendar-day.loss-day:hover {
-  background: #f9e3e0;
+  background: var(--bg-f9e3e0);
 }
 
 .calendar-day.neutral-day {
-  border-color: #e5e7eb;
-  background: #f4f4f4;
+  border-color: var(--bd-e5e7eb);
+  background: var(--bg-f4f4f4);
 }
 
 .calendar-day.neutral-day:hover {
-  background: #f4f4f4;
+  background: var(--bg-f4f4f4);
 }
 
 .day-number {

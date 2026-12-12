@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { provide, onMounted, onUnmounted } from 'vue'
+import { provide, onMounted, onUnmounted, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import AuthGuard from './components/auth/AuthGuard.vue'
@@ -18,8 +18,17 @@ const {
   toasts,
   isMobileMenuOpen,
   isSidebarCollapsed,
-  editingTrade
+  editingTrade,
+  themePreference
 } = storeToRefs(uiStore)
+
+const themeButton = computed<{ icon: string, label: string }>(() => {
+  switch (themePreference.value) {
+    case 'light': return { icon: '☀️', label: 'Light theme' }
+    case 'dark': return { icon: '🌙', label: 'Dark theme' }
+    default: return { icon: '🖥️', label: 'System theme' }
+  }
+})
 
 // Provide the shared state to child components for backward compatibility
 provide('editingTrade', editingTrade)
@@ -277,6 +286,17 @@ provide('navigateTo', navigateTo)
               </div>
             </div>
 
+            <!-- Theme Toggle: cycles system → light → dark -->
+            <button
+              class="theme-button"
+              :title="`${themeButton.label} (click to change)`"
+              :aria-label="`${themeButton.label}. Click to change theme`"
+              @click="uiStore.cycleTheme()"
+            >
+              <span class="nav-icon">{{ themeButton.icon }}</span>
+              <span v-if="!isSidebarCollapsed" class="nav-text">{{ themeButton.label }}</span>
+            </button>
+
             <!-- Logout Button -->
             <button class="logout-button" @click="handleSignOut">
               <span class="nav-icon">🚪</span>
@@ -337,7 +357,7 @@ provide('navigateTo', navigateTo)
   margin-bottom: 10px;
   padding: 15px 20px;
   border-radius: 4px;
-  background: white;
+  background: var(--bg-ffffff);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   animation: slideIn 0.3s ease-in-out;
 }
@@ -397,7 +417,7 @@ provide('navigateTo', navigateTo)
   width: 100%;
   min-width: 0;
   min-height: 100vh;
-  background: #f8f9fa;
+  background: var(--bg-f8f9fa);
 }
 
 @media (max-width: 767px) {
@@ -412,8 +432,8 @@ provide('navigateTo', navigateTo)
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: white;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border-bottom: 1px solid var(--bd-e5e7eb);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -441,8 +461,8 @@ provide('navigateTo', navigateTo)
 /* Sidebar Navigation */
 .sidebar-nav {
   width: 280px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
-  border-right: 1px solid #e5e7eb;
+  background: linear-gradient(180deg, var(--bg-ffffff) 0%, var(--bg-f8f9fa) 100%);
+  border-right: 1px solid var(--bd-e5e7eb);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -482,7 +502,7 @@ provide('navigateTo', navigateTo)
 /* Sidebar Header */
 .sidebar-header {
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
   background: linear-gradient(135deg, #42b883 0%, #369870 100%);
   display: flex;
   align-items: center;
@@ -537,15 +557,15 @@ provide('navigateTo', navigateTo)
   /* right: -18px; */
   top: 50%;
   transform: translateY(-50%);
-  background: white;
+  background: var(--bg-ffffff);
   color: #42b883;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 10;
 }
 
 .sidebar-nav--collapsed .sidebar-toggle:hover {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -564,8 +584,8 @@ provide('navigateTo', navigateTo)
 .sidebar-footer {
   margin-top: auto;
   padding: 1rem;
-  border-top: 1px solid #e5e7eb;
-  background: #f9fafb;
+  border-top: 1px solid var(--bd-e5e7eb);
+  background: var(--bg-f9fafb);
   transition: padding 0.3s ease;
 }
 
@@ -600,7 +620,7 @@ provide('navigateTo', navigateTo)
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.75rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
 }
 
 .user-profile-display {
@@ -608,8 +628,8 @@ provide('navigateTo', navigateTo)
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem;
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 12px;
   min-height: 56px;
 }
@@ -655,7 +675,7 @@ provide('navigateTo', navigateTo)
 
 .user-name {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 0.875rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -665,7 +685,7 @@ provide('navigateTo', navigateTo)
 
 .user-email-small {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -749,6 +769,39 @@ provide('navigateTo', navigateTo)
 }
 
 /* Logout Button */
+.theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  min-height: 48px;
+  font-size: 0.875rem;
+}
+
+.theme-button:hover {
+  background: var(--color-surface-strong);
+  border-color: var(--color-border-strong);
+}
+
+.sidebar-nav--collapsed .theme-button {
+  padding: 0.75rem;
+  min-width: 48px;
+}
+
+.sidebar-nav--collapsed .theme-button .nav-text {
+  display: none;
+}
+
 .logout-button {
   display: flex;
   align-items: center;
@@ -756,8 +809,8 @@ provide('navigateTo', navigateTo)
   gap: 0.75rem;
   width: 100%;
   padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
-  border: 1px solid #fecaca;
+  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fef2f2) 100%);
+  border: 1px solid var(--bd-fecaca);
   border-radius: 12px;
   color: #ef4444;
   font-weight: 600;
@@ -769,7 +822,7 @@ provide('navigateTo', navigateTo)
 }
 
 .logout-button:hover {
-  background: linear-gradient(135deg, #fecaca 0%, #fee2e2 100%);
+  background: linear-gradient(135deg, var(--bg-fecaca) 0%, var(--bg-fee2e2) 100%);
   border-color: #ef4444;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
@@ -845,7 +898,7 @@ provide('navigateTo', navigateTo)
 }
 
 .nav-link:hover {
-  background: linear-gradient(135deg, #e8f5f1 0%, #f1f9f6 100%);
+  background: linear-gradient(135deg, var(--bg-e8f5f1) 0%, var(--bg-f1f9f6) 100%);
   color: #42b883;
   transform: translateX(4px);
   padding-left: 1.25rem;
@@ -870,7 +923,7 @@ provide('navigateTo', navigateTo)
   transform: translateY(-50%);
   width: 4px;
   height: 70%;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--bg-ffffff-a80);
   border-radius: 0 4px 4px 0;
   animation: slideIn 0.3s ease;
 }
@@ -956,7 +1009,7 @@ provide('navigateTo', navigateTo)
   min-width: 0;
   margin-left: 280px;
   min-height: 100vh;
-  background: #f8f9fa;
+  background: var(--color-bg);
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

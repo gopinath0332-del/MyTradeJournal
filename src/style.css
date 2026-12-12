@@ -1,18 +1,10 @@
 :root {
-  --primary-color: #42b883;
-  --danger-color: #ef4444;
-  --text-color: #213547;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --bg-light: #f8fafc;
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
+  /* Colour variables live in styles/theme.css */
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: light;
   color: var(--text-color);
-  background-color: #ffffff;
+  background-color: var(--color-canvas);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -96,7 +88,7 @@ button.secondary {
   right: 1rem;
   left: 1rem;
   min-width: auto;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 4px;
   box-shadow: var(--shadow);
   z-index: 1000;
@@ -191,20 +183,20 @@ h1 {
 
 button {
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--bd-e2e8f0);
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #f8fafc;
-  color: #213547;
+  background-color: var(--bg-f8fafc);
+  color: var(--fg-213547);
   cursor: pointer;
   transition: all 0.25s;
 }
 
 button:hover {
   border-color: #42b883;
-  background-color: #f1f5f9;
+  background-color: var(--bg-f1f5f9);
 }
 
 button:focus,
@@ -279,17 +271,12 @@ button:focus-visible {
   }
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
+/* Formerly inside a prefers-color-scheme: light query (Vite template leftover).
+   Kept unconditional so light-theme buttons and links look as they did. */
+a:hover {
+  color: #747bff;
+}
 
-  a:hover {
-    color: #747bff;
-  }
-
-  button {
-    background-color: #f9f9f9;
-  }
+button {
+  background-color: var(--bg-f9f9f9);
 }

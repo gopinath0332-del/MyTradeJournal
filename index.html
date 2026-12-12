@@ -15,6 +15,17 @@
   <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
 
+  <!-- Theme: set data-theme before first paint to avoid a light flash (keep in sync with src/stores/ui.ts) -->
+  <script>
+    (function() {
+      var pref = 'system';
+      try { pref = localStorage.getItem('mtj-theme') || 'system'; } catch (e) {}
+      var dark = pref === 'dark' ||
+        (pref !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    }())
+  </script>
+
   <!-- GitHub Pages SPA redirect script -->
   <script>
     // Single Page Apps for GitHub Pages

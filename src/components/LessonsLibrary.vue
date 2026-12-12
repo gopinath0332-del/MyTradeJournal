@@ -577,7 +577,7 @@ onMounted(() => {
 
 .lessons-header h2 {
   font-size: 2rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 0.5rem;
 }
 
@@ -593,7 +593,7 @@ onMounted(() => {
 }
 
 .getting-started-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 2rem;
   margin-top: 2rem;
@@ -602,7 +602,7 @@ onMounted(() => {
 
 .getting-started-card h3 {
   font-size: 1.5rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 1.5rem;
   text-align: center;
 }
@@ -640,7 +640,7 @@ onMounted(() => {
 
 .step-content strong {
   display: block;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 0.25rem;
   font-size: 1.125rem;
 }
@@ -651,14 +651,14 @@ onMounted(() => {
 }
 
 .example-lessons {
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   border-left: 4px solid #667eea;
   padding: 1.5rem;
   border-radius: 8px;
 }
 
 .example-lessons h4 {
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 1rem;
   font-size: 1.125rem;
 }
@@ -670,7 +670,7 @@ onMounted(() => {
 }
 
 .example-lessons li {
-  color: #475569;
+  color: var(--fg-475569);
   padding: 0.5rem 0;
   padding-left: 1.5rem;
   position: relative;
@@ -743,8 +743,8 @@ onMounted(() => {
 
 .filter-btn {
   padding: 0.5rem 1rem;
-  border: 2px solid #e2e8f0;
-  background: white;
+  border: 2px solid var(--bd-e2e8f0);
+  background: var(--bg-ffffff);
   border-radius: 20px;
   cursor: pointer;
   transition: all 0.3s;
@@ -772,7 +772,7 @@ onMounted(() => {
 }
 
 .lesson-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -787,12 +787,12 @@ onMounted(() => {
 
 .lesson-card.profit {
   border-left-color: #10b981;
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-f0fdf4) 100%);
 }
 
 .lesson-card.loss {
   border-left-color: #ef4444;
-  background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-fef2f2) 100%);
 }
 
 .lesson-header {
@@ -815,7 +815,7 @@ onMounted(() => {
 
 .lesson-symbol {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   font-size: 0.875rem;
 }
 
@@ -827,13 +827,13 @@ onMounted(() => {
 }
 
 .lesson-badge.profit {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--bg-d1fae5);
+  color: var(--fg-065f46);
 }
 
 .lesson-badge.loss {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
 }
 
 .lesson-content {
@@ -841,7 +841,7 @@ onMounted(() => {
 }
 
 .lesson-text {
-  color: #334155;
+  color: var(--fg-334155);
   line-height: 1.6;
   font-size: 0.9375rem;
 }
@@ -862,10 +862,10 @@ onMounted(() => {
 
 .lesson-tag {
   padding: 0.25rem 0.5rem;
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   border-radius: 4px;
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--fg-475569);
   font-weight: 500;
 }
 
@@ -890,7 +890,7 @@ onMounted(() => {
 .wisdom-board h3 {
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .wisdom-cards {
@@ -907,15 +907,15 @@ onMounted(() => {
 }
 
 .wisdom-card.success {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
 }
 
 .wisdom-card.warning {
-  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
 }
 
 .wisdom-card.info {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  background: linear-gradient(135deg, var(--bg-dbeafe) 0%, var(--bg-bfdbfe) 100%);
 }
 
 .wisdom-icon {
@@ -926,12 +926,12 @@ onMounted(() => {
 .wisdom-title {
   font-weight: 600;
   font-size: 1rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 1rem;
 }
 
 .wisdom-content {
-  color: #334155;
+  color: var(--fg-334155);
   line-height: 1.6;
   min-height: 60px;
   display: flex;
@@ -947,7 +947,7 @@ onMounted(() => {
 }
 
 .wisdom-value.profit {
-  color: #059669;
+  color: var(--fg-059669);
 }
 
 .wisdom-value.loss {
@@ -956,7 +956,7 @@ onMounted(() => {
 
 /* Timeline */
 .lessons-timeline {
-  background: white;
+  background: var(--bg-ffffff);
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -965,7 +965,7 @@ onMounted(() => {
 .lessons-timeline h3 {
   font-size: 1.5rem;
   margin-bottom: 2rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .timeline {
@@ -987,7 +987,7 @@ onMounted(() => {
   position: relative;
   margin-bottom: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--bd-e2e8f0);
 }
 
 .timeline-item:last-child {
@@ -1001,7 +1001,7 @@ onMounted(() => {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: white;
+  background: var(--bg-ffffff);
   border: 3px solid #667eea;
   z-index: 1;
 }
@@ -1029,7 +1029,7 @@ onMounted(() => {
 
 .timeline-symbol {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .timeline-pnl {
@@ -1046,7 +1046,7 @@ onMounted(() => {
 }
 
 .timeline-text {
-  color: #334155;
+  color: var(--fg-334155);
   line-height: 1.6;
   margin-bottom: 0.75rem;
 }
@@ -1059,21 +1059,21 @@ onMounted(() => {
 
 .timeline-tag {
   padding: 0.25rem 0.5rem;
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   border-radius: 4px;
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--fg-475569);
   font-weight: 500;
 }
 
 /* Failure Analysis Section */
 .failure-analysis-section {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 2rem;
   margin-bottom: 2rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border: 2px solid #fef2f2;
+  border: 2px solid var(--bd-fef2f2);
 }
 
 .section-header {
@@ -1082,7 +1082,7 @@ onMounted(() => {
 
 .section-header h3 {
   font-size: 1.5rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 0.5rem;
 }
 
@@ -1100,11 +1100,11 @@ onMounted(() => {
 }
 
 .failure-stat-card {
-  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  background: linear-gradient(135deg, var(--bg-fef2f2) 0%, var(--bg-fee2e2) 100%);
   padding: 1.5rem;
   border-radius: 10px;
   text-align: center;
-  border: 2px solid #fecaca;
+  border: 2px solid var(--bd-fecaca);
 }
 
 .top-failure-modes {
@@ -1113,7 +1113,7 @@ onMounted(() => {
 
 .top-failure-modes h4 {
   font-size: 1.125rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 1rem;
 }
 
@@ -1124,7 +1124,7 @@ onMounted(() => {
 }
 
 .failure-mode-item {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 1rem;
   border-radius: 8px;
   border-left: 4px solid #ef4444;
@@ -1144,7 +1144,7 @@ onMounted(() => {
 .failure-mode-label {
   flex: 1;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .failure-mode-count {
@@ -1158,7 +1158,7 @@ onMounted(() => {
 
 .failure-mode-bar {
   height: 8px;
-  background: #e5e7eb;
+  background: var(--bg-e5e7eb);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -1174,7 +1174,7 @@ onMounted(() => {
 
 .analyzed-lessons h4 {
   font-size: 1.125rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 1rem;
 }
 
@@ -1185,8 +1185,8 @@ onMounted(() => {
 }
 
 .analyzed-lesson-card {
-  background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
-  border: 2px solid #fecaca;
+  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-fef2f2) 100%);
+  border: 2px solid var(--bd-fecaca);
   border-radius: 10px;
   padding: 1.25rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1207,7 +1207,7 @@ onMounted(() => {
 .lesson-symbol-large {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .lesson-date-small {
@@ -1227,7 +1227,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.25rem;
   padding: 0.375rem 0.625rem;
-  background: white;
+  background: var(--bg-ffffff);
   border: 1.5px solid var(--tag-color);
   color: var(--tag-color);
   border-radius: 6px;
@@ -1237,11 +1237,11 @@ onMounted(() => {
 
 .failure-notes-preview {
   font-size: 0.875rem;
-  color: #475569;
+  color: var(--fg-475569);
   line-height: 1.5;
   margin-bottom: 1rem;
   font-style: italic;
-  background: white;
+  background: var(--bg-ffffff);
   padding: 0.75rem;
   border-radius: 6px;
   border-left: 3px solid #ef4444;

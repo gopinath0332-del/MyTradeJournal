@@ -86,13 +86,13 @@ defineProps({
 .empty-state-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--text-color, #374151);
+  color: var(--text-color, var(--fg-374151));
   margin: 0 0 0.75rem 0;
 }
 
 .empty-state-message {
   font-size: 0.875rem;
-  color: var(--text-muted, #6b7280);
+  color: var(--text-muted, var(--fg-6b7280));
   margin: 0 0 1.5rem 0;
   line-height: 1.5;
 }
@@ -116,25 +116,6 @@ defineProps({
 .empty-state-action:focus {
   outline: 2px solid transparent;
   box-shadow: 0 0 0 2px #3b82f6;
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .empty-state-title {
-    color: #f9fafb;
-  }
-
-  .empty-state-message {
-    color: #9ca3af;
-  }
-
-  .empty-state-action {
-    background-color: #6366f1;
-  }
-
-  .empty-state-action:hover {
-    background-color: #5b21b6;
-  }
 }
 
 /* Responsive design */

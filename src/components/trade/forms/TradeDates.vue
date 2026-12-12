@@ -158,8 +158,8 @@ select:focus {
 }
 
 .calculated-field {
-  background-color: #f9fafb;
-  color: #6b7280;
+  background-color: var(--bg-f9fafb);
+  color: var(--fg-6b7280);
   cursor: not-allowed;
 }
 </style>

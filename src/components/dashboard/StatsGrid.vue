@@ -185,7 +185,7 @@ const _props = defineProps({
 }
 
 .stat-card {
-  background-color: #ffffff;
+  background-color: var(--bg-ffffff);
   border: 1px solid var(--border-color);
   border-radius: var(--dashboard-radius-md);
   padding: 16px;

@@ -138,12 +138,12 @@ onUnmounted(() => {
 }
 
 .scroll-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--bg-f1f1f1);
   border-radius: 4px;
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: var(--bg-c1c1c1);
   border-radius: 4px;
 }
 

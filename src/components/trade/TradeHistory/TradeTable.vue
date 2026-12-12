@@ -192,7 +192,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 1rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 8px;
   overflow: hidden;
   min-width: 800px;
@@ -208,11 +208,11 @@ table {
 }
 
 th {
-  background-color: #f8fafc;
+  background-color: var(--bg-f8fafc);
   padding: 8px;
   text-align: left;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
@@ -227,12 +227,12 @@ th {
 }
 
 th.active {
-  background-color: #e2e8f0;
+  background-color: var(--bg-e2e8f0);
 }
 
 td {
   padding: 8px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--bd-e2e8f0);
   white-space: nowrap;
   font-size: 0.8rem;
 }
@@ -252,7 +252,7 @@ td {
 }
 
 tr:hover {
-  background-color: #f1f5f9;
+  background-color: var(--bg-f1f5f9);
 }
 
 .sort-arrow {
@@ -327,13 +327,13 @@ td.loss {
 }
 
 .view-btn {
-  background-color: #e5e7eb;
-  color: #374151;
+  background-color: var(--bg-e5e7eb);
+  color: var(--fg-374151);
   border: none;
 }
 
 .view-btn:hover {
-  background-color: #d1d5db;
+  background-color: var(--bg-d1d5db);
 }
 
 .view-btn.has-remarks {

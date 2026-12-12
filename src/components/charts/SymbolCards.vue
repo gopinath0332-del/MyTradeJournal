@@ -99,8 +99,8 @@ const getPerformanceClass = (value) => {
 }
 
 .symbol-card {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 0.5rem;
   padding: 1rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -118,21 +118,21 @@ const getPerformanceClass = (value) => {
   align-items: center;
   margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--bd-f3f4f6);
 }
 
 .symbol-name {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin: 0;
 }
 
 .trade-count {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
 }
@@ -152,18 +152,18 @@ const getPerformanceClass = (value) => {
 
 .metric-label {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .metric-value {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .metric-value.positive {
-  color: #059669;
+  color: var(--fg-059669);
 }
 
 .metric-value.negative {
@@ -171,12 +171,12 @@ const getPerformanceClass = (value) => {
 }
 
 .metric-value.neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .no-data-message {
   text-align: center;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-style: italic;
   padding: 2rem;
 }

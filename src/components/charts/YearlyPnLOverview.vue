@@ -456,10 +456,10 @@ const maxAbsMonthlyPnL = computed(() => {
 
 const getTileStyle = (cell: MonthSummary | null) => {
   if (!cell) {
-    return { backgroundColor: '#f1f5f9' }
+    return { backgroundColor: 'var(--bg-f1f5f9)' }
   }
   if (cell.pnl === 0) {
-    return { backgroundColor: '#cbd5e1' }
+    return { backgroundColor: 'var(--bg-cbd5e1)' }
   }
   const intensity = Math.min(1, Math.abs(cell.pnl) / maxAbsMonthlyPnL.value)
   const alpha = 0.25 + intensity * 0.7
@@ -629,8 +629,8 @@ const onTileLeave = () => {
   justify-content: center;
   gap: 0.75rem;
   padding: 2rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 12px;
   color: #64748b;
   font-size: 0.925rem;
@@ -645,15 +645,15 @@ const onTileLeave = () => {
   min-height: auto;
   font-size: 0.825rem;
   border-radius: 6px;
-  background: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-f1f5f9);
+  color: var(--fg-334155);
+  border: 1px solid var(--bd-cbd5e1);
 }
 
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--bd-e2e8f0);
   border-top-color: #10b981;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -678,8 +678,8 @@ const onTileLeave = () => {
 }
 
 .overview-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 12px;
   padding: 1.25rem 1.35rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
@@ -718,7 +718,7 @@ const onTileLeave = () => {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .card-subtitle {
@@ -739,7 +739,7 @@ const onTileLeave = () => {
   align-items: center;
   gap: 1rem;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--bd-f1f5f9);
 }
 
 .year-row:last-child {
@@ -783,15 +783,15 @@ const onTileLeave = () => {
 }
 
 .label-hit {
-  color: #334155;
+  color: var(--fg-334155);
 }
 
 .label-miss {
-  color: #475569;
+  color: var(--fg-475569);
 }
 
 .label-profit {
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .label-loss {
@@ -806,7 +806,7 @@ const onTileLeave = () => {
   height: 5px;
   border-radius: 999px;
   overflow: hidden;
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
 }
 
 .bar-segment {
@@ -832,7 +832,7 @@ const onTileLeave = () => {
 }
 
 .bar-empty {
-  background-color: #e2e8f0;
+  background-color: var(--bg-e2e8f0);
 }
 
 /* Right Panel: Profit Loss Tile Heatmap */
@@ -873,7 +873,7 @@ const onTileLeave = () => {
 .pnl-tile {
   height: 24px;
   border-radius: 4px;
-  border: 1px solid rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--bd-0f172a-a5);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   cursor: default;
 }
@@ -908,8 +908,8 @@ const onTileLeave = () => {
 .tile-tooltip {
   position: fixed;
   transform: translate(-50%, -100%);
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-cbd5e1);
   border-radius: 8px;
   padding: 0.5rem 0.75rem;
   box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
@@ -921,7 +921,7 @@ const onTileLeave = () => {
 .tooltip-title {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--fg-334155);
   margin-bottom: 0.15rem;
 }
 
@@ -932,7 +932,7 @@ const onTileLeave = () => {
 }
 
 .tooltip-pnl.positive {
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .tooltip-pnl.negative {
@@ -961,8 +961,8 @@ const onTileLeave = () => {
 .month-modal-card {
   width: 100%;
   max-width: 400px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 12px;
   padding: 1.35rem;
   box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
@@ -983,14 +983,14 @@ const onTileLeave = () => {
   gap: 1rem;
   padding-bottom: 0.85rem;
   margin-bottom: 0.9rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--bd-e2e8f0);
 }
 
 .month-modal-title {
   margin: 0 0 0.25rem 0;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .month-trade-count {
@@ -998,15 +998,15 @@ const onTileLeave = () => {
   font-size: 0.78rem;
   font-weight: 500;
   color: #64748b;
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
 }
 
 .month-modal-close {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-f1f5f9);
+  color: var(--fg-475569);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 8px;
   width: 32px;
   height: 32px;
@@ -1020,8 +1020,8 @@ const onTileLeave = () => {
 }
 
 .month-modal-close:hover {
-  background: #e2e8f0;
-  color: #1e293b;
+  background: var(--bg-e2e8f0);
+  color: var(--fg-1e293b);
 }
 
 .monthly-stats {
@@ -1044,12 +1044,12 @@ const onTileLeave = () => {
 
 .stat-value {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-value.positive {
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .stat-value.negative {
@@ -1063,7 +1063,7 @@ const onTileLeave = () => {
 .remarks-section {
   margin-top: 0.4rem;
   padding-top: 0.6rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--bd-f1f5f9);
 }
 
 .remarks-header {
@@ -1082,12 +1082,12 @@ const onTileLeave = () => {
   align-items: center;
   justify-content: space-between;
   font-size: 0.84rem;
-  color: #334155;
+  color: var(--fg-334155);
 }
 
 .remark-count {
   font-weight: 600;
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -1100,7 +1100,7 @@ const onTileLeave = () => {
   gap: 0.65rem;
   margin-top: 0.65rem;
   padding-top: 0.7rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--bd-f1f5f9);
 }
 
 .wins,
@@ -1112,12 +1112,12 @@ const onTileLeave = () => {
 }
 
 .wins {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--bg-dcfce7);
+  color: var(--fg-166534);
 }
 
 .losses {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
 }
 </style>

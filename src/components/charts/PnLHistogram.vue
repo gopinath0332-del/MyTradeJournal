@@ -488,11 +488,11 @@ onMounted(() => {
 
 <style scoped>
 .pnl-histogram {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 0.75rem;
   padding: 1.5rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .histogram-header {
@@ -501,7 +501,7 @@ onMounted(() => {
   align-items: flex-start;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f3f4f6;
+  border-bottom: 2px solid var(--bd-f3f4f6);
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -510,7 +510,7 @@ onMounted(() => {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .histogram-controls {
@@ -529,24 +529,24 @@ onMounted(() => {
 .bin-size-selector label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .bin-size-selector select {
   padding: 0.375rem 0.5rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 0.375rem;
   font-size: 0.875rem;
-  background: white;
-  color: #1f2937;
+  background: var(--bg-ffffff);
+  color: var(--fg-1f2937);
 }
 
 .view-toggle .toggle-btn {
   padding: 0.375rem 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 0.375rem;
-  background: white;
-  color: #6b7280;
+  background: var(--bg-ffffff);
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -571,9 +571,9 @@ onMounted(() => {
   gap: 1.5rem;
   margin-bottom: 2rem;
   padding: 1.25rem;
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   border-radius: 0.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--bd-e2e8f0);
 }
 
 .summary-stats,
@@ -591,14 +591,14 @@ onMounted(() => {
 
 .stat-label {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .stat-value {
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 /* Histogram Chart */
@@ -620,7 +620,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
   min-width: 20px;
 }
@@ -637,8 +637,8 @@ onMounted(() => {
   gap: 2px;
   height: 250px;
   padding: 1rem;
-  background: #fafbfc;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-fafbfc);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 0.375rem;
   overflow: hidden;
 }
@@ -678,7 +678,7 @@ onMounted(() => {
   position: absolute;
   bottom: -30px;
   font-size: 0.65rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-align: center;
   width: 100%;
   transform: rotate(-35deg);
@@ -693,7 +693,7 @@ onMounted(() => {
   top: -25px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   text-align: center;
   width: 100%;
 }
@@ -705,7 +705,7 @@ onMounted(() => {
 
 .x-axis-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
@@ -748,7 +748,7 @@ onMounted(() => {
   margin: 0 0 1rem 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .insights-list {
@@ -763,21 +763,21 @@ onMounted(() => {
   gap: 0.75rem;
   padding: 0.75rem;
   border-radius: 0.375rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .insight-item.success {
-  background: #ecfdf5;
+  background: var(--bg-ecfdf5);
   border-color: #10b981;
 }
 
 .insight-item.warning {
-  background: #fef3c7;
+  background: var(--bg-fef3c7);
   border-color: #f59e0b;
 }
 
 .insight-item.info {
-  background: #e0e7ff;
+  background: var(--bg-e0e7ff);
   border-color: #6366f1;
 }
 
@@ -796,12 +796,12 @@ onMounted(() => {
 .insight-title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .insight-description {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   line-height: 1.3;
 }
 
@@ -815,7 +815,7 @@ onMounted(() => {
 }
 
 .neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .no-data {

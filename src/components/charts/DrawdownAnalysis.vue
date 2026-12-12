@@ -682,8 +682,8 @@ const hideTooltip = () => {
 }
 
 .metric-card {
-  background: white;
-  border: 1px solid #f1f5f9;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-f1f5f9);
   border-radius: 0.75rem;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -735,8 +735,8 @@ const hideTooltip = () => {
 }
 
 .chart-section {
-  background: white;
-  border: 1px solid #f1f5f9;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-f1f5f9);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -755,7 +755,7 @@ const hideTooltip = () => {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--fg-1e293b);
 }
 
 .chart-legend {
@@ -778,7 +778,7 @@ const hideTooltip = () => {
   height: 10px;
   border-radius: 50%;
   background: #16a34a;
-  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 2.5px #16a34a;
+  box-shadow: 0 0 0 1.5px var(--bd-ffffff), 0 0 0 2.5px #16a34a;
 }
 
 .legend-line.peak {
@@ -816,28 +816,28 @@ const hideTooltip = () => {
 
 /* Grid & Baseline */
 .grid-line {
-  stroke: #f1f5f9;
+  stroke: var(--bd-f1f5f9);
   stroke-width: 1;
 }
 
 .grid-line.is-zero {
-  stroke: #e2e8f0;
+  stroke: var(--bd-e2e8f0);
   stroke-width: 1.5;
 }
 
 .zero-baseline {
-  stroke: #cbd5e1;
+  stroke: var(--bd-cbd5e1);
   stroke-width: 1.5;
 }
 
 /* Dual-zone Equity Area Fills */
 .area-positive {
-  fill: #c6f6d5;
+  fill: var(--bg-c6f6d5);
   opacity: 0.7;
 }
 
 .area-negative {
-  fill: #fecaca;
+  fill: var(--bg-fecaca);
   opacity: 0.75;
 }
 
@@ -874,13 +874,13 @@ const hideTooltip = () => {
 
 /* Beaded Data Points */
 .data-point {
-  stroke: #ffffff;
+  stroke: var(--bd-ffffff);
   stroke-width: 1.5;
   transition: r 0.15s ease, stroke-width 0.15s ease;
 }
 
 .data-point.profit {
-  fill: #16a34a;
+  fill: var(--fg-16a34a);
 }
 
 .data-point.loss {
@@ -901,7 +901,7 @@ const hideTooltip = () => {
 }
 
 .hover-halo {
-  fill: #ffffff;
+  fill: var(--bg-ffffff);
   stroke-width: 3;
   pointer-events: none;
 }
@@ -983,8 +983,8 @@ const hideTooltip = () => {
 
 /* Periods Table */
 .periods-section {
-  background: white;
-  border: 1px solid #f1f5f9;
+  background: var(--bg-ffffff);
+  border: 1px solid var(--bd-f1f5f9);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -994,7 +994,7 @@ const hideTooltip = () => {
   margin: 0 0 1rem 0;
   font-size: 1.125rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .table-container {
@@ -1008,17 +1008,17 @@ const hideTooltip = () => {
 }
 
 .periods-table th {
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   color: #64748b;
   font-weight: 600;
   padding: 0.75rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--bd-e2e8f0);
 }
 
 .periods-table td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--bd-f1f5f9);
 }
 
 .period-dates {
@@ -1045,17 +1045,17 @@ const hideTooltip = () => {
 }
 
 .status-badge.recovered {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--bg-dcfce7);
+  color: var(--fg-166534);
 }
 
 .status-badge.ongoing {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--bg-fef3c7);
+  color: var(--fg-92400e);
 }
 
 .positive {
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .negative {
@@ -1071,9 +1071,9 @@ const hideTooltip = () => {
   color: #64748b;
   font-style: italic;
   padding: 3rem;
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   border-radius: 0.5rem;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--bd-cbd5e1);
 }
 
 @media (max-width: 768px) {

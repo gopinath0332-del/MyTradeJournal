@@ -606,11 +606,11 @@ const onScopeChange = (scope) => {
 
 <style scoped>
 .equity-curve {
-  background: #ffffff;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  border: 1px solid #f1f5f9;
+  border: 1px solid var(--bd-f1f5f9);
   margin-bottom: 2rem;
 }
 
@@ -640,7 +640,7 @@ const onScopeChange = (scope) => {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   letter-spacing: -0.01em;
 }
 
@@ -658,25 +658,25 @@ const onScopeChange = (scope) => {
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 600;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  background: var(--bg-f8fafc);
+  border: 1px solid var(--bd-e2e8f0);
+  color: var(--fg-475569);
 }
 
 .summary-pill.starting {
-  background: #f8fafc;
+  background: var(--bg-f8fafc);
   color: #64748b;
 }
 
 .summary-pill.profit {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
-  color: #059669;
+  background: var(--bg-ecfdf5);
+  border-color: var(--bd-a7f3d0);
+  color: var(--fg-059669);
 }
 
 .summary-pill.loss {
-  background: #fef2f2;
-  border-color: #fecaca;
+  background: var(--bg-fef2f2);
+  border-color: var(--bd-fecaca);
   color: #dc2626;
 }
 
@@ -696,7 +696,7 @@ const onScopeChange = (scope) => {
 .scope-selector {
   display: inline-flex;
   padding: 3px;
-  background: #f1f5f9;
+  background: var(--bg-f1f5f9);
   border-radius: 8px;
 }
 
@@ -713,8 +713,8 @@ const onScopeChange = (scope) => {
 }
 
 .scope-button.active {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg-ffffff);
+  color: var(--fg-0f172a);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -732,11 +732,11 @@ const onScopeChange = (scope) => {
 
 .month-selector select {
   padding: 0.35rem 0.65rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--bd-cbd5e1);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--bg-ffffff);
   font-size: 0.825rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   cursor: pointer;
 }
 
@@ -761,28 +761,28 @@ const onScopeChange = (scope) => {
 
 /* Grid & Zero Baseline */
 .grid-line {
-  stroke: #f1f5f9;
+  stroke: var(--bd-f1f5f9);
   stroke-width: 1;
 }
 
 .grid-line.is-zero {
-  stroke: #e2e8f0;
+  stroke: var(--bd-e2e8f0);
   stroke-width: 1.5;
 }
 
 .zero-baseline {
-  stroke: #cbd5e1;
+  stroke: var(--bd-cbd5e1);
   stroke-width: 1.5;
 }
 
 /* Area Fills matching the reference image */
 .area-positive {
-  fill: #c6f6d5;
+  fill: var(--bg-c6f6d5);
   opacity: 0.7;
 }
 
 .area-negative {
-  fill: #fecaca;
+  fill: var(--bg-fecaca);
   opacity: 0.75;
 }
 
@@ -803,13 +803,13 @@ const onScopeChange = (scope) => {
 
 /* Data Points (Beaded Dots with Crisp White Borders) */
 .data-point {
-  stroke: #ffffff;
+  stroke: var(--bd-ffffff);
   stroke-width: 1.5;
   transition: r 0.15s ease, stroke-width 0.15s ease;
 }
 
 .data-point.profit {
-  fill: #16a34a;
+  fill: var(--fg-16a34a);
 }
 
 .data-point.loss {
@@ -830,7 +830,7 @@ const onScopeChange = (scope) => {
 }
 
 .hover-halo {
-  fill: #ffffff;
+  fill: var(--bg-ffffff);
   stroke-width: 3;
   pointer-events: none;
   animation: pulse-halo 1.5s infinite;

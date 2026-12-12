@@ -193,10 +193,10 @@ const formatCurrency = (amount: number) => {
 .distribution-heatmap {
   margin: 2rem 0;
   padding: 1.5rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .heatmap-header {
@@ -206,14 +206,14 @@ const formatCurrency = (amount: number) => {
 .heatmap-title {
   margin: 0;
   font-size: 1.25rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
 .heatmap-subtitle {
   margin: 0.25rem 0 0 0;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .heatmap-wrapper {
@@ -238,16 +238,16 @@ const formatCurrency = (amount: number) => {
 
 .time-label {
   font-weight: 600;
-  color: #6b7280;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  color: var(--fg-6b7280);
+  background: var(--bg-f9fafb);
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .day-label {
   font-weight: 600;
-  color: #374151;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  color: var(--fg-374151);
+  background: var(--bg-f9fafb);
+  border: 1px solid var(--bd-e5e7eb);
   text-align: right;
   padding-right: 1rem;
 }
@@ -272,23 +272,23 @@ const formatCurrency = (amount: number) => {
 }
 
 .no-trade {
-  background-color: #f3f4f6;
+  background-color: var(--bg-f3f4f6);
   color: #9ca3af;
 }
 
 .profit {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: var(--bg-dcfce7);
+  color: var(--fg-166534);
 }
 
 .loss {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: var(--bg-fee2e2);
+  color: var(--fg-991b1b);
 }
 
 .neutral {
-  background-color: #f9fafb;
-  color: #4b5563;
+  background-color: var(--bg-f9fafb);
+  color: var(--fg-4b5563);
 }
 
 .heatmap-legend {
@@ -297,7 +297,7 @@ const formatCurrency = (amount: number) => {
   gap: 2rem;
   margin-top: 1.5rem;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .legend-item {
@@ -310,12 +310,12 @@ const formatCurrency = (amount: number) => {
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
-.legend-box.profit { background-color: #dcfce7; }
-.legend-box.loss { background-color: #fee2e2; }
-.legend-box.neutral { background-color: #f9fafb; }
+.legend-box.profit { background-color: var(--bg-dcfce7); }
+.legend-box.loss { background-color: var(--bg-fee2e2); }
+.legend-box.neutral { background-color: var(--bg-f9fafb); }
 
 .custom-tooltip {
   position: fixed;
@@ -324,8 +324,8 @@ const formatCurrency = (amount: number) => {
   border-radius: 8px;
   font-size: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid #e5e7eb;
-  background: white;
+  border: 1px solid var(--bd-e5e7eb);
+  background: var(--bg-ffffff);
   pointer-events: none;
 }
 
@@ -337,11 +337,11 @@ const formatCurrency = (amount: number) => {
 
 .tooltip-day {
   font-weight: 700;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .tooltip-time {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .tooltip-pnl {
@@ -349,7 +349,7 @@ const formatCurrency = (amount: number) => {
   font-size: 14px;
 }
 
-.profit-text { color: #16a34a; }
+.profit-text { color: var(--fg-16a34a); }
 .loss-text { color: #dc2626; }
 
 .tooltip-trades {

@@ -263,13 +263,13 @@ const scaledLots = computed(() => {
 }
 
 .page-title {
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 1.75rem;
   margin-bottom: 0.25rem;
 }
 
 .page-subtitle {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 2rem;
 }
 
@@ -286,7 +286,7 @@ const scaledLots = computed(() => {
 }
 
 .card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -308,10 +308,10 @@ const scaledLots = computed(() => {
   align-items: center;
   gap: 0.4rem;
   padding: 0.5rem 1rem;
-  border: 2px solid #d1d5db;
+  border: 2px solid var(--bd-d1d5db);
   border-radius: 8px;
-  background: white;
-  color: #374151;
+  background: var(--bg-ffffff);
+  color: var(--fg-374151);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -325,22 +325,22 @@ const scaledLots = computed(() => {
 
 .inst-btn.active {
   border-color: #42b883;
-  background: #f0fdf4;
-  color: #166534;
+  background: var(--bg-f0fdf4);
+  color: var(--fg-166534);
 }
 
 .inst-badge {
   font-size: 0.75rem;
-  background: #e5e7eb;
-  color: #6b7280;
+  background: var(--bg-e5e7eb);
+  color: var(--fg-6b7280);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   font-weight: 600;
 }
 
 .inst-btn.active .inst-badge {
-  background: #bbf7d0;
-  color: #166534;
+  background: var(--bg-bbf7d0);
+  color: var(--fg-166534);
 }
 
 /* Multiplier info bar */
@@ -348,13 +348,13 @@ const scaledLots = computed(() => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--bg-f0fdf4);
+  border: 1px solid var(--bd-bbf7d0);
   border-radius: 8px;
   padding: 0.6rem 1rem;
   margin-bottom: 1rem;
   font-size: 0.875rem;
-  color: #166534;
+  color: var(--fg-166534);
 }
 
 .multiplier-info strong {
@@ -387,9 +387,9 @@ const scaledLots = computed(() => {
 
 .card-title {
   font-size: 1.25rem;
-  color: #374151;
+  color: var(--fg-374151);
   margin-bottom: 1.5rem;
-  border-bottom: 2px solid #f3f4f6;
+  border-bottom: 2px solid var(--bd-f3f4f6);
   padding-bottom: 0.5rem;
 }
 
@@ -407,14 +407,14 @@ const scaledLots = computed(() => {
   display: block;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #4b5563;
+  color: var(--fg-4b5563);
   margin-bottom: 0.5rem;
 }
 
 .input-group input {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -430,7 +430,7 @@ const scaledLots = computed(() => {
 .help-text {
   display: block;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-top: 0.25rem;
 }
 
@@ -442,26 +442,26 @@ const scaledLots = computed(() => {
 }
 
 .stat-box {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .stat-box.warning {
-  background: #fffbeb;
+  background: var(--bg-fffbeb);
   border-color: #fcd34d;
 }
 
 .stat-box.good {
-  background: #f0fdf4;
-  border-color: #86efac;
+  background: var(--bg-f0fdf4);
+  border-color: var(--bd-86efac);
 }
 
 .stat-label {
   display: block;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.25rem;
@@ -471,7 +471,7 @@ const scaledLots = computed(() => {
   display: block;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .constraint-alert {
@@ -481,21 +481,21 @@ const scaledLots = computed(() => {
 }
 
 .constraint-alert.info {
-  background: #eff6ff;
-  color: #1e3a8a;
-  border: 1px solid #bfdbfe;
+  background: var(--bg-eff6ff);
+  color: var(--fg-1e3a8a);
+  border: 1px solid var(--bd-bfdbfe);
 }
 
 .constraint-alert.success {
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: var(--bg-f0fdf4);
+  color: var(--fg-166534);
+  border: 1px solid var(--bd-bbf7d0);
 }
 
 .constraint-alert.neutral {
-  background: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  background: var(--bg-f3f4f6);
+  color: var(--fg-374151);
+  border: 1px solid var(--bd-d1d5db);
 }
 
 .constraint-desc {
@@ -533,21 +533,21 @@ const scaledLots = computed(() => {
 
 .big-lots .unit {
   font-size: 1.5rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .result-details {
   text-align: left;
-  background: #f8f9fa;
+  background: var(--bg-f8f9fa);
   padding: 1rem 1.5rem;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .result-details p {
   margin: 0.25rem 0;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .scaling-alert {
@@ -563,29 +563,29 @@ const scaledLots = computed(() => {
 }
 
 .scaling-alert.warning {
-  background: #fffbeb;
+  background: var(--bg-fffbeb);
   border: 1px solid #fcd34d;
-  color: #92400e;
+  color: var(--fg-92400e);
 }
 
 .scaling-alert.warning h4 {
-  color: #b45309;
+  color: var(--fg-b45309);
 }
 
 .scaling-alert.good {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #166534;
+  background: var(--bg-f0fdf4);
+  border: 1px solid var(--bd-bbf7d0);
+  color: var(--fg-166534);
 }
 
 .scaling-alert.good h4 {
-  color: #15803d;
+  color: var(--fg-15803d);
 }
 
 .scaling-recommendation {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(0,0,0,0.1);
+  border-top: 1px solid var(--bd-000000-a10);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -593,6 +593,6 @@ const scaledLots = computed(() => {
 
 .scaled-lots {
   font-size: 1.25rem;
-  color: #b45309;
+  color: var(--fg-b45309);
 }
 </style>

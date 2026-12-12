@@ -270,7 +270,7 @@ const getEfficiencyColor = (score: number) => {
                   <!-- Area fill under sparkline -->
                   <path
                     :d="generateSparklineArea(metric.equityHistory)"
-                    :fill="metric.isInDrawdown ? '#fecaca' : '#c6f6d5'"
+                    :style="{ fill: metric.isInDrawdown ? 'var(--bg-fecaca)' : 'var(--bg-c6f6d5)' }"
                     :opacity="0.65"
                   />
                   <!-- Drawdown shaded areas -->
@@ -296,7 +296,7 @@ const getEfficiencyColor = (score: number) => {
                     :cy="getSparklineLastPoint(metric.equityHistory).y"
                     r="2.5"
                     :fill="metric.isInDrawdown ? '#dc2626' : '#16a34a'"
-                    stroke="#ffffff"
+                    style="stroke: var(--color-surface)"
                     stroke-width="1"
                   />
                 </svg>
@@ -375,7 +375,7 @@ const getEfficiencyColor = (score: number) => {
             <!-- Area fill under sparkline -->
             <path
               :d="generateSparklineArea(metric.equityHistory)"
-              :fill="metric.isInDrawdown ? '#fecaca' : '#c6f6d5'"
+              :style="{ fill: metric.isInDrawdown ? 'var(--bg-fecaca)' : 'var(--bg-c6f6d5)' }"
               :opacity="0.65"
             />
             <!-- Drawdown shaded areas -->
@@ -401,7 +401,7 @@ const getEfficiencyColor = (score: number) => {
               :cy="getSparklineLastPoint(metric.equityHistory).y"
               r="2.5"
               :fill="metric.isInDrawdown ? '#dc2626' : '#16a34a'"
-              stroke="#ffffff"
+              style="stroke: var(--color-surface)"
               stroke-width="1"
             />
           </svg>

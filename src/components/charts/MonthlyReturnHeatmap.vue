@@ -105,6 +105,8 @@
 
 <script setup lang="ts">
 import { computed, inject } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useUIStore } from '@/stores'
 import type { Trade } from '@/types'
 
 const props = defineProps<{
@@ -291,24 +293,27 @@ const avgMonthlyReturn = computed(() => {
 const positiveMonths = computed(() => allCells.value.filter((c) => c.returnPct > 0).length)
 const totalMonthsWithData = computed(() => allCells.value.length)
 
-// Color interpolation: green for positive, red for negative
+const { resolvedTheme } = storeToRefs(useUIStore())
+
+// Color interpolation: green for positive, red for negative.
+// Ramps start from a pale tint (light theme) or a dark tint (dark theme).
 function getCellColor(returnPct: number): string {
   const ratio = Math.min(Math.abs(returnPct) / maxAbsPct.value, 1)
-
-  if (returnPct > 0) {
-    // Green: from light to saturated
-    const r = Math.round(232 - ratio * 180)
-    const g = Math.round(245 - ratio * 60)
-    const b = Math.round(233 - ratio * 170)
-    return `rgb(${r}, ${g}, ${b})`
-  } else if (returnPct < 0) {
-    // Red: from light to saturated
-    const r = Math.round(254 - ratio * 30)
-    const g = Math.round(226 - ratio * 150)
-    const b = Math.round(226 - ratio * 150)
+  const dark = resolvedTheme.value === 'dark'
+  type Rgb = [number, number, number]
+  const mix = (from: Rgb, to: Rgb): string => {
+    const r = Math.round(from[0] + (to[0] - from[0]) * ratio)
+    const g = Math.round(from[1] + (to[1] - from[1]) * ratio)
+    const b = Math.round(from[2] + (to[2] - from[2]) * ratio)
     return `rgb(${r}, ${g}, ${b})`
   }
-  return '#f3f4f6'
+
+  if (returnPct > 0) {
+    return mix(dark ? [28, 60, 38] : [232, 245, 233], [52, 185, 63])
+  } else if (returnPct < 0) {
+    return mix(dark ? [72, 30, 30] : [254, 226, 226], [224, 76, 76])
+  }
+  return 'var(--bg-f3f4f6)'
 }
 
 function formatPct(pct: number): string {
@@ -332,17 +337,17 @@ function formatAmount(amount: number): string {
 }
 
 .heatmap-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 16px;
   padding: 1.5rem;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .heatmap-title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin: 0 0 1.5rem 0;
 }
 
@@ -389,7 +394,7 @@ function formatAmount(amount: number): string {
 }
 
 .heatmap-grid-container::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--bg-cbd5e1);
   border-radius: 3px;
 }
 
@@ -410,7 +415,7 @@ function formatAmount(amount: number): string {
 .month-header {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-align: center;
@@ -420,7 +425,7 @@ function formatAmount(amount: number): string {
 .year-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
   padding: 0.5rem 0.75rem;
   white-space: nowrap;
   text-align: left;
@@ -428,7 +433,7 @@ function formatAmount(amount: number): string {
 
 .totals-label {
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -440,7 +445,7 @@ function formatAmount(amount: number): string {
   vertical-align: middle;
   height: 44px;
   border-radius: 6px;
-  background-color: #f9fafb;
+  background-color: var(--bg-f9fafb);
   transition: all 0.2s ease;
   position: relative;
   cursor: default;
@@ -465,13 +470,13 @@ function formatAmount(amount: number): string {
 }
 
 .cell-value.dark-text {
-  color: #374151;
+  color: var(--fg-374151);
   text-shadow: none;
 }
 
 /* Totals row */
 .totals-row {
-  border-top: 2px solid #e5e7eb;
+  border-top: 2px solid var(--bd-e5e7eb);
 }
 
 .totals-cell {
@@ -491,7 +496,7 @@ function formatAmount(amount: number): string {
 .legend-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   white-space: nowrap;
 }
 
@@ -505,7 +510,7 @@ function formatAmount(amount: number): string {
 .legend-gradient {
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(to right, #dc2626, #fecaca, #f3f4f6, #bbf7d0, #16a34a);
+  background: linear-gradient(to right, #dc2626, var(--bg-fecaca), var(--bg-f3f4f6), var(--bg-bbf7d0), #16a34a);
 }
 
 .legend-ticks {
@@ -523,7 +528,7 @@ function formatAmount(amount: number): string {
   grid-template-columns: repeat(2, 1fr);
   gap: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--bd-f3f4f6);
 }
 
 @media (min-width: 640px) {
@@ -537,9 +542,9 @@ function formatAmount(amount: number): string {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.625rem 0.75rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 10px;
-  border: 1px solid #f3f4f6;
+  border: 1px solid var(--bd-f3f4f6);
 }
 
 .summary-label {
@@ -553,11 +558,11 @@ function formatAmount(amount: number): string {
 .summary-value {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .summary-value.positive {
-  color: #16a34a;
+  color: var(--fg-16a34a);
 }
 
 .summary-value.negative {

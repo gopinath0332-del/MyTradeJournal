@@ -154,8 +154,8 @@ defineExpose({ decrementCounter })
 
 <style scoped>
 .trade-counter-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-f8fafc) 100%);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 16px;
   padding: 1.25rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -218,14 +218,14 @@ defineExpose({ decrementCounter })
   margin: 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--fg-475569);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .reset-btn {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-f1f5f9);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 8px;
   width: 32px;
   height: 32px;
@@ -238,8 +238,8 @@ defineExpose({ decrementCounter })
 }
 
 .reset-btn:hover {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--bg-e2e8f0);
+  color: var(--fg-334155);
   transform: rotate(180deg);
 }
 
@@ -284,7 +284,7 @@ defineExpose({ decrementCounter })
 }
 
 .counter-value.depleted {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .counter-separator {
@@ -301,7 +301,7 @@ defineExpose({ decrementCounter })
 
 /* Progress Bar */
 .progress-track {
-  background: #e2e8f0;
+  background: var(--bg-e2e8f0);
   border-radius: 100px;
   height: 8px;
   overflow: hidden;
@@ -352,7 +352,7 @@ defineExpose({ decrementCounter })
 }
 
 .reset-modal {
-  background: #ffffff;
+  background: var(--bg-ffffff);
   border-radius: 16px;
   max-width: 380px;
   width: 100%;
@@ -362,13 +362,13 @@ defineExpose({ decrementCounter })
 
 .reset-modal-header {
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bd-e5e7eb);
 }
 
 .reset-modal-header h4 {
   margin: 0;
   font-size: 1.125rem;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .reset-modal-body {
@@ -377,7 +377,7 @@ defineExpose({ decrementCounter })
 
 .reset-modal-body p {
   margin: 0 0 1rem;
-  color: #4b5563;
+  color: var(--fg-4b5563);
 }
 
 .reset-input-group {
@@ -389,12 +389,12 @@ defineExpose({ decrementCounter })
 .reset-input {
   width: 100px;
   padding: 0.625rem 0.75rem;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 8px;
   font-size: 1.25rem;
   font-weight: 600;
   text-align: center;
-  color: #111827;
+  color: var(--fg-111827);
   transition: border-color 0.2s;
 }
 
@@ -405,7 +405,7 @@ defineExpose({ decrementCounter })
 }
 
 .reset-input-label {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
 }
 
@@ -413,23 +413,23 @@ defineExpose({ decrementCounter })
   display: flex;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
   justify-content: flex-end;
 }
 
 .btn-cancel {
   padding: 0.5rem 1.25rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 8px;
-  background: #ffffff;
-  color: #374151;
+  background: var(--bg-ffffff);
+  color: var(--fg-374151);
   cursor: pointer;
   font-weight: 500;
   transition: all 0.2s;
 }
 
 .btn-cancel:hover {
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
 }
 
 .btn-reset {

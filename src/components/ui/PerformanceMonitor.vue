@@ -225,7 +225,7 @@ defineExpose({
 }
 
 .monitor-stats {
-  color: #888;
+  color: var(--fg-888888);
   font-size: 10px;
 }
 

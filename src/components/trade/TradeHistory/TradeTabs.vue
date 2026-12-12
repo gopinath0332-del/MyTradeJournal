@@ -38,7 +38,7 @@ defineEmits<{
 
 .tabs {
   display: flex;
-  background-color: #f8fafc;
+  background-color: var(--bg-f8fafc);
   border-radius: 8px;
   padding: 4px;
   gap: 4px;
@@ -49,7 +49,7 @@ defineEmits<{
   padding: 12px 16px;
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   border-radius: 6px;
   cursor: pointer;
   font-weight: 500;
@@ -59,8 +59,8 @@ defineEmits<{
 }
 
 .tab-button:hover {
-  color: #374151;
-  background-color: #e5e7eb;
+  color: var(--fg-374151);
+  background-color: var(--bg-e5e7eb);
 }
 
 .tab-button.active {

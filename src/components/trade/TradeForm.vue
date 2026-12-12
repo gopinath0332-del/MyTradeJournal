@@ -524,15 +524,15 @@ h2 {
 }
 
 .toast.success {
-  background-color: #dcfce7;
-  border-color: #bbf7d0;
-  color: #166534;
+  background-color: var(--bg-dcfce7);
+  border-color: var(--bd-bbf7d0);
+  color: var(--fg-166534);
 }
 
 .toast.danger {
-  background-color: #fef2f2;
-  border-color: #fecaca;
-  color: #991b1b;
+  background-color: var(--bg-fef2f2);
+  border-color: var(--bd-fecaca);
+  color: var(--fg-991b1b);
 }
 
 .toast-header {
@@ -566,7 +566,7 @@ h2 {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: var(--bg-ffffff-a90);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -614,12 +614,5 @@ h2 {
   background: #369870;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(66, 184, 131, 0.2);
-}
-
-/* Dark mode support for loading overlay */
-@media (prefers-color-scheme: dark) {
-  .form-loading-overlay {
-    background-color: rgba(17, 24, 39, 0.9);
-  }
 }
 </style>

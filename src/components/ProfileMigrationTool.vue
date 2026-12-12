@@ -178,7 +178,7 @@ const resetMigration = () => {
   max-width: 800px;
   margin: 2rem auto;
   padding: 2rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -190,12 +190,12 @@ const resetMigration = () => {
 
 .migration-header h3 {
   font-size: 1.5rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin-bottom: 0.5rem;
 }
 
 .migration-header p {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-size: 0.95rem;
 }
 
@@ -211,7 +211,7 @@ const resetMigration = () => {
 
 .preview-results h4 {
   font-size: 1.2rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin-bottom: 1rem;
 }
 
@@ -224,26 +224,26 @@ const resetMigration = () => {
 
 .stat-card {
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--bd-e5e7eb);
   text-align: center;
 }
 
 .stat-card.keep {
   border-color: #10b981;
-  background: #ecfdf5;
+  background: var(--bg-ecfdf5);
 }
 
 .stat-card.migrate {
   border-color: #3b82f6;
-  background: #eff6ff;
+  background: var(--bg-eff6ff);
 }
 
 .stat-label {
   display: block;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-bottom: 0.5rem;
 }
 
@@ -251,7 +251,7 @@ const resetMigration = () => {
   display: block;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .migration-actions {
@@ -272,14 +272,14 @@ const resetMigration = () => {
 }
 
 .alert-success {
-  background: #ecfdf5;
-  color: #065f46;
+  background: var(--bg-ecfdf5);
+  color: var(--fg-065f46);
   border: 1px solid #10b981;
 }
 
 .alert-error {
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--bg-fef2f2);
+  color: var(--fg-991b1b);
   border: 1px solid #ef4444;
 }
 
@@ -327,7 +327,7 @@ const resetMigration = () => {
 .spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid #e5e7eb;
+  border: 4px solid var(--bd-e5e7eb);
   border-top-color: #3b82f6;
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -345,13 +345,13 @@ const resetMigration = () => {
 .results-details {
   margin: 1.5rem 0;
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   border-radius: 8px;
 }
 
 .results-details h5 {
   font-size: 1rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin-bottom: 0.5rem;
 }
 
@@ -362,13 +362,13 @@ const resetMigration = () => {
 
 .results-details li {
   padding: 0.25rem 0;
-  color: #4b5563;
+  color: var(--fg-4b5563);
 }
 
 .errors-list {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
 }
 
 .errors-list ul {
@@ -377,7 +377,7 @@ const resetMigration = () => {
 }
 
 .errors-list li {
-  color: #991b1b;
+  color: var(--fg-991b1b);
   margin: 0.25rem 0;
 }
 </style>

@@ -271,8 +271,8 @@ const topStrategyStreaks = computed(() => {
 }
 
 .metric-card {
-    background: white;
-    border: 1px solid #e5e7eb;
+    background: var(--bg-ffffff);
+    border: 1px solid var(--bd-e5e7eb);
     border-radius: 12px;
     padding: 1.25rem;
     display: flex;
@@ -289,17 +289,17 @@ const topStrategyStreaks = computed(() => {
 
 .metric-card.current-streak {
     grid-column: 1 / -1;
-    background: linear-gradient(135deg, #f8fafc 0%, #e5e7eb 100%);
+    background: linear-gradient(135deg, var(--bg-f8fafc) 0%, var(--bg-e5e7eb) 100%);
 }
 
 .metric-card.winning-streak {
-    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-    border-color: #86efac;
+    background: linear-gradient(135deg, var(--bg-dcfce7) 0%, var(--bg-bbf7d0) 100%);
+    border-color: var(--bd-86efac);
 }
 
 .metric-card.losing-streak {
-    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-    border-color: #fca5a5;
+    background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+    border-color: var(--bd-fca5a5);
 }
 
 .metric-icon {
@@ -313,7 +313,7 @@ const topStrategyStreaks = computed(() => {
 
 .metric-label {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: var(--fg-6b7280);
     font-weight: 500;
     margin-bottom: 0.5rem;
 }
@@ -321,7 +321,7 @@ const topStrategyStreaks = computed(() => {
 .metric-value {
     font-size: 2rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--fg-1f2937);
     line-height: 1;
     display: flex;
     align-items: baseline;
@@ -330,7 +330,7 @@ const topStrategyStreaks = computed(() => {
 
 .streak-type {
     font-size: 1rem;
-    color: #6b7280;
+    color: var(--fg-6b7280);
     font-weight: 500;
 }
 
@@ -352,7 +352,7 @@ const topStrategyStreaks = computed(() => {
 .sparkline-bar {
     flex: 1;
     min-width: 3px;
-    background: #d1d5db;
+    background: var(--bg-d1d5db);
     border-radius: 2px;
     transition: all 0.2s ease;
     cursor: pointer;
@@ -373,7 +373,7 @@ const topStrategyStreaks = computed(() => {
 
 /* Streak Sections */
 .streak-section {
-    background: white;
+    background: var(--bg-ffffff);
     border-radius: 12px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -382,7 +382,7 @@ const topStrategyStreaks = computed(() => {
 .streak-section h4 {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--fg-1f2937);
     margin: 0 0 1rem 0;
 }
 
@@ -400,13 +400,13 @@ const topStrategyStreaks = computed(() => {
 .streak-table td {
     padding: 0.75rem;
     text-align: left;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid var(--bd-f3f4f6);
 }
 
 .streak-table th {
-    background: #f9fafb;
+    background: var(--bg-f9fafb);
     font-weight: 600;
-    color: #374151;
+    color: var(--fg-374151);
     font-size: 0.875rem;
     position: sticky;
     top: 0;
@@ -414,13 +414,13 @@ const topStrategyStreaks = computed(() => {
 }
 
 .streak-table tbody tr:hover {
-    background: #f9fafb;
+    background: var(--bg-f9fafb);
 }
 
 .symbol-name,
 .strategy-name {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--fg-1f2937);
 }
 
 .streak-badge {
@@ -434,18 +434,18 @@ const topStrategyStreaks = computed(() => {
 }
 
 .streak-badge.winning {
-    background: #dcfce7;
-    color: #166534;
+    background: var(--bg-dcfce7);
+    color: var(--fg-166534);
 }
 
 .streak-badge.losing {
-    background: #fee2e2;
-    color: #991b1b;
+    background: var(--bg-fee2e2);
+    color: var(--fg-991b1b);
 }
 
 .streak-badge.none {
-    background: #f3f4f6;
-    color: #6b7280;
+    background: var(--bg-f3f4f6);
+    color: var(--fg-6b7280);
 }
 
 .positive {
@@ -480,7 +480,7 @@ const topStrategyStreaks = computed(() => {
 .streak-section-mobile h4 {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--fg-1f2937);
     margin: 0 0 1rem 0;
 }
 
@@ -491,8 +491,8 @@ const topStrategyStreaks = computed(() => {
 }
 
 .streak-card {
-    background: white;
-    border: 1px solid #e5e7eb;
+    background: var(--bg-ffffff);
+    border: 1px solid var(--bd-e5e7eb);
     border-radius: 12px;
     padding: 1rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -504,13 +504,13 @@ const topStrategyStreaks = computed(() => {
     align-items: center;
     margin-bottom: 0.75rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid var(--bd-f3f4f6);
 }
 
 .card-title {
     font-size: 1rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--fg-1f2937);
 }
 
 .card-stats {
@@ -527,13 +527,13 @@ const topStrategyStreaks = computed(() => {
 
 .stat-label {
     font-size: 0.75rem;
-    color: #6b7280;
+    color: var(--fg-6b7280);
 }
 
 .stat-value {
     font-size: 1rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--fg-1f2937);
 }
 
 /* Mobile Optimizations */

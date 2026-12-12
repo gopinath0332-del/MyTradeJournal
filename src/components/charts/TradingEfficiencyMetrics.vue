@@ -716,11 +716,11 @@ onMounted(() => {
 
 <style scoped>
 .trading-efficiency-metrics {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 0.75rem;
   padding: 1.5rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .metrics-header {
@@ -729,7 +729,7 @@ onMounted(() => {
   align-items: flex-start;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f3f4f6;
+  border-bottom: 2px solid var(--bd-f3f4f6);
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -738,7 +738,7 @@ onMounted(() => {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .metrics-controls {
@@ -757,16 +757,16 @@ onMounted(() => {
 .time-period-selector label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .time-period-selector select {
   padding: 0.375rem 0.5rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 0.375rem;
   font-size: 0.875rem;
-  background: white;
-  color: #1f2937;
+  background: var(--bg-ffffff);
+  color: var(--fg-1f2937);
 }
 
 .export-btn {
@@ -774,10 +774,10 @@ onMounted(() => {
   align-items: center;
   gap: 0.375rem;
   padding: 0.375rem 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
   border-radius: 0.375rem;
-  background: white;
-  color: #6b7280;
+  background: var(--bg-ffffff);
+  color: var(--fg-6b7280);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -807,8 +807,8 @@ onMounted(() => {
 .metric-card {
   padding: 1.5rem;
   border-radius: 0.75rem;
-  border: 1px solid #e5e7eb;
-  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid var(--bd-e5e7eb);
+  background: linear-gradient(135deg, var(--bg-f8fafc) 0%, var(--bg-ffffff) 100%);
   transition: all 0.2s ease;
 }
 
@@ -819,22 +819,22 @@ onMounted(() => {
 
 .metric-card.excellent {
   border-color: #10b981;
-  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  background: linear-gradient(135deg, var(--bg-ecfdf5) 0%, var(--bg-f0fdf4) 100%);
 }
 
 .metric-card.good {
   border-color: #3b82f6;
-  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  background: linear-gradient(135deg, var(--bg-eff6ff) 0%, var(--bg-f0f9ff) 100%);
 }
 
 .metric-card.fair {
   border-color: #f59e0b;
-  background: linear-gradient(135deg, #fefbeb 0%, #fef3c7 100%);
+  background: linear-gradient(135deg, var(--bg-fefbeb) 0%, var(--bg-fef3c7) 100%);
 }
 
 .metric-card.poor {
   border-color: #ef4444;
-  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  background: linear-gradient(135deg, var(--bg-fef2f2) 0%, var(--bg-fee2e2) 100%);
 }
 
 .metric-header {
@@ -853,12 +853,12 @@ onMounted(() => {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .metric-description {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   margin-top: 0.25rem;
 }
 
@@ -871,13 +871,13 @@ onMounted(() => {
   display: block;
   font-size: 2rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   margin-bottom: 0.25rem;
 }
 
 .metric-interpretation {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
@@ -897,7 +897,7 @@ onMounted(() => {
 
 .breakdown-item span:first-child {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
@@ -915,7 +915,7 @@ onMounted(() => {
   margin: 0 0 1rem 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .streak-grid {
@@ -927,24 +927,24 @@ onMounted(() => {
 .streak-card {
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
-  background: white;
+  border: 1px solid var(--bd-e5e7eb);
+  background: var(--bg-ffffff);
   text-align: center;
 }
 
 .streak-card.win-streak {
-  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  background: linear-gradient(135deg, var(--bg-ecfdf5) 0%, var(--bg-d1fae5) 100%);
   border-color: #10b981;
 }
 
 .streak-card.loss-streak {
-  background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+  background: linear-gradient(135deg, var(--bg-fef2f2) 0%, var(--bg-fecaca) 100%);
   border-color: #ef4444;
 }
 
 .streak-card.no-streak {
-  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
-  border-color: #d1d5db;
+  background: linear-gradient(135deg, var(--bg-f9fafb) 0%, var(--bg-f3f4f6) 100%);
+  border-color: var(--bd-d1d5db);
 }
 
 .streak-header {
@@ -962,7 +962,7 @@ onMounted(() => {
 .streak-title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--fg-374151);
 }
 
 .streak-value {
@@ -973,19 +973,19 @@ onMounted(() => {
   display: block;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .streak-type {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .streak-impact {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .streak-stats-grid {
@@ -1001,12 +1001,12 @@ onMounted(() => {
 }
 
 .stat-label {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .stat-value {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 /* Time to Profitability */
@@ -1018,7 +1018,7 @@ onMounted(() => {
   margin: 0 0 1rem 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .profitability-grid {
@@ -1030,8 +1030,8 @@ onMounted(() => {
 .profitability-card {
   padding: 1.25rem;
   border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
-  background: #f8fafc;
+  border: 1px solid var(--bd-e5e7eb);
+  background: var(--bg-f8fafc);
 }
 
 .card-header {
@@ -1048,7 +1048,7 @@ onMounted(() => {
 .card-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .profitability-metrics {
@@ -1065,13 +1065,13 @@ onMounted(() => {
 }
 
 .metric-label {
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 500;
 }
 
 .metric-value {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .distribution-chart {
@@ -1101,7 +1101,7 @@ onMounted(() => {
   left: 50%;
   transform: translateX(-50%);
   font-size: 0.7rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   white-space: nowrap;
 }
 
@@ -1112,7 +1112,7 @@ onMounted(() => {
   transform: translateX(-50%);
   font-size: 0.7rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 /* Efficiency Insights */
@@ -1120,7 +1120,7 @@ onMounted(() => {
   margin: 0 0 1rem 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .insights-list {
@@ -1135,21 +1135,21 @@ onMounted(() => {
   gap: 1rem;
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .insight-item.success {
-  background: #ecfdf5;
+  background: var(--bg-ecfdf5);
   border-color: #10b981;
 }
 
 .insight-item.warning {
-  background: #fef3c7;
+  background: var(--bg-fef3c7);
   border-color: #f59e0b;
 }
 
 .insight-item.info {
-  background: #e0e7ff;
+  background: var(--bg-e0e7ff);
   border-color: #6366f1;
 }
 
@@ -1168,19 +1168,19 @@ onMounted(() => {
 .insight-title {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
 }
 
 .insight-description {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   line-height: 1.4;
 }
 
 .insight-recommendation {
   font-size: 0.8rem;
-  color: #374151;
-  background: rgba(255, 255, 255, 0.6);
+  color: var(--fg-374151);
+  background: var(--bg-ffffff-a60);
   padding: 0.5rem;
   border-radius: 0.25rem;
   margin-top: 0.5rem;
@@ -1197,7 +1197,7 @@ onMounted(() => {
 }
 
 .neutral {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .no-data {

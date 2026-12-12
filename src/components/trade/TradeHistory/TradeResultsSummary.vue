@@ -84,8 +84,8 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 .results-summary {
   margin: 1rem 0;
   padding: 1rem;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-f8fafc);
+  border: 1px solid var(--bd-e2e8f0);
   border-radius: 8px;
 }
 
@@ -110,7 +110,7 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 
 .total-results {
   font-size: 1.1em;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   white-space: nowrap;
 }
 

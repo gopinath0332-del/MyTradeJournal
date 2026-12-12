@@ -70,7 +70,7 @@ const formatCurrency = (amount) => {
 }
 
 .trade-row:hover {
-  background-color: #f1f5f9;
+  background-color: var(--bg-f1f5f9);
 }
 
 .trade-row.profit {
@@ -83,7 +83,7 @@ const formatCurrency = (amount) => {
 
 td {
   padding: 8px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--bd-e2e8f0);
   white-space: nowrap;
   font-size: 0.875rem;
   vertical-align: middle;
@@ -161,12 +161,12 @@ td.loss {
 }
 
 .view-btn {
-  background-color: #e5e7eb;
-  color: #374151;
+  background-color: var(--bg-e5e7eb);
+  color: var(--fg-374151);
 }
 
 .view-btn:hover {
-  background-color: #d1d5db;
+  background-color: var(--bg-d1d5db);
 }
 
 .view-btn.has-remarks {

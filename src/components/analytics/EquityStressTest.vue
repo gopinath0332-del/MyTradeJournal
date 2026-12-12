@@ -146,7 +146,7 @@
               :cy="getY(percentiles.p95[TRADES_HORIZON] ?? 0)"
               r="4.5"
               fill="#16a34a"
-              stroke="#ffffff"
+              style="stroke: var(--color-surface)"
               stroke-width="1.5"
             />
             <circle
@@ -155,7 +155,7 @@
               :cy="getY(percentiles.p50[TRADES_HORIZON] ?? 0)"
               r="4.5"
               fill="#2563eb"
-              stroke="#ffffff"
+              style="stroke: var(--color-surface)"
               stroke-width="1.5"
             />
             <circle
@@ -164,7 +164,7 @@
               :cy="getY(percentiles.p5[TRADES_HORIZON] ?? 0)"
               r="4.5"
               fill="#dc2626"
-              stroke="#ffffff"
+              style="stroke: var(--color-surface)"
               stroke-width="1.5"
             />
 
@@ -467,10 +467,10 @@ const generatePathD = (path: number[]) => {
 <style scoped>
 .stress-test-analytics {
   padding: 1.5rem;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
   margin: 1rem 0;
 }
 
@@ -481,7 +481,7 @@ const generatePathD = (path: number[]) => {
 .analytics-title {
   margin: 0;
   font-size: 1.5rem;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -491,7 +491,7 @@ const generatePathD = (path: number[]) => {
 .analytics-subtitle {
   margin: 0.25rem 0 0 0;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .data-warning {
@@ -499,9 +499,9 @@ const generatePathD = (path: number[]) => {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem;
-  background: #fffbeb;
+  background: var(--bg-fffbeb);
   border: 1px solid #fcd34d;
-  color: #92400e;
+  color: var(--fg-92400e);
   border-radius: 8px;
   margin-bottom: 1.5rem;
   font-size: 0.875rem;
@@ -520,8 +520,8 @@ const generatePathD = (path: number[]) => {
 
 .metric-card {
   padding: 1.25rem;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-f9fafb);
+  border: 1px solid var(--bd-e5e7eb);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -531,7 +531,7 @@ const generatePathD = (path: number[]) => {
 .metric-label {
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-weight: 600;
   letter-spacing: 0.025em;
 }
@@ -539,7 +539,7 @@ const generatePathD = (path: number[]) => {
 .metric-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--fg-111827);
 }
 
 .metric-detail {
@@ -556,10 +556,10 @@ const generatePathD = (path: number[]) => {
 }
 
 .chart-section {
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   padding: 1.5rem;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bd-e5e7eb);
 }
 
 .section-header {
@@ -572,13 +572,13 @@ const generatePathD = (path: number[]) => {
 .section-header h4 {
   margin: 0;
   font-size: 1.125rem;
-  color: #374151;
+  color: var(--fg-374151);
   font-weight: 600;
 }
 
 .section-hint {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   font-style: italic;
 }
 
@@ -596,28 +596,28 @@ const generatePathD = (path: number[]) => {
 
 /* Grid & Baseline */
 .grid-line {
-  stroke: #f1f5f9;
+  stroke: var(--bd-f1f5f9);
   stroke-width: 1;
 }
 
 .grid-line.is-zero {
-  stroke: #e2e8f0;
+  stroke: var(--bd-e2e8f0);
   stroke-width: 1.5;
 }
 
 .zero-baseline {
-  stroke: #cbd5e1;
+  stroke: var(--bd-cbd5e1);
   stroke-width: 1.5;
 }
 
 /* Probability Cones */
 .cone-positive {
-  fill: #c6f6d5;
+  fill: var(--bg-c6f6d5);
   opacity: 0.65;
 }
 
 .cone-negative {
-  fill: #fecaca;
+  fill: var(--bg-fecaca);
   opacity: 0.6;
 }
 
@@ -652,7 +652,7 @@ const generatePathD = (path: number[]) => {
   gap: 2rem;
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
   flex-wrap: wrap;
 }
 

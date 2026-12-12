@@ -89,7 +89,7 @@ onUnmounted(() => {
 .heatmap-header h2 {
   font-size: 1.5rem;
   margin: 0;
-  color: #333;
+  color: var(--fg-333333);
 }
 
 @media (min-width: 768px) {
@@ -100,7 +100,7 @@ onUnmounted(() => {
 
 .no-data {
   text-align: center;
-  color: #6b7280;
+  color: var(--fg-6b7280);
   padding: 3rem;
   font-size: 1.1rem;
 }

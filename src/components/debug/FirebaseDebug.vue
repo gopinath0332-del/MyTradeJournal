@@ -218,23 +218,23 @@ const testTradeService = async() => {
   max-width: 800px;
   margin: 20px auto;
   padding: 20px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 8px;
-  background: #f9fafb;
+  background: var(--bg-f9fafb);
   font-family: 'Courier New', monospace;
 }
 
 .debug-section {
   margin-bottom: 20px;
   padding: 15px;
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 6px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--bd-d1d5db);
 }
 
 .debug-section h4 {
   margin: 0 0 10px 0;
-  color: #374151;
+  color: var(--fg-374151);
   font-size: 1.1rem;
 }
 
@@ -247,11 +247,11 @@ const testTradeService = async() => {
 
 .label, .env-key {
   font-weight: bold;
-  color: #4b5563;
+  color: var(--fg-4b5563);
 }
 
 .success {
-  color: #059669;
+  color: var(--fg-059669);
   font-weight: bold;
 }
 
@@ -261,7 +261,7 @@ const testTradeService = async() => {
 }
 
 .value, .env-value {
-  color: #6b7280;
+  color: var(--fg-6b7280);
 }
 
 .test-btn {
@@ -291,15 +291,15 @@ const testTradeService = async() => {
 }
 
 .test-result.success {
-  background: #ecfdf5;
+  background: var(--bg-ecfdf5);
   border-color: #10b981;
-  color: #064e3b;
+  color: var(--fg-064e3b);
 }
 
 .test-result.error {
-  background: #fef2f2;
+  background: var(--bg-fef2f2);
   border-color: #ef4444;
-  color: #7f1d1d;
+  color: var(--fg-7f1d1d);
 }
 
 .test-result pre {
@@ -309,11 +309,11 @@ const testTradeService = async() => {
 }
 
 .error-details {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: var(--bg-fef2f2);
+  border: 1px solid var(--bd-fecaca);
   border-radius: 6px;
   padding: 15px;
-  color: #7f1d1d;
+  color: var(--fg-7f1d1d);
 }
 
 .error-details pre {
@@ -322,7 +322,7 @@ const testTradeService = async() => {
 }
 
 .env-vars {
-  background: #f3f4f6;
+  background: var(--bg-f3f4f6);
   padding: 10px;
   border-radius: 4px;
 }

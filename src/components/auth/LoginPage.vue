@@ -132,8 +132,8 @@ const handleGoogleSignIn = async() => {
 }
 
 .error-message {
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
+  background: var(--bg-fee2e2);
+  border: 1px solid var(--bd-fca5a5);
   border-radius: 12px;
   padding: 1rem;
   margin-bottom: 1.5rem;
@@ -149,7 +149,7 @@ const handleGoogleSignIn = async() => {
 
 .error-message p {
   flex: 1;
-  color: #991b1b;
+  color: var(--fg-991b1b);
   margin: 0;
 }
 
@@ -157,7 +157,7 @@ const handleGoogleSignIn = async() => {
   background: none;
   border: none;
   font-size: 1.5rem;
-  color: #991b1b;
+  color: var(--fg-991b1b);
   cursor: pointer;
   padding: 0;
   width: 24px;
@@ -170,11 +170,11 @@ const handleGoogleSignIn = async() => {
 }
 
 .close-error:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--bg-000000-a5);
 }
 
 .login-card {
-  background: white;
+  background: var(--bg-ffffff);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   overflow: hidden;
@@ -186,7 +186,7 @@ const handleGoogleSignIn = async() => {
 
 .card-content h2 {
   font-size: 1.875rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 0.5rem;
   text-align: center;
 }
@@ -204,20 +204,20 @@ const handleGoogleSignIn = async() => {
   justify-content: center;
   gap: 0.75rem;
   padding: 0.875rem 1.5rem;
-  background: white;
-  border: 2px solid #e5e7eb;
+  background: var(--bg-ffffff);
+  border: 2px solid var(--bd-e5e7eb);
   border-radius: 12px;
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--fg-1f2937);
   cursor: pointer;
   transition: all 0.3s;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .google-btn:hover:not(:disabled) {
-  background: #f9fafb;
-  border-color: #d1d5db;
+  background: var(--bg-f9fafb);
+  border-color: var(--bd-d1d5db);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transform: translateY(-1px);
 }
@@ -235,7 +235,7 @@ const handleGoogleSignIn = async() => {
 .loading-spinner {
   width: 20px;
   height: 20px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid var(--bd-e5e7eb);
   border-top-color: #667eea;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -250,12 +250,12 @@ const handleGoogleSignIn = async() => {
 .features {
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--bd-e5e7eb);
 }
 
 .features h3 {
   font-size: 1.125rem;
-  color: #1e293b;
+  color: var(--fg-1e293b);
   margin-bottom: 1rem;
 }
 
@@ -270,7 +270,7 @@ const handleGoogleSignIn = async() => {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0;
-  color: #475569;
+  color: var(--fg-475569);
 }
 
 .feature-icon {

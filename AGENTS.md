@@ -41,7 +41,7 @@ Vue 3.5 (`<script setup>`, Composition API) · TypeScript 5.9 strict · Vite 7 �
 | `npm run build:no-check` | Faster build without type-check |
 | `npm run preview` | Serve the built `dist/` |
 
-Environment: copy `.env.example` to `.env.local` and fill in the `VITE_FIREBASE_*` values. Agents must not read or print `.env*` files.
+Environment: copy `.env.example` to `.env.local` and fill in the `VITE_FIREBASE_*` values. Agents must not read or print `.env*` files. Production builds (`deploy.yml`) get these values from GitHub Actions **secrets** with the same names. When you add a new `VITE_*` variable, add it to the workflow `env:` block too.
 
 ## Code map
 

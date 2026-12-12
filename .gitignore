@@ -28,3 +28,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# PWA dev build output
+dev-dist
+
+# Claude Code per-user settings
+.claude/settings.local.json
+
+# Personal trading data (keep local only)
+*.PDF
+*.pdf
+*.xlsx
+data/
+Zerodha*.csv

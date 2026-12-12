@@ -3,6 +3,7 @@ import pluginVue from 'eslint-plugin-vue'
 import tseslint from '@typescript-eslint/eslint-plugin'
 import tsparser from '@typescript-eslint/parser'
 import vueParser from 'vue-eslint-parser'
+import globals from 'globals'
 
 export default [
   // Ignore files (replaces .eslintignore)
@@ -11,6 +12,7 @@ export default [
       'node_modules/**',
       'dist/**',
       'dist-ssr/**',
+      'dev-dist/**',
       'build/**',
       '.env*',
       '*.log',
@@ -97,19 +99,7 @@ export default [
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: {
-        // Browser globals
-        window: 'readonly',
-        document: 'readonly',
-        console: 'readonly',
-        setTimeout: 'readonly',
-        localStorage: 'readonly',
-        confirm: 'readonly',
-        // Node globals for config files
-        process: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-        // Vite globals
-        import: 'readonly'
+        ...globals.browser
       }
     },
 
@@ -202,11 +192,22 @@ export default [
     }
   },
 
+  // TypeScript (in .ts and .vue) handles these better than the core rules,
+  // which misreport type-only params and enum members. Must come after the
+  // global block so it wins.
   {
-    files: ['vite.config.js', '*.config.js'],
+    files: ['**/*.ts', '**/*.tsx', '**/*.vue'],
+    rules: {
+      'no-unused-vars': 'off',
+      'no-undef': 'off'
+    }
+  },
+
+  {
+    files: ['vite.config.*', '*.config.js', 'scripts/**/*.js'],
     languageOptions: {
       globals: {
-        process: 'readonly'
+        ...globals.node
       }
     },
     rules: {

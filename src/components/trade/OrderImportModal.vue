@@ -256,7 +256,7 @@ const processCSV = (text) => {
 
     if (cleanParts.length < 6) continue
 
-    const [time, type, instrument, product, qtyStr, avgPriceStr, status] = cleanParts
+    const [time, type, instrument, , qtyStr, avgPriceStr, status] = cleanParts
     const qtyParts = qtyStr.split('/')
     const qty = parseFloat(qtyParts[qtyParts.length - 1]) || 0
     const avgPrice = parseFloat(avgPriceStr) || 0
@@ -388,7 +388,7 @@ const createClosureObj = (existingTrade, exitPrice, exitTime) => {
     exitDate,
     status: 'CLOSED',
     isClosure: true,
-    notes: (existingTrade.notes || '') + '\n[Imported exit from Zerodha]'
+    notes: `${existingTrade.notes || ''}\n[Imported exit from Zerodha]`
   }
 
 
@@ -456,7 +456,7 @@ const saveAllTrades = async() => {
   }
 }
 
-const editTrade = (trade, index) => {
+const editTrade = (trade, _index) => {
   startEditingTrade(trade)
 }
 

@@ -5,17 +5,17 @@
         Showing {{ totalCount }} {{ activeTab }} trade{{ totalCount !== 1 ? 's' : '' }}
       </div>
       <div class="trades-summary">
-      <div class="summary-stats">
-        <span v-if="profitableCount > 0" class="stats-item profit-count">
-          Profitable: {{ profitableCount }}
-        </span>
-        <span v-if="lossCount > 0" class="stats-item loss-count">
-          Loss: {{ lossCount }}
-        </span>
-        <span v-if="breakevenCount > 0" class="stats-item breakeven-count">
-          Breakeven: {{ breakevenCount }}
-        </span>
-      </div>
+        <div class="summary-stats">
+          <span v-if="profitableCount > 0" class="stats-item profit-count">
+            Profitable: {{ profitableCount }}
+          </span>
+          <span v-if="lossCount > 0" class="stats-item loss-count">
+            Loss: {{ lossCount }}
+          </span>
+          <span v-if="breakevenCount > 0" class="stats-item breakeven-count">
+            Breakeven: {{ breakevenCount }}
+          </span>
+        </div>
         <div class="metrics">
           <div
             class="metric-item net-profit"

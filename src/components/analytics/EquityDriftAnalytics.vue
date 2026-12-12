@@ -277,7 +277,7 @@
                   {{ tooltip.pnl >= 0 ? '+' : '' }}{{ formatCurrency(tooltip.pnl) }}
                 </span>
               </div>
-              <div class="tooltip-row" v-if="tooltip.regime">
+              <div v-if="tooltip.regime" class="tooltip-row">
                 <span class="tooltip-label">Regime:</span>
                 <span class="tooltip-val">{{ getRegimeName(tooltip.regime) }}</span>
               </div>
@@ -638,9 +638,9 @@ const formatAxisCurrency = (val) => {
   if (val === 0) return `${currencySymbol.value || '₹'}0`
   const abs = Math.abs(val)
   let formatted
-  if (abs >= 10000000) formatted = (abs / 10000000).toFixed(1).replace(/\.0$/, '') + 'Cr'
-  else if (abs >= 100000) formatted = (abs / 100000).toFixed(1).replace(/\.0$/, '') + 'L'
-  else if (abs >= 1000) formatted = (abs / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+  if (abs >= 10000000) formatted = `${(abs / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`
+  else if (abs >= 100000) formatted = `${(abs / 100000).toFixed(1).replace(/\.0$/, '')}L`
+  else if (abs >= 1000) formatted = `${(abs / 1000).toFixed(1).replace(/\.0$/, '')}k`
   else formatted = abs.toLocaleString('en-US')
 
   const sym = currencySymbol.value || '₹'

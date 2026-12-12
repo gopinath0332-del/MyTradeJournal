@@ -12,13 +12,13 @@ export interface MTFSecurity {
   leverage: number
 }
 
-let mtfSecurities: Map<string, MTFSecurity> = new Map()
+const mtfSecurities: Map<string, MTFSecurity> = new Map()
 let isLoaded = false
 
 /**
  * Load MTF data from JSON file in public folder
  */
-export const loadMTFData = async (): Promise<boolean> => {
+export const loadMTFData = async(): Promise<boolean> => {
   if (isLoaded && mtfSecurities.size > 0) {
     return true
   }

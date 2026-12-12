@@ -27,18 +27,18 @@ export const useLiveDataStore = defineStore('liveData', () => {
       // 1. Get all open trades for the active profile
       const allTrades = await tradeService.getAllTrades()
       const openTrades = allTrades.filter(t => !t.exitPrice || t.exitPrice === 0)
-      
+
       // 2. Extract unique symbols
       const symbols = [...new Set(openTrades.map(t => t.symbol))]
-      
+
       if (symbols.length > 0) {
         // 3. Fetch live prices
         const newQuotes = await yahooFinanceService.getQuotes(symbols)
-        
+
         // 4. Update prices state
         prices.value = { ...prices.value, ...newQuotes }
         lastUpdated.value = new Date().toISOString()
-        
+
         logger.info(`Updated live prices for ${Object.keys(newQuotes).length} symbols`, 'liveDataStore')
       }
     } catch (error) {

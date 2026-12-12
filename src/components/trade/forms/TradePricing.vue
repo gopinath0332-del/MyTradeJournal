@@ -88,7 +88,7 @@
     <!-- MTF-Specific Fields -->
     <div v-if="modelValue.fundingType === 'MTF'" class="mtf-section">
       <h3>MTF Leverage Details</h3>
-      
+
       <!-- Security Info if found -->
       <div v-if="mtfSecurityInfo" class="security-info">
         <div class="info-item">
@@ -256,7 +256,7 @@ const emit = defineEmits(['update:modelValue', 'calculate-pnl'])
 const { currencySymbol } = useProfiles()
 
 // Load MTF data on component mount
-onMounted(async () => {
+onMounted(async() => {
   await loadMTFData()
 })
 
@@ -273,11 +273,11 @@ const lastProcessedSymbol = ref<string>('')
 // Watch for symbol changes and auto-populate leverage
 watch(
   () => props.modelValue.symbol,
-  async (newSymbol) => {
+  async(newSymbol) => {
     if (!newSymbol || newSymbol === lastProcessedSymbol.value) return
-    
+
     lastProcessedSymbol.value = newSymbol
-    
+
     // Only auto-populate if this is MTF and leverage is not already set
     if (props.modelValue.fundingType === 'MTF' && !props.modelValue.mtfLeverage) {
       const leverage = getLeverageBySymbol(newSymbol)
@@ -312,7 +312,7 @@ watch(
     if (props.modelValue.fundingType === 'MTF' && props.modelValue.capitalUsed && props.modelValue.mtfLeverage) {
       const capitalUsed = parseFloat(String(props.modelValue.capitalUsed)) || 0
       const leverage = parseFloat(String(props.modelValue.mtfLeverage)) || 0
-      
+
       if (capitalUsed > 0 && leverage > 0) {
         // Calculate: Your Investment = Capital Used / Leverage
         const investedAmount = capitalUsed / leverage
@@ -363,19 +363,19 @@ const calculatedInterestPaid = computed(() => {
   // Zerodha MTF daily rate: 0.04% per day = 0.0004
   const dailyRate = 0.0004
   const borrowedAmount = calculatedBorrowedAmount.value
-  
+
   if (!props.modelValue.entryDate || !props.modelValue.exitDate) {
     return 0
   }
-  
+
   const entryDate = new Date(props.modelValue.entryDate)
   const exitDate = new Date(props.modelValue.exitDate)
   const daysHeld = Math.ceil((exitDate.getTime() - entryDate.getTime()) / (1000 * 60 * 60 * 24))
-  
+
   if (daysHeld <= 0) {
     return 0
   }
-  
+
   return borrowedAmount * dailyRate * daysHeld
 })
 

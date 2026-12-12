@@ -85,9 +85,7 @@
 
 <script setup>
 import { useAuth } from '@/composables/useAuth'
-import { useRouter } from 'vue-router'
 
-const router = useRouter()
 const { loading, error, signInWithGoogle, clearError } = useAuth()
 
 const handleGoogleSignIn = async() => {

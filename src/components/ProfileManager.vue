@@ -252,8 +252,6 @@
                   placeholder="Optional"
                 >
               </div>
-
-
             </details>
           </div>
 
@@ -331,7 +329,7 @@ const currencies = [
   { code: 'AUD', symbol: 'A$', flag: '🇦🇺' },
   { code: 'CAD', symbol: 'C$', flag: '🇨🇦' },
   { code: 'SGD', symbol: 'S$', flag: '🇸🇬' },
-  { code: 'USDT', symbol: '₮', flag: '🪙' },
+  { code: 'USDT', symbol: '₮', flag: '🪙' }
 ]
 
 const defaultFormData = {

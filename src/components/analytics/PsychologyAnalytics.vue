@@ -84,7 +84,7 @@ const formatCurrency = (value: number) => {
   const currency = currencyMap[currencySymbol.value] || 'INR'
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: currency,
+    currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 0
   }).format(value)

@@ -211,7 +211,7 @@ class OfflineDataManager {
               if (Date.now() > cached.expiration) {
                 keysToRemove.push(key)
               }
-            } catch (e) {
+            } catch {
               keysToRemove.push(key) // Remove corrupted entries
             }
           }

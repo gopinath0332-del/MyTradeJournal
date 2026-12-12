@@ -107,23 +107,43 @@ const scaledLots = computed(() => {
         <div class="input-row">
           <div class="input-group">
             <label>Capital (₹)</label>
-            <input v-model.number="capital" type="number" min="0" step="1000">
+            <input
+              v-model.number="capital"
+              type="number"
+              min="0"
+              step="1000"
+            >
           </div>
           <div class="input-group">
             <label>Base Risk (%)</label>
-            <input v-model.number="baseRisk" type="number" min="0.1" step="0.1">
+            <input
+              v-model.number="baseRisk"
+              type="number"
+              min="0.1"
+              step="0.1"
+            >
           </div>
         </div>
 
         <div class="input-row">
           <div class="input-group">
             <label>ATR (₹)</label>
-            <input v-model.number="atr" type="number" min="1" step="1">
+            <input
+              v-model.number="atr"
+              type="number"
+              min="1"
+              step="1"
+            >
             <span class="help-text">Used for Volatility Ratio</span>
           </div>
           <div class="input-group">
             <label>ATR Multiplier</label>
-            <input v-model.number="atrMultiplier" type="number" min="0.1" step="0.1">
+            <input
+              v-model.number="atrMultiplier"
+              type="number"
+              min="0.1"
+              step="0.1"
+            >
             <span class="help-text">Multiplier for stop distance</span>
           </div>
         </div>
@@ -131,12 +151,23 @@ const scaledLots = computed(() => {
         <div class="input-row">
           <div class="input-group">
             <label>Lot Multiplier</label>
-            <input v-model.number="lotMultiplier" type="number" min="1" step="1">
+            <input
+              v-model.number="lotMultiplier"
+              type="number"
+              min="1"
+              step="1"
+            >
             <span class="help-text">Units per lot — e.g. 1 (GOLDPETAL), 10 (CRUDEOIL Mini)</span>
           </div>
           <div class="input-group">
             <label>Entry Price (₹) <span class="optional-tag">optional</span></label>
-            <input v-model.number="entryPrice" type="number" min="0" step="0.01" placeholder="for capital deployed">
+            <input
+              v-model.number="entryPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="for capital deployed"
+            >
           </div>
         </div>
       </div>

@@ -131,22 +131,22 @@ For comprehensive feature documentation and development guides:
 
 ### Core Documentation
 
-- **[Feature Documentation](./docs/README.md)** - Complete feature specifications and roadmap
-- **[Analytics Features](./docs/analytics-features.md)** - Advanced analytics and performance metrics
+- **[Feature Documentation](./docs/ideas/README.md)** - Complete feature specifications and roadmap
+- **[Analytics Features](./docs/ideas/analytics-features.md)** - Advanced analytics and performance metrics
 - **[ESLint Configuration](./docs/ESLINT.md)** - Code quality rules and troubleshooting
-- **[Trade History Refactoring](./docs/TRADE_HISTORY_REFACTORING.md)** - Component architecture and refactoring details
+- **[Trade History Refactoring](./docs/archive/TRADE_HISTORY_REFACTORING.md)** - Component architecture and refactoring details
 
 ### Implementation Guides
 
-- **[Strategy Management](./docs/strategy-management.md)** - Trading strategies and risk management
-- **[Technical Features](./docs/technical-features.md)** - API integrations and infrastructure
-- **[Implementation Roadmap](./docs/implementation-roadmap.md)** - Development priorities and timeline
+- **[Strategy Management](./docs/ideas/strategy-management.md)** - Trading strategies and risk management
+- **[Technical Features](./docs/ideas/technical-features.md)** - API integrations and infrastructure
+- **[Implementation Roadmap](./docs/ideas/implementation-roadmap.md)** - Development priorities and timeline
 
 ### User Experience
 
-- **[UX & Mobile Features](./docs/ux-mobile-features.md)** - User experience and mobile optimization
-- **[AI & Automation](./docs/ai-automation.md)** - Machine learning and automation features
-- **[Learning & Community](./docs/learning-community.md)** - Educational and social features
+- **[UX & Mobile Features](./docs/ideas/ux-mobile-features.md)** - User experience and mobile optimization
+- **[AI & Automation](./docs/ideas/ai-automation.md)** - Machine learning and automation features
+- **[Learning & Community](./docs/ideas/learning-community.md)** - Educational and social features
 
 ## 🛠️ Troubleshooting
 
@@ -531,7 +531,7 @@ The TradeHistory component has been refactored into a modular architecture for b
 - Reusable components across the application
 - Enhanced developer experience
 
-See [docs/TRADE_HISTORY_REFACTORING.md](./docs/TRADE_HISTORY_REFACTORING.md) for detailed documentation.
+See [docs/archive/TRADE_HISTORY_REFACTORING.md](./docs/archive/TRADE_HISTORY_REFACTORING.md) for detailed documentation.
 
 ### 🎨 **UI & Utility Components**
 
@@ -654,22 +654,22 @@ For comprehensive feature documentation and development guides:
 
 ### Core Documentation
 
-- **[Feature Documentation](./docs/README.md)** - Complete feature specifications and roadmap
-- **[Analytics Features](./docs/analytics-features.md)** - Advanced analytics and performance metrics
+- **[Feature Documentation](./docs/ideas/README.md)** - Complete feature specifications and roadmap
+- **[Analytics Features](./docs/ideas/analytics-features.md)** - Advanced analytics and performance metrics
 - **[ESLint Configuration](./docs/ESLINT.md)** - Code quality rules and troubleshooting
-- **[Trade History Refactoring](./docs/TRADE_HISTORY_REFACTORING.md)** - Component architecture and refactoring details
+- **[Trade History Refactoring](./docs/archive/TRADE_HISTORY_REFACTORING.md)** - Component architecture and refactoring details
 
 ### Implementation Guides
 
-- **[Strategy Management](./docs/strategy-management.md)** - Trading strategies and risk management
-- **[Technical Features](./docs/technical-features.md)** - API integrations and infrastructure
-- **[Implementation Roadmap](./docs/implementation-roadmap.md)** - Development priorities and timeline
+- **[Strategy Management](./docs/ideas/strategy-management.md)** - Trading strategies and risk management
+- **[Technical Features](./docs/ideas/technical-features.md)** - API integrations and infrastructure
+- **[Implementation Roadmap](./docs/ideas/implementation-roadmap.md)** - Development priorities and timeline
 
 ### User Experience
 
-- **[UX & Mobile Features](./docs/ux-mobile-features.md)** - User experience and mobile optimization
-- **[AI & Automation](./docs/ai-automation.md)** - Machine learning and automation features
-- **[Learning & Community](./docs/learning-community.md)** - Educational and social features
+- **[UX & Mobile Features](./docs/ideas/ux-mobile-features.md)** - User experience and mobile optimization
+- **[AI & Automation](./docs/ideas/ai-automation.md)** - Machine learning and automation features
+- **[Learning & Community](./docs/ideas/learning-community.md)** - Educational and social features
 
 ## 🛠️ Troubleshooting
 

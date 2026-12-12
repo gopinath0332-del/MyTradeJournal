@@ -1,7 +1,7 @@
 <template>
   <div class="yearly-pnl-overview">
     <div v-if="effectiveLoading" class="overview-loading">
-      <div class="spinner"></div>
+      <div class="spinner" />
       <span>Loading multi-year P&L overview...</span>
     </div>
 
@@ -43,17 +43,17 @@
                   v-if="row.hits > 0"
                   class="bar-segment bar-hit"
                   :style="{ width: `${row.hitPct}%` }"
-                ></div>
+                />
                 <div
                   v-if="row.misses > 0"
                   class="bar-segment bar-miss"
                   :style="{ width: `${row.missPct}%` }"
-                ></div>
+                />
                 <div
                   v-if="row.hits === 0 && row.misses === 0"
                   class="bar-segment bar-empty"
                   style="width: 100%"
-                ></div>
+                />
               </div>
             </div>
 
@@ -71,17 +71,17 @@
                   v-if="row.grossProfit > 0"
                   class="bar-segment bar-profit"
                   :style="{ width: `${row.profitPct}%` }"
-                ></div>
+                />
                 <div
                   v-if="row.grossLoss > 0"
                   class="bar-segment bar-loss"
                   :style="{ width: `${row.lossPct}%` }"
-                ></div>
+                />
                 <div
                   v-if="row.grossProfit === 0 && row.grossLoss === 0"
                   class="bar-segment bar-empty"
                   style="width: 100%"
-                ></div>
+                />
               </div>
             </div>
           </div>
@@ -92,7 +92,7 @@
       <section class="overview-card">
         <header class="card-header">
           <div class="card-title-group">
-            <span class="legend-square" aria-hidden="true"></span>
+            <span class="legend-square" aria-hidden="true" />
             <h3 class="card-title">Profit Loss</h3>
           </div>
           <span class="card-subtitle">Click a tile for monthly breakdown</span>
@@ -119,13 +119,13 @@
                   @mouseenter="onTileHover($event, row.year, monthIdx, cell)"
                   @mouseleave="onTileLeave"
                   @click="cell && openMonthModal(row.year, monthIdx, cell)"
-                ></div>
+                />
               </div>
             </div>
 
             <!-- Month Footer Labels -->
             <div class="tile-footer-row">
-              <span class="tile-year-spacer"></span>
+              <span class="tile-year-spacer" />
               <div class="tile-month-labels">
                 <span v-for="m in monthLabels" :key="m" class="tile-month-label">{{ m }}</span>
               </div>
@@ -298,7 +298,7 @@ const effectiveLoading = computed<boolean>(() => {
   return props.isLoading || (props.trades === undefined && isFetching.value)
 })
 
-const fetchAllTrades = async () => {
+const fetchAllTrades = async() => {
   if (props.trades !== undefined) return
   isFetching.value = true
   loadError.value = null

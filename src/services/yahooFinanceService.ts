@@ -22,19 +22,19 @@ export const yahooFinanceService = {
     if (!YAHOO_FINANCE_ENABLED || !symbols.length) return {}
 
     const quotes: Record<string, StockQuote> = {}
-    
+
     // We fetch symbols in parallel to improve speed
-    const fetchPromises = symbols.map(async (symbol) => {
+    const fetchPromises = symbols.map(async(symbol) => {
       const formattedSymbol = symbol.includes('.') || symbol.includes(':') ? symbol : `${symbol}.NS`
-      
+
       // Using the v8/chart endpoint which is often more reliable
       const yahooUrl = `https://query2.finance.yahoo.com/v8/finance/chart/${formattedSymbol}?interval=1m&range=1d`
-      
+
       for (const getProxyUrl of PROXIES) {
         try {
           const proxyUrl = getProxyUrl(yahooUrl)
           const response = await fetch(proxyUrl)
-          
+
           if (!response.ok) continue
 
           let data: any
@@ -49,7 +49,7 @@ export const yahooFinanceService = {
           if (result && result.meta) {
             const meta = result.meta
             quotes[symbol] = {
-              symbol: symbol,
+              symbol,
               price: meta.regularMarketPrice,
               change: meta.regularMarketPrice - meta.chartPreviousClose,
               changePercent: ((meta.regularMarketPrice - meta.chartPreviousClose) / meta.chartPreviousClose) * 100,
@@ -57,7 +57,7 @@ export const yahooFinanceService = {
             }
             return // Success for this symbol
           }
-        } catch (error) {
+        } catch {
           // Silent fallback to next proxy
         }
       }

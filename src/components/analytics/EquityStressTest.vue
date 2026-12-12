@@ -252,7 +252,7 @@ const formatCurrency = (value: number) => {
   const currency = currencyMap[currencySymbol.value] || 'INR'
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: currency,
+    currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 0
   }).format(value)
@@ -262,9 +262,9 @@ const formatAxisCurrency = (val: number) => {
   if (val === 0) return `${currencySymbol.value || '₹'}0`
   const abs = Math.abs(val)
   let formatted
-  if (abs >= 10000000) formatted = (abs / 10000000).toFixed(1).replace(/\.0$/, '') + 'Cr'
-  else if (abs >= 100000) formatted = (abs / 100000).toFixed(1).replace(/\.0$/, '') + 'L'
-  else if (abs >= 1000) formatted = (abs / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+  if (abs >= 10000000) formatted = `${(abs / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`
+  else if (abs >= 100000) formatted = `${(abs / 100000).toFixed(1).replace(/\.0$/, '')}L`
+  else if (abs >= 1000) formatted = `${(abs / 1000).toFixed(1).replace(/\.0$/, '')}k`
   else formatted = abs.toLocaleString('en-US')
 
   const sym = currencySymbol.value || '₹'

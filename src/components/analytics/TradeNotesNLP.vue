@@ -286,8 +286,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { tradeService } from '@/firebase/tradeService'
-import { analyzeTradeNotes } from '@/types/nlp'
-import type { NLPAnalysis, EmotionalState } from '@/types/nlp'
+import { analyzeTradeNotes, type NLPAnalysis, type EmotionalState } from '@/types/nlp'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 
 const isLoading = ref(false)

@@ -15,7 +15,7 @@
           <table class="heatmap-table">
             <thead>
               <tr>
-                <th class="year-header"></th>
+                <th class="year-header" />
                 <th v-for="m in monthLabels" :key="m" class="month-header">{{ m }}</th>
               </tr>
             </thead>
@@ -60,7 +60,7 @@
         <div class="heatmap-legend">
           <span class="legend-label">Return %</span>
           <div class="legend-bar">
-            <div class="legend-gradient"></div>
+            <div class="legend-gradient" />
             <div class="legend-ticks">
               <span>{{ formatPct(-maxAbsPct) }}</span>
               <span>0</span>
@@ -73,17 +73,17 @@
         <div class="heatmap-summary">
           <div class="summary-stat">
             <span class="summary-label">Best Month</span>
-            <span class="summary-value positive" v-if="bestMonth">
+            <span v-if="bestMonth" class="summary-value positive">
               {{ bestMonth.label }}: {{ formatPct(bestMonth.returnPct) }}
             </span>
-            <span class="summary-value muted" v-else>—</span>
+            <span v-else class="summary-value muted">—</span>
           </div>
           <div class="summary-stat">
             <span class="summary-label">Worst Month</span>
-            <span class="summary-value negative" v-if="worstMonth">
+            <span v-if="worstMonth" class="summary-value negative">
               {{ worstMonth.label }}: {{ formatPct(worstMonth.returnPct) }}
             </span>
-            <span class="summary-value muted" v-else>—</span>
+            <span v-else class="summary-value muted">—</span>
           </div>
           <div class="summary-stat">
             <span class="summary-label">Avg Monthly Return</span>

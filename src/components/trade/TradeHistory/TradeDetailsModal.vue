@@ -30,22 +30,22 @@
         <!-- MTF Details Section -->
         <div v-if="trade.fundingType === 'MTF' && (trade.mtfLeverage || trade.investedAmount)" class="mtf-details-section">
           <div class="section-header">💰 MTF Leverage Details</div>
-          
+
           <div v-if="trade.mtfLeverage" class="detail-row">
             <span class="label">Leverage:</span>
             <span class="value">{{ trade.mtfLeverage }}x</span>
           </div>
-          
+
           <div v-if="trade.investedAmount" class="detail-row">
             <span class="label">Your Investment:</span>
             <span class="value highlight-blue">{{ formatVal(trade.investedAmount) }}</span>
           </div>
-          
+
           <div v-if="trade.borrowedAmount || (trade.capitalUsed && trade.investedAmount)" class="detail-row">
             <span class="label">Borrowed from Zerodha:</span>
             <span class="value highlight-orange">{{ formatVal(trade.borrowedAmount || (trade.capitalUsed - (trade.investedAmount || 0))) }}</span>
           </div>
-          
+
           <div v-if="trade.interestPaid" class="detail-row">
             <span class="label">Interest Paid:</span>
             <span class="value highlight-red">{{ formatVal(trade.interestPaid) }}</span>

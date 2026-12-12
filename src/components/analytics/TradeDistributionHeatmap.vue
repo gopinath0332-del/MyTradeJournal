@@ -23,7 +23,7 @@
     <div v-else class="heatmap-wrapper">
       <div class="heatmap-grid">
         <!-- Time Labels (X-Axis) -->
-        <div class="grid-cell time-label"></div>
+        <div class="grid-cell time-label" />
         <div
           v-for="hour in hours"
           :key="hour"
@@ -52,15 +52,15 @@
 
       <div class="heatmap-legend">
         <div class="legend-item">
-          <div class="legend-box loss"></div>
+          <div class="legend-box loss" />
           <span>Net Loss</span>
         </div>
         <div class="legend-item">
-          <div class="legend-box neutral"></div>
+          <div class="legend-box neutral" />
           <span>No Trades / Breakeven</span>
         </div>
         <div class="legend-item">
-          <div class="legend-box profit"></div>
+          <div class="legend-box profit" />
           <span>Net Profit</span>
         </div>
       </div>
@@ -106,7 +106,7 @@ const days = [
   { id: 2, name: 'Tuesday' },
   { id: 3, name: 'Wednesday' },
   { id: 4, name: 'Thursday' },
-  { id: 5, name: 'Friday' },
+  { id: 5, name: 'Friday' }
 ]
 
 const hours = Array.from({ length: 24 }, (_, i) => i)
@@ -175,8 +175,8 @@ const showTooltip = (event: MouseEvent, dayId: number, hour: number) => {
     y: event.clientY - 15,
     dayName: day?.name || '',
     time: hour,
-    pnl: pnl,
-    count: count
+    pnl,
+    count
   }
 }
 

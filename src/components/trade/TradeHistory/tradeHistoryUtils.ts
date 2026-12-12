@@ -16,9 +16,9 @@ export const formatDate = (dateStr: string): string => {
 /**
  * Format currency in INR
  */
-export const formatCurrency = (amount: number | null | undefined, symbol: string = '₹'): string => {
+export const formatCurrency = (amount: number | null | undefined, symbol = '₹'): string => {
   if (amount === null || amount === undefined) return ''
-  
+
   const currencyMap: Record<string, string> = {
     '₹': 'INR',
     '$': 'USD',
@@ -26,12 +26,12 @@ export const formatCurrency = (amount: number | null | undefined, symbol: string
     '£': 'GBP',
     '¥': 'JPY'
   }
-  
+
   const currency = currencyMap[symbol] || 'INR'
-  
+
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: currency,
+    currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   }).format(amount)

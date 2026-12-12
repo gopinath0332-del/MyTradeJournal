@@ -534,11 +534,11 @@ const formatAxisCurrency = (val) => {
   const abs = Math.abs(val)
   let formatted
   if (abs >= 10000000) {
-    formatted = (abs / 10000000).toFixed(1).replace(/\.0$/, '') + 'Cr'
+    formatted = `${(abs / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`
   } else if (abs >= 100000) {
-    formatted = (abs / 100000).toFixed(1).replace(/\.0$/, '') + 'L'
+    formatted = `${(abs / 100000).toFixed(1).replace(/\.0$/, '')}L`
   } else if (abs >= 1000) {
-    formatted = (abs / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+    formatted = `${(abs / 1000).toFixed(1).replace(/\.0$/, '')}k`
   } else {
     formatted = abs.toLocaleString('en-US')
   }

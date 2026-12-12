@@ -8,7 +8,7 @@ import { loadMTFData, getLeverageBySymbol, getMTFSecurity, isMTFDataLoaded } fro
 const isLoading = ref(false)
 
 export const useMTFLeverageData = () => {
-  onMounted(async () => {
+  onMounted(async() => {
     if (!isMTFDataLoaded()) {
       isLoading.value = true
       await loadMTFData()

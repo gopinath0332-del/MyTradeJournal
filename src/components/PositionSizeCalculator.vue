@@ -237,7 +237,7 @@ const scaledLots = computed(() => {
         </div>
 
         <div v-if="volatilityRatio > 0 && volatilityRatio < 0.5" class="scaling-alert warning">
-          <h4>⚠️ Low Volatility Ratio ({{ volatilityRatio.toFixed(2) }})</h4>
+          <h4>Low Volatility Ratio ({{ volatilityRatio.toFixed(2) }})</h4>
           <p>The stoploss is inside normal market noise range. Expect more frequent stop-outs before trailing stop moves.</p>
           <div class="scaling-recommendation">
             <span>Recommended Lot Scaling:</span>
@@ -247,7 +247,7 @@ const scaledLots = computed(() => {
         </div>
 
         <div v-if="volatilityRatio >= 0.5" class="scaling-alert good">
-          <h4>✅ Robust Stoploss (Ratio: {{ volatilityRatio.toFixed(2) }})</h4>
+          <h4>Robust Stoploss (Ratio: {{ volatilityRatio.toFixed(2) }})</h4>
           <p>The stoploss has a reasonable chance of surviving normal market swings.</p>
         </div>
       </div>
@@ -287,9 +287,9 @@ const scaledLots = computed(() => {
 
 .card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .full-width {
@@ -309,7 +309,7 @@ const scaledLots = computed(() => {
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   border: 2px solid var(--bd-d1d5db);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--bg-ffffff);
   color: var(--fg-374151);
   font-size: 0.875rem;
@@ -319,12 +319,12 @@ const scaledLots = computed(() => {
 }
 
 .inst-btn:hover {
-  border-color: #42b883;
-  color: #42b883;
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 .inst-btn.active {
-  border-color: #42b883;
+  border-color: #2563eb;
   background: var(--bg-f0fdf4);
   color: var(--fg-166534);
 }
@@ -350,7 +350,7 @@ const scaledLots = computed(() => {
   gap: 0.5rem;
   background: var(--bg-f0fdf4);
   border: 1px solid var(--bd-bbf7d0);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 0.6rem 1rem;
   margin-bottom: 1rem;
   font-size: 0.875rem;
@@ -369,19 +369,19 @@ const scaledLots = computed(() => {
 .optional-tag {
   font-size: 0.75rem;
   font-weight: 400;
-  color: #9ca3af;
+  color: #94a3b8;
   margin-left: 0.4rem;
 }
 
 .stat-sub {
   display: block;
   font-size: 0.7rem;
-  color: #9ca3af;
+  color: #94a3b8;
   margin-top: 0.15rem;
 }
 
 .muted-text {
-  color: #9ca3af;
+  color: #94a3b8;
   font-size: 0.85rem;
 }
 
@@ -423,8 +423,8 @@ const scaledLots = computed(() => {
 
 .input-group input:focus {
   outline: none;
-  border-color: #42b883;
-  box-shadow: 0 0 0 3px rgba(66, 184, 131, 0.2);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
 .help-text {
@@ -444,13 +444,13 @@ const scaledLots = computed(() => {
 .stat-box {
   background: var(--bg-f9fafb);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
 .stat-box.warning {
   background: var(--bg-fffbeb);
-  border-color: #fcd34d;
+  border-color: #f59e0b;
 }
 
 .stat-box.good {
@@ -476,7 +476,7 @@ const scaledLots = computed(() => {
 
 .constraint-alert {
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.9rem;
 }
 
@@ -527,7 +527,7 @@ const scaledLots = computed(() => {
 .big-lots {
   font-size: 4rem;
   font-weight: 700;
-  color: #42b883;
+  color: #2563eb;
   line-height: 1;
 }
 
@@ -541,7 +541,7 @@ const scaledLots = computed(() => {
   text-align: left;
   background: var(--bg-f8f9fa);
   padding: 1rem 1.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -553,7 +553,7 @@ const scaledLots = computed(() => {
 .scaling-alert {
   text-align: left;
   padding: 1.25rem;
-  border-radius: 8px;
+  border-radius: 6px;
   margin-top: 1rem;
 }
 
@@ -564,7 +564,7 @@ const scaledLots = computed(() => {
 
 .scaling-alert.warning {
   background: var(--bg-fffbeb);
-  border: 1px solid #fcd34d;
+  border: 1px solid #f59e0b;
   color: var(--fg-92400e);
 }
 

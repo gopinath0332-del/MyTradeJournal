@@ -124,23 +124,22 @@ onUnmounted(() => {
   padding: 0.5rem 1rem;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--fg-1f2937);
   cursor: pointer;
   font-size: 0.9rem;
   transition: all 0.2s ease;
   min-width: 200px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .selector-trigger:hover {
   background: var(--bg-f9fafb);
-  border-color: #4CAF50;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-color: #10b981;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .selector-trigger.active {
-  border-color: #4CAF50;
+  border-color: #10b981;
   box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
 }
 
@@ -188,8 +187,7 @@ onUnmounted(() => {
   left: 0;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 8px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
   min-width: 280px;
   z-index: 1000;
 }
@@ -259,7 +257,7 @@ onUnmounted(() => {
 }
 
 .check-mark {
-  color: #4CAF50;
+  color: #10b981;
   font-size: 1.2rem;
   font-weight: bold;
 }
@@ -284,7 +282,7 @@ onUnmounted(() => {
 
 .manage-btn:hover {
   background: var(--bg-f3f4f6);
-  border-color: #4CAF50;
+  border-color: #10b981;
   color: var(--fg-166534);
 }
 

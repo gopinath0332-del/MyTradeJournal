@@ -106,7 +106,7 @@ const handlePnLAmountChange = (event) => {
 .trade-summary {
   background-color: var(--bg-f8fafc);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1rem;
 }
@@ -168,7 +168,7 @@ const handlePnLAmountChange = (event) => {
 }
 
 .profit {
-  color: #22c55e;
+  color: #10b981;
 }
 
 .loss {

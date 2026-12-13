@@ -2,7 +2,6 @@
   <div class="sequence-analytics">
     <div class="analytics-header">
       <h3>
-        <span class="icon">🔄</span>
         Trade Sequence Analysis
       </h3>
       <p class="subtitle">Markov chain analysis of trading patterns and probabilities</p>
@@ -11,7 +10,6 @@
     <LoadingSpinner v-if="isLoading" message="Analyzing trade sequences..." />
 
     <div v-else-if="!hasData" class="empty-state">
-      <div class="empty-icon">📊</div>
       <h4>Insufficient Data</h4>
       <p>Need at least 10 closed trades to perform sequence analysis.</p>
     </div>
@@ -94,15 +92,12 @@
 
         <div class="key-insights">
           <div class="insight">
-            <span class="insight-icon">🎯</span>
             <span>Recovery Rate: <strong>{{ (metrics.recoveryRate * 100).toFixed(1) }}%</strong> (Win after Loss)</span>
           </div>
           <div class="insight">
-            <span class="insight-icon">📈</span>
             <span>Win Momentum: <strong>{{ (metrics.transitionMatrix.WW * 100).toFixed(1) }}%</strong> (Win after Win)</span>
           </div>
           <div class="insight">
-            <span class="insight-icon">📉</span>
             <span>Loss Streak Risk: <strong>{{ (metrics.transitionMatrix.LL * 100).toFixed(1) }}%</strong> (Loss after Loss)</span>
           </div>
         </div>
@@ -113,7 +108,6 @@
         <h4>Streak Analysis</h4>
         <div class="streak-cards">
           <div class="streak-card win">
-            <div class="streak-icon">🔥</div>
             <div class="streak-title">Longest Win Streak</div>
             <div class="streak-number">{{ metrics.streakAnalysis.longestWinStreak.length }} trades</div>
             <div class="streak-pnl">{{ formatCurrency(metrics.streakAnalysis.longestWinStreak.totalPnL) }}</div>
@@ -124,7 +118,6 @@
           </div>
 
           <div class="streak-card loss">
-            <div class="streak-icon">❄️</div>
             <div class="streak-title">Longest Loss Streak</div>
             <div class="streak-number">{{ metrics.streakAnalysis.longestLossStreak.length }} trades</div>
             <div class="streak-pnl">{{ formatCurrency(metrics.streakAnalysis.longestLossStreak.totalPnL) }}</div>
@@ -135,7 +128,6 @@
           </div>
 
           <div class="streak-card neutral">
-            <div class="streak-icon">📊</div>
             <div class="streak-title">Average Streaks</div>
             <div class="avg-streaks">
               <div class="avg-item">
@@ -358,7 +350,7 @@ onMounted(async() => {
 .sequence-analytics {
   padding: 1.5rem;
   background: var(--bg-f9fafb);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .analytics-header {
@@ -388,7 +380,7 @@ onMounted(async() => {
   padding: 3rem;
   text-align: center;
   background: var(--bg-ffffff);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .empty-icon {
@@ -417,9 +409,9 @@ onMounted(async() => {
 .current-status-card,
 .prediction-card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .current-status-card h4,
@@ -440,23 +432,23 @@ onMounted(async() => {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
   font-size: 1.125rem;
 }
 
 .status-badge.win {
-  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
+  background: var(--bg-d1fae5);
   color: var(--fg-065f46);
 }
 
 .status-badge.loss {
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fee2e2);
   color: var(--fg-991b1b);
 }
 
 .status-badge.breakeven {
-  background: linear-gradient(135deg, var(--bg-e5e7eb) 0%, var(--bg-d1d5db) 100%);
+  background: var(--bg-e5e7eb);
   color: var(--fg-374151);
 }
 
@@ -508,22 +500,22 @@ onMounted(async() => {
   flex: 1;
   height: 24px;
   background: var(--bg-f3f4f6);
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
 }
 
 .prediction-bar {
   height: 100%;
-  border-radius: 12px;
+  border-radius: 6px;
   transition: width 0.3s ease;
 }
 
 .prediction-bar.win {
-  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  background: #10b981;
 }
 
 .prediction-bar.loss {
-  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+  background: #ef4444;
 }
 
 .prediction-value {
@@ -540,7 +532,7 @@ onMounted(async() => {
   gap: 0.5rem;
   padding: 0.75rem;
   background: var(--bg-f3f4f6);
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.875rem;
 }
 
@@ -554,17 +546,17 @@ onMounted(async() => {
 }
 
 .sample-size {
-  color: #9ca3af;
+  color: #94a3b8;
   margin-left: auto;
 }
 
 /* Transition Matrix */
 .transition-matrix-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .transition-matrix-section h4 {
@@ -584,7 +576,7 @@ onMounted(async() => {
   grid-template-columns: auto 1fr 1fr;
   gap: 1px;
   background: var(--bg-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
   margin-bottom: 1.5rem;
 }
@@ -622,17 +614,17 @@ onMounted(async() => {
 }
 
 .matrix-cell.value.high {
-  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
+  background: var(--bg-d1fae5);
   color: var(--fg-065f46);
 }
 
 .matrix-cell.value.medium {
-  background: linear-gradient(135deg, var(--bg-fef3c7) 0%, var(--bg-fde68a) 100%);
+  background: var(--bg-fef3c7);
   color: var(--fg-92400e);
 }
 
 .matrix-cell.value.low {
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fee2e2);
   color: var(--fg-991b1b);
 }
 
@@ -660,10 +652,10 @@ onMounted(async() => {
 /* Streak Analysis */
 .streak-analysis-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .streak-analysis-section h4 {
@@ -680,20 +672,20 @@ onMounted(async() => {
 
 .streak-card {
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 6px;
   text-align: center;
 }
 
 .streak-card.win {
-  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
+  background: var(--bg-d1fae5);
 }
 
 .streak-card.loss {
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fee2e2);
 }
 
 .streak-card.neutral {
-  background: linear-gradient(135deg, var(--bg-dbeafe) 0%, var(--bg-bfdbfe) 100%);
+  background: var(--bg-dbeafe);
 }
 
 .streak-icon {
@@ -759,10 +751,10 @@ onMounted(async() => {
 /* Patterns Section */
 .patterns-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .patterns-section h4 {
@@ -787,14 +779,13 @@ onMounted(async() => {
   padding: 1rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 10px;
+  border-radius: 6px;
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pattern-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .pattern-visual {
@@ -856,9 +847,9 @@ onMounted(async() => {
 /* Timeline Section */
 .timeline-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .timeline-section h4 {
@@ -895,12 +886,12 @@ onMounted(async() => {
 }
 
 .timeline-node.win .node-icon {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: #10b981;
   color: white;
 }
 
 .timeline-node.loss .node-icon {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  background: #ef4444;
   color: white;
 }
 

@@ -63,9 +63,9 @@
     <!-- Live Status Footer -->
     <div v-if="activeTab === 'open' && activeProfile?.settings?.fetchLiveData" class="history-footer">
       <div class="live-status-footer">
-        <span v-if="isLiveDataLoading" class="loading-text">🔄 Fetching live prices...</span>
-        <span v-else-if="lastUpdated" class="updated-text">✅ Live prices updated at {{ formatTime(lastUpdated) }}</span>
-        <span v-else class="error-text">❌ Failed to fetch live prices</span>
+        <span v-if="isLiveDataLoading" class="loading-text">Fetching live prices...</span>
+        <span v-else-if="lastUpdated" class="updated-text">Live prices updated at {{ formatTime(lastUpdated) }}</span>
+        <span v-else class="error-text">Failed to fetch live prices</span>
       </div>
     </div>
   </div>

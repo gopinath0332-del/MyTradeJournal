@@ -39,7 +39,7 @@ defineEmits<{
 .tabs {
   display: flex;
   background-color: var(--bg-f8fafc);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 4px;
   gap: 4px;
 }
@@ -66,7 +66,7 @@ defineEmits<{
 .tab-button.active {
   background-color: #3b82f6;
   color: white;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 @media (min-width: 768px) {

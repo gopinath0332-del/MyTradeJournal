@@ -86,7 +86,7 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
   padding: 1rem;
   background-color: var(--bg-f8fafc);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .summary-container {
@@ -157,8 +157,8 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 }
 
 .net-profit.profit {
-  background-color: rgba(66, 184, 131, 0.1);
-  color: #42b883;
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
 }
 
 .net-profit.loss {
@@ -172,8 +172,8 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 }
 
 .profit-count {
-  background-color: rgba(66, 184, 131, 0.1);
-  color: #42b883;
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
 }
 
 .loss-count {

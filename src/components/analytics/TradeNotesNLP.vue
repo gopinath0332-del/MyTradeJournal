@@ -2,7 +2,6 @@
   <div class="notes-nlp">
     <div class="analytics-header">
       <h3>
-        <span class="icon">💬</span>
         Trade Notes NLP Analysis
       </h3>
       <p class="subtitle">Natural language processing insights from your trading notes</p>
@@ -11,7 +10,6 @@
     <LoadingSpinner v-if="isLoading" message="Analyzing trade notes..." />
 
     <div v-else-if="!hasData" class="empty-state">
-      <div class="empty-icon">📝</div>
       <h4>No Trade Notes Available</h4>
       <p>Start adding notes to your trades to get NLP insights about your trading psychology and patterns.</p>
     </div>
@@ -20,7 +18,6 @@
       <!-- Overall Metrics -->
       <div class="metrics-overview">
         <div class="metric-card">
-          <div class="metric-icon">📊</div>
           <div class="metric-content">
             <div class="metric-label">Notes Analyzed</div>
             <div class="metric-value">{{ analysis.notesWithContent }} / {{ analysis.totalNotes }}</div>
@@ -38,7 +35,6 @@
         </div>
 
         <div class="metric-card">
-          <div class="metric-icon">📏</div>
           <div class="metric-content">
             <div class="metric-label">Avg Note Length</div>
             <div class="metric-value">{{ Math.round(analysis.avgNoteLength) }}</div>
@@ -47,7 +43,6 @@
         </div>
 
         <div class="metric-card">
-          <div class="metric-icon">🎯</div>
           <div class="metric-content">
             <div class="metric-label">Actionable Notes</div>
             <div class="metric-value">{{ actionablePercent }}%</div>
@@ -58,7 +53,7 @@
 
       <!-- Key Insights -->
       <div v-if="analysis.insights.length > 0" class="insights-section">
-        <h4>💡 Key Insights</h4>
+        <h4>Key Insights</h4>
         <div class="insights-grid">
           <div
             v-for="(insight, index) in analysis.insights"
@@ -83,7 +78,7 @@
 
       <!-- Discipline Scorecard -->
       <div class="discipline-section">
-        <h4>🎯 Discipline Scorecard</h4>
+        <h4>Discipline Scorecard</h4>
         <div class="discipline-grid">
           <div class="discipline-card">
             <div class="discipline-header">
@@ -135,17 +130,14 @@
 
           <div class="discipline-stats">
             <div class="stat-item positive">
-              <span class="stat-icon">✅</span>
               <span class="stat-label">Positive Reinforcement</span>
               <span class="stat-value">{{ analysis.discipline.positiveReinforcement }}</span>
             </div>
             <div class="stat-item negative">
-              <span class="stat-icon">⚠️</span>
               <span class="stat-label">Negative Patterns</span>
               <span class="stat-value">{{ analysis.discipline.negativePatterns }}</span>
             </div>
             <div class="stat-item">
-              <span class="stat-icon">💡</span>
               <span class="stat-label">Actionable Insights</span>
               <span class="stat-value">{{ analysis.discipline.actionableInsights }}</span>
             </div>
@@ -155,7 +147,7 @@
 
       <!-- Emotional Patterns -->
       <div v-if="analysis.emotionalPatterns.length > 0" class="emotions-section">
-        <h4>😊 Emotional Patterns</h4>
+        <h4>Emotional Patterns</h4>
         <div class="emotions-grid">
           <div
             v-for="pattern in analysis.emotionalPatterns"
@@ -191,7 +183,7 @@
 
       <!-- Top Keywords -->
       <div v-if="analysis.topKeywords.length > 0" class="keywords-section">
-        <h4>🔤 Top Keywords</h4>
+        <h4>Top Keywords</h4>
         <div class="keywords-cloud">
           <div
             v-for="keyword in topKeywordsToShow"
@@ -232,7 +224,7 @@
 
       <!-- Sentiment Trend -->
       <div v-if="analysis.sentimentTrend.length > 1" class="sentiment-trend-section">
-        <h4>📈 Sentiment Over Time</h4>
+        <h4>Sentiment Over Time</h4>
         <div class="trend-chart">
           <svg
             ref="trendSvg"
@@ -336,12 +328,12 @@ const sentimentPath = computed(() => {
 // Helper functions
 function getSentimentIcon(type: string): string {
   const icons: Record<string, string> = {
-    positive: '😊',
-    negative: '😟',
-    neutral: '😐',
-    mixed: '🤔'
+    positive: '',
+    negative: '',
+    neutral: '',
+    mixed: ''
   }
-  return icons[type] || '😐'
+  return icons[type] || ''
 }
 
 function getSentimentLabel(type: string): string {
@@ -356,26 +348,26 @@ function getSentimentLabel(type: string): string {
 
 function getInsightIcon(type: string): string {
   const icons: Record<string, string> = {
-    warning: '⚠️',
-    tip: '💡',
-    pattern: '🔍',
-    correlation: '📊'
+    warning: '',
+    tip: '',
+    pattern: '',
+    correlation: ''
   }
-  return icons[type] || '💡'
+  return icons[type] || ''
 }
 
 function getEmotionIcon(emotion: EmotionalState): string {
   const icons: Record<EmotionalState, string> = {
-    confident: '💪',
-    fearful: '😰',
-    greedy: '🤑',
-    disciplined: '🎯',
-    frustrated: '😤',
-    calm: '😌',
-    excited: '🤩',
-    anxious: '😟'
+    confident: '',
+    fearful: '',
+    greedy: '',
+    disciplined: '',
+    frustrated: '',
+    calm: '',
+    excited: '',
+    anxious: ''
   }
-  return icons[emotion] || '😐'
+  return icons[emotion] || ''
 }
 
 function getScoreClass(score: number): string {
@@ -526,23 +518,23 @@ onMounted(() => {
 
 .metric-card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
   display: flex;
   gap: 1rem;
 }
 
 .metric-card.sentiment.positive {
-  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
+  background: var(--bg-d1fae5);
 }
 
 .metric-card.sentiment.negative {
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fee2e2);
 }
 
 .metric-card.sentiment.neutral {
-  background: linear-gradient(135deg, var(--bg-f3f4f6) 0%, var(--bg-e5e7eb) 100%);
+  background: var(--bg-f3f4f6);
 }
 
 .metric-icon {
@@ -574,9 +566,9 @@ onMounted(() => {
 /* Insights Section */
 .insights-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .insights-section h4 {
@@ -593,19 +585,18 @@ onMounted(() => {
 
 .insight-card {
   padding: 1.25rem;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 2px solid var(--bd-e5e7eb);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .insight-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .insight-card.warning {
   background: var(--bg-fef3c7);
-  border-color: #fbbf24;
+  border-color: #f59e0b;
 }
 
 .insight-card.tip {
@@ -615,7 +606,7 @@ onMounted(() => {
 
 .insight-card.pattern {
   background: var(--bg-e9d5ff);
-  border-color: #a855f7;
+  border-color: #3b82f6;
 }
 
 .insight-card.correlation {
@@ -672,9 +663,9 @@ onMounted(() => {
 /* Discipline Section */
 .discipline-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .discipline-section h4 {
@@ -692,7 +683,7 @@ onMounted(() => {
 .discipline-card {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .discipline-header {
@@ -742,19 +733,19 @@ onMounted(() => {
 }
 
 .discipline-fill.excellent {
-  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  background: #10b981;
 }
 
 .discipline-fill.good {
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  background: #3b82f6;
 }
 
 .discipline-fill.fair {
-  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+  background: #f59e0b;
 }
 
 .discipline-fill.poor {
-  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+  background: #ef4444;
 }
 
 .discipline-stats {
@@ -771,7 +762,7 @@ onMounted(() => {
   gap: 0.75rem;
   padding: 1rem;
   background: var(--bg-ffffff);
-  border-radius: 8px;
+  border-radius: 6px;
   border: 2px solid var(--bd-e5e7eb);
 }
 
@@ -804,9 +795,9 @@ onMounted(() => {
 /* Emotions Section */
 .emotions-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .emotions-section h4 {
@@ -825,13 +816,12 @@ onMounted(() => {
   padding: 1.25rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 10px;
+  border-radius: 6px;
   transition: transform 0.2s ease;
 }
 
 .emotion-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .emotion-header {
@@ -886,9 +876,9 @@ onMounted(() => {
 /* Keywords Section */
 .keywords-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .keywords-section h4 {
@@ -904,7 +894,7 @@ onMounted(() => {
   margin-bottom: 2rem;
   padding: 1.5rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .keyword-tag {
@@ -916,7 +906,6 @@ onMounted(() => {
 }
 
 .keyword-tag:hover {
-  transform: scale(1.1);
 }
 
 .keyword-tag.high-win {
@@ -980,9 +969,9 @@ onMounted(() => {
 /* Sentiment Trend Section */
 .sentiment-trend-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .sentiment-trend-section h4 {
@@ -1006,7 +995,7 @@ onMounted(() => {
   align-items: center;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.875rem;
 }
 

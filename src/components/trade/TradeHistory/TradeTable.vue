@@ -58,9 +58,7 @@
           <td>{{ formatDate(trade.entryDate) }}</td>
           <td>
             {{ trade.symbol }}
-            <span v-if="trade.failureModes && trade.failureModes.length > 0" class="failure-indicator" title="Has failure analysis">
-              🔍
-            </span>
+            <span v-if="trade.failureModes && trade.failureModes.length > 0" class="failure-indicator" title="Has failure analysis" />
           </td>
           <td :class="{ 'type-buy': trade.type === 'BUY', 'type-sell': trade.type === 'SELL' }">
             {{ trade.type }}
@@ -103,7 +101,7 @@
         <tr v-if="!isLoading && trades.length === 0">
           <td :colspan="activeTab === 'open' ? 9 : 8" class="empty-state-cell">
             <EmptyState
-              icon="📈"
+              icon=""
               :title="`No ${activeTab} trades found`"
               :message="activeTab === 'open' ? 'No open trades at the moment' : 'Try adjusting your filters or add some trades to get started'"
               :full-height="false"
@@ -193,7 +191,7 @@ table {
   border-collapse: collapse;
   margin-top: 1rem;
   background: var(--bg-ffffff);
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
   min-width: 800px;
   font-size: 0.875rem;
@@ -260,7 +258,7 @@ tr:hover {
 }
 
 .type-buy {
-  color: #42b883;
+  color: #2563eb;
 }
 
 .type-sell {
@@ -268,7 +266,7 @@ tr:hover {
 }
 
 tr.profit {
-  background-color: rgba(66, 184, 131, 0.05);
+  background-color: rgba(37, 99, 235, 0.05);
 }
 
 tr.loss {
@@ -276,7 +274,7 @@ tr.loss {
 }
 
 td.profit {
-  color: #42b883;
+  color: #2563eb;
   font-weight: 600;
 }
 
@@ -346,7 +344,7 @@ td.loss {
 }
 
 .edit-btn {
-  background-color: #4CAF50;
+  background-color: #10b981;
   color: white;
   border: none;
 }

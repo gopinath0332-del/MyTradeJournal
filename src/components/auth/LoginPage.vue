@@ -3,13 +3,12 @@
     <div class="login-container">
       <!-- Logo/Header -->
       <div class="login-header">
-        <h1>📈 Trading Journal</h1>
+        <h1>Trading Journal</h1>
         <p class="tagline">Track, Analyze, and Improve Your Trading</p>
       </div>
 
       <!-- Error Message -->
       <div v-if="error" class="error-message">
-        <span class="error-icon">⚠️</span>
         <p>{{ error }}</p>
         <button class="close-error" @click="clearError">×</button>
       </div>
@@ -55,19 +54,15 @@
             <h3>Why use our Trading Journal?</h3>
             <ul>
               <li>
-                <span class="feature-icon">📊</span>
                 Track all your trades in one place
               </li>
               <li>
-                <span class="feature-icon">📈</span>
                 Analyze performance with detailed statistics
               </li>
               <li>
-                <span class="feature-icon">🎯</span>
                 Learn from your wins and losses
               </li>
               <li>
-                <span class="feature-icon">🔐</span>
                 Secure and private - your data stays yours
               </li>
             </ul>
@@ -105,7 +100,7 @@ const handleGoogleSignIn = async() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--color-bg);
   padding: 2rem;
 }
 
@@ -117,13 +112,12 @@ const handleGoogleSignIn = async() => {
 .login-header {
   text-align: center;
   margin-bottom: 2rem;
-  color: white;
+  color: var(--color-text);
 }
 
 .login-header h1 {
   font-size: 2.5rem;
   margin-bottom: 0.5rem;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .tagline {
@@ -134,7 +128,7 @@ const handleGoogleSignIn = async() => {
 .error-message {
   background: var(--bg-fee2e2);
   border: 1px solid var(--bd-fca5a5);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1.5rem;
   display: flex;
@@ -175,8 +169,8 @@ const handleGoogleSignIn = async() => {
 
 .login-card {
   background: var(--bg-ffffff);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--color-border);
   overflow: hidden;
 }
 
@@ -206,20 +200,18 @@ const handleGoogleSignIn = async() => {
   padding: 0.875rem 1.5rem;
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 1rem;
   font-weight: 600;
   color: var(--fg-1f2937);
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .google-btn:hover:not(:disabled) {
   background: var(--bg-f9fafb);
   border-color: var(--bd-d1d5db);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .google-btn:disabled {
@@ -236,7 +228,7 @@ const handleGoogleSignIn = async() => {
   width: 20px;
   height: 20px;
   border: 3px solid var(--bd-e5e7eb);
-  border-top-color: #667eea;
+  border-top-color: #2563eb;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -280,8 +272,7 @@ const handleGoogleSignIn = async() => {
 .login-footer {
   text-align: center;
   margin-top: 2rem;
-  color: white;
-  opacity: 0.9;
+  color: var(--color-text-muted);
 }
 
 .login-footer p {

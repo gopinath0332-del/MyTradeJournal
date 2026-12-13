@@ -15,7 +15,6 @@
         </div>
         <div class="export-options">
           <button class="export-btn" @click="exportMetrics">
-            <span class="export-icon">📊</span>
             Export
           </button>
         </div>
@@ -24,7 +23,7 @@
 
     <div v-if="filteredTrades.length === 0" class="no-data">
       <EmptyState
-        icon="📈"
+        icon=""
         title="No Trading Data"
         message="Complete some trades to see efficiency metrics"
       />
@@ -37,7 +36,6 @@
           <!-- Profit Factor -->
           <div class="metric-card profit-factor" :class="getProfitFactorClass(profitFactor)">
             <div class="metric-header">
-              <div class="metric-icon">💰</div>
               <div class="metric-info">
                 <h5>Profit Factor</h5>
                 <span class="metric-description">Gross Profit ÷ Gross Loss</span>
@@ -62,7 +60,6 @@
           <!-- Risk Management -->
           <div class="metric-card risk-management">
             <div class="metric-header">
-              <div class="metric-icon">⚖️</div>
               <div class="metric-info">
                 <h5>Risk Management</h5>
                 <span class="metric-description">Average Win vs Average Loss</span>
@@ -87,7 +84,6 @@
           <!-- Consistency Analysis -->
           <div class="metric-card consistency">
             <div class="metric-header">
-              <div class="metric-icon">📊</div>
               <div class="metric-info">
                 <h5>Consistency</h5>
                 <span class="metric-description">Largest Win/Loss Analysis</span>
@@ -112,7 +108,6 @@
           <!-- Win Rate & Expectancy -->
           <div class="metric-card expectancy">
             <div class="metric-header">
-              <div class="metric-icon">🎯</div>
               <div class="metric-info">
                 <h5>Trade Expectancy</h5>
                 <span class="metric-description">Expected value per trade</span>
@@ -160,7 +155,6 @@
 
           <div class="streak-card best-streak">
             <div class="streak-header">
-              <div class="streak-icon">🏆</div>
               <div class="streak-title">Best Win Streak</div>
             </div>
             <div class="streak-value">
@@ -174,7 +168,6 @@
 
           <div class="streak-card worst-streak">
             <div class="streak-header">
-              <div class="streak-icon">📉</div>
               <div class="streak-title">Worst Loss Streak</div>
             </div>
             <div class="streak-value">
@@ -188,7 +181,6 @@
 
           <div class="streak-card streak-stats">
             <div class="streak-header">
-              <div class="streak-icon">📈</div>
               <div class="streak-title">Streak Statistics</div>
             </div>
             <div class="streak-stats-grid">
@@ -211,7 +203,6 @@
         <div class="profitability-grid">
           <div class="profitability-card overall">
             <div class="card-header">
-              <div class="card-icon">⏱️</div>
               <div class="card-title">Overall Analysis</div>
             </div>
             <div class="profitability-metrics">
@@ -236,7 +227,6 @@
 
           <div class="profitability-card distribution">
             <div class="card-header">
-              <div class="card-icon">📊</div>
               <div class="card-title">Profitability Distribution</div>
             </div>
             <div class="distribution-chart">
@@ -265,7 +255,6 @@
             class="insight-item"
             :class="insight.type"
           >
-            <div class="insight-icon">{{ insight.icon }}</div>
             <div class="insight-content">
               <span class="insight-title">{{ insight.title }}</span>
               <span class="insight-description">{{ insight.description }}</span>
@@ -558,7 +547,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'excellent-profit-factor',
       type: 'success',
-      icon: '🏆',
+      icon: '',
       title: 'Excellent Profit Factor',
       description: `Your profit factor of ${formatNumber(profitFactor.value, 2)} indicates highly efficient trading.`,
       recommendation: 'Maintain your current strategy and consider scaling up position sizes.'
@@ -567,7 +556,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'low-profit-factor',
       type: 'warning',
-      icon: '⚠️',
+      icon: '',
       title: 'Low Profit Factor',
       description: `Your profit factor of ${formatNumber(profitFactor.value, 2)} suggests room for improvement.`,
       recommendation: 'Focus on cutting losses earlier or letting winners run longer.'
@@ -579,7 +568,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'excellent-rr',
       type: 'success',
-      icon: '⚖️',
+      icon: '',
       title: 'Excellent Risk Management',
       description: `Your risk-reward ratio of ${formatNumber(riskRewardRatio.value, 2)}:1 shows disciplined trading.`,
       recommendation: 'Continue maintaining strict risk management principles.'
@@ -588,7 +577,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'poor-rr',
       type: 'warning',
-      icon: '🚨',
+      icon: '',
       title: 'Poor Risk-Reward Ratio',
       description: `Your average loss exceeds your average win (${formatNumber(riskRewardRatio.value, 2)}:1).`,
       recommendation: 'Review your exit strategies and consider tighter stop losses.'
@@ -600,7 +589,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'current-loss-streak',
       type: 'warning',
-      icon: '📉',
+      icon: '',
       title: 'Current Loss Streak',
       description: `You're currently on a ${currentStreak.value.count}-trade losing streak.`,
       recommendation: 'Consider reducing position sizes and reviewing your strategy.'
@@ -609,7 +598,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'current-win-streak',
       type: 'success',
-      icon: '📈',
+      icon: '',
       title: 'Strong Win Streak',
       description: `You're on a ${currentStreak.value.count}-trade winning streak!`,
       recommendation: 'Stay disciplined and avoid overconfidence in position sizing.'
@@ -621,7 +610,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'fast-profits',
       type: 'info',
-      icon: '⚡',
+      icon: '',
       title: 'Quick Profitability',
       description: `Your trades typically become profitable within ${formatDuration(averageTimeToProfitability.value)}.`,
       recommendation: 'Your timing is good, but ensure you\'re not cutting winners too early.'
@@ -630,7 +619,7 @@ const efficiencyInsights = computed(() => {
     insights.push({
       id: 'slow-profits',
       type: 'info',
-      icon: '🐌',
+      icon: '',
       title: 'Patient Trading Style',
       description: `Your trades take an average of ${formatDuration(averageTimeToProfitability.value)} to become profitable.`,
       recommendation: 'Consider if this aligns with your trading strategy and risk tolerance.'
@@ -684,9 +673,9 @@ const getCurrentStreakClass = () => {
 }
 
 const getCurrentStreakIcon = () => {
-  if (currentStreak.value.type === 'win') return '🔥'
-  if (currentStreak.value.type === 'loss') return '❄️'
-  return '➖'
+  if (currentStreak.value.type === 'win') return 'W'
+  if (currentStreak.value.type === 'loss') return 'L'
+  return ''
 }
 
 const updateMetrics = () => {
@@ -717,9 +706,8 @@ onMounted(() => {
 <style scoped>
 .trading-efficiency-metrics {
   background: var(--bg-ffffff);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -806,35 +794,34 @@ onMounted(() => {
 
 .metric-card {
   padding: 1.5rem;
-  border-radius: 0.75rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
-  background: linear-gradient(135deg, var(--bg-f8fafc) 0%, var(--bg-ffffff) 100%);
+  background: var(--bg-f8fafc);
   transition: all 0.2s ease;
 }
 
 .metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .metric-card.excellent {
   border-color: #10b981;
-  background: linear-gradient(135deg, var(--bg-ecfdf5) 0%, var(--bg-f0fdf4) 100%);
+  background: var(--bg-ecfdf5);
 }
 
 .metric-card.good {
   border-color: #3b82f6;
-  background: linear-gradient(135deg, var(--bg-eff6ff) 0%, var(--bg-f0f9ff) 100%);
+  background: var(--bg-eff6ff);
 }
 
 .metric-card.fair {
   border-color: #f59e0b;
-  background: linear-gradient(135deg, var(--bg-fefbeb) 0%, var(--bg-fef3c7) 100%);
+  background: var(--bg-fefbeb);
 }
 
 .metric-card.poor {
   border-color: #ef4444;
-  background: linear-gradient(135deg, var(--bg-fef2f2) 0%, var(--bg-fee2e2) 100%);
+  background: var(--bg-fef2f2);
 }
 
 .metric-header {
@@ -926,24 +913,24 @@ onMounted(() => {
 
 .streak-card {
   padding: 1rem;
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
   background: var(--bg-ffffff);
   text-align: center;
 }
 
 .streak-card.win-streak {
-  background: linear-gradient(135deg, var(--bg-ecfdf5) 0%, var(--bg-d1fae5) 100%);
+  background: var(--bg-ecfdf5);
   border-color: #10b981;
 }
 
 .streak-card.loss-streak {
-  background: linear-gradient(135deg, var(--bg-fef2f2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fef2f2);
   border-color: #ef4444;
 }
 
 .streak-card.no-streak {
-  background: linear-gradient(135deg, var(--bg-f9fafb) 0%, var(--bg-f3f4f6) 100%);
+  background: var(--bg-f9fafb);
   border-color: var(--bd-d1d5db);
 }
 
@@ -1029,7 +1016,7 @@ onMounted(() => {
 
 .profitability-card {
   padding: 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
   background: var(--bg-f8fafc);
 }
@@ -1084,7 +1071,7 @@ onMounted(() => {
 
 .distribution-bar {
   flex: 1;
-  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  background: #3b82f6;
   border-radius: 2px 2px 0 0;
   position: relative;
   cursor: pointer;
@@ -1134,7 +1121,7 @@ onMounted(() => {
   align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -1150,7 +1137,7 @@ onMounted(() => {
 
 .insight-item.info {
   background: var(--bg-e0e7ff);
-  border-color: #6366f1;
+  border-color: #3b82f6;
 }
 
 .insight-icon {

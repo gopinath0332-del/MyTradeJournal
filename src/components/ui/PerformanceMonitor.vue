@@ -1,7 +1,7 @@
 <template>
   <div v-if="showMonitor && isDev" class="performance-monitor">
     <div class="monitor-header" @click="toggleExpanded">
-      <span class="monitor-title">⚡ Performance</span>
+      <span class="monitor-title">Performance</span>
       <span class="monitor-stats">
         {{ stats.componentCount }} components | {{ stats.cacheHits }}/{{ stats.cacheTotal }} cache
       </span>
@@ -194,7 +194,7 @@ defineExpose({
   top: 10px;
   right: 10px;
   background: rgba(0, 0, 0, 0.9);
-  color: #00ff00;
+  color: #10b981;
   font-family: 'Courier New', monospace;
   font-size: 11px;
   border-radius: 4px;
@@ -202,7 +202,6 @@ defineExpose({
   z-index: 9999;
   min-width: 280px;
   max-width: 400px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .monitor-header {
@@ -221,7 +220,7 @@ defineExpose({
 
 .monitor-title {
   font-weight: bold;
-  color: #00ff00;
+  color: #10b981;
 }
 
 .monitor-stats {
@@ -230,7 +229,7 @@ defineExpose({
 }
 
 .monitor-toggle {
-  color: #00ff00;
+  color: #10b981;
   font-weight: bold;
 }
 
@@ -252,7 +251,7 @@ defineExpose({
 }
 
 .monitor-section h4 {
-  color: #00ff00;
+  color: #10b981;
   margin: 0 0 6px 0;
   font-size: 11px;
   font-weight: bold;
@@ -266,7 +265,7 @@ defineExpose({
 }
 
 .stat-value {
-  color: #00ff00;
+  color: #10b981;
   font-weight: bold;
 }
 
@@ -294,7 +293,7 @@ defineExpose({
 }
 
 .op-duration {
-  color: #00ff00;
+  color: #10b981;
   font-weight: bold;
   min-width: 60px;
   text-align: right;
@@ -302,7 +301,7 @@ defineExpose({
 
 .action-btn {
   background: #333;
-  color: #00ff00;
+  color: #10b981;
   border: 1px solid #555;
   padding: 4px 8px;
   font-size: 10px;

@@ -21,7 +21,7 @@
 
     <EmptyState
       v-else-if="heatmapData.length === 0"
-      icon="🗓️"
+      icon=""
       title="No heatmap data"
       message="Start logging trades to see your trading activity pattern"
       :full-height="true"
@@ -201,8 +201,7 @@ const hideTooltip = () => {
   margin: 2rem 0;
   padding: 1.5rem;
   background: var(--bg-ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -334,8 +333,7 @@ const hideTooltip = () => {
 }
 
 .day-cell:hover {
-  border: 1px solid #6b7280;
-  transform: scale(1.3);
+  border: 1px solid #64748b;
   z-index: 10;
 }
 
@@ -377,7 +375,7 @@ const hideTooltip = () => {
 }
 
 .day-cell.loss.intensity-3 {
-  background-color: #f87171;
+  background-color: #ef4444;
   color: white;
 }
 
@@ -474,7 +472,7 @@ const hideTooltip = () => {
 }
 
 :root[data-theme='dark'] .day-cell.loss.intensity-3 {
-  background-color: #b91c1c;
+  background-color: #dc2626;
 }
 
 :root[data-theme='dark'] .day-cell.loss.intensity-4 {
@@ -495,7 +493,6 @@ const hideTooltip = () => {
   border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   pointer-events: none;
   border: 1px solid;
   max-width: 200px;
@@ -507,7 +504,7 @@ const hideTooltip = () => {
 /* Tooltip colors based on P&L */
 .profit-tooltip {
   background-color: var(--bg-dcfce7);
-  border-color: #22c55e;
+  border-color: #10b981;
   color: var(--fg-166534);
 }
 
@@ -519,7 +516,7 @@ const hideTooltip = () => {
 
 .neutral-tooltip {
   background-color: var(--bg-f3f4f6);
-  border-color: #6b7280;
+  border-color: #64748b;
   color: var(--fg-374151);
 }
 
@@ -546,7 +543,7 @@ const hideTooltip = () => {
 }
 
 .profit-text {
-  color: #22c55e;
+  color: #10b981;
 }
 
 .loss-text {

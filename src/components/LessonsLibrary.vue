@@ -1,7 +1,7 @@
 <template>
   <div class="lessons-library">
     <div class="lessons-header">
-      <h2>📚 Trading Lessons Library</h2>
+      <h2>Trading Lessons Library</h2>
       <p class="subtitle">Learn from your trading experiences and improve your strategy</p>
     </div>
 
@@ -15,14 +15,14 @@
     <!-- Empty State -->
     <div v-else-if="!isLoading && allLessons.length === 0" class="empty-state-custom">
       <EmptyState
-        icon="📖"
+        icon=""
         title="No lessons recorded yet"
         message="Add 'Lessons Learned' notes to your trades to build your knowledge base. These lessons will appear here automatically."
         :full-height="false"
       />
 
       <div class="getting-started-card">
-        <h3>🚀 Getting Started with Lessons</h3>
+        <h3>Getting Started with Lessons</h3>
         <div class="steps">
           <div class="step">
             <span class="step-number">1</span>
@@ -48,7 +48,7 @@
         </div>
 
         <div class="example-lessons">
-          <h4>💡 Example Lessons:</h4>
+          <h4>Example Lessons:</h4>
           <ul>
             <li>"Waited too long to exit - should have taken profit at resistance"</li>
             <li>"Entry was perfect, followed my strategy exactly"</li>
@@ -64,22 +64,18 @@
       <!-- Stats Overview -->
       <div class="lessons-stats">
         <div class="stat-card">
-          <div class="stat-icon">📝</div>
           <div class="stat-value">{{ allLessons.length }}</div>
           <div class="stat-label">Total Lessons</div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">✅</div>
           <div class="stat-value">{{ profitableLessons.length }}</div>
           <div class="stat-label">From Wins</div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">❌</div>
           <div class="stat-value">{{ lossLessons.length }}</div>
           <div class="stat-label">From Losses</div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">🏷️</div>
           <div class="stat-value">{{ categorizedLessons.length }}</div>
           <div class="stat-label">Categories</div>
         </div>
@@ -88,23 +84,20 @@
       <!-- Failure Mode Analysis Section -->
       <div v-if="hasFailureAnalysis" class="failure-analysis-section">
         <div class="section-header">
-          <h3>🔍 Failure Mode Analysis</h3>
+          <h3>Failure Mode Analysis</h3>
           <p class="section-subtitle">Understanding what went wrong in losing trades</p>
         </div>
 
         <div class="failure-stats-grid">
           <div class="failure-stat-card">
-            <div class="stat-icon">📉</div>
             <div class="stat-value">{{ analyzedLosses }}</div>
             <div class="stat-label">Analyzed Losses</div>
           </div>
           <div class="failure-stat-card">
-            <div class="stat-icon">🎯</div>
             <div class="stat-value">{{ topFailureMode?.count || 0 }}</div>
             <div class="stat-label">Most Common Issue</div>
           </div>
           <div class="failure-stat-card">
-            <div class="stat-icon">📊</div>
             <div class="stat-value">{{ failureCategoryCount }}</div>
             <div class="stat-label">Issue Categories</div>
           </div>
@@ -120,7 +113,6 @@
               class="failure-mode-item"
             >
               <div class="failure-mode-header">
-                <span class="failure-mode-icon">{{ mode.icon }}</span>
                 <span class="failure-mode-label">{{ mode.label }}</span>
                 <span class="failure-mode-count">{{ mode.count }}×</span>
               </div>
@@ -168,9 +160,7 @@
 
               <div class="analyzed-lesson-footer">
                 <span class="lesson-pnl-large loss">{{ formatCurrency(lesson.pnl) }}</span>
-                <span v-if="lesson.trade.failureConfidence" class="confidence-stars">
-                  <span v-for="i in lesson.trade.failureConfidence" :key="i">★</span>
-                </span>
+                <span v-if="lesson.trade.failureConfidence" class="confidence-stars" />
               </div>
             </div>
           </div>
@@ -194,7 +184,7 @@
             :class="{ active: selectedCategory === category.name }"
             @click="selectedCategory = category.name"
           >
-            {{ category.icon }} {{ category.name }} ({{ category.lessons.length }})
+            {{ category.name }} ({{ category.lessons.length }})
           </button>
         </div>
       </div>
@@ -213,7 +203,7 @@
               <span class="lesson-symbol">{{ lesson.symbol }}</span>
             </div>
             <div class="lesson-badge" :class="lesson.tradeResult">
-              {{ lesson.tradeResult === 'profit' ? '✅ Win' : '❌ Loss' }}
+              {{ lesson.tradeResult === 'profit' ? 'Win' : 'Loss' }}
             </div>
           </div>
 
@@ -240,10 +230,9 @@
 
       <!-- Wisdom Board - Top Insights -->
       <div class="wisdom-board">
-        <h3>🎯 Top Trading Insights</h3>
+        <h3>Top Trading Insights</h3>
         <div class="wisdom-cards">
           <div class="wisdom-card success">
-            <div class="wisdom-icon">💡</div>
             <div class="wisdom-title">Most Profitable Lesson</div>
             <div class="wisdom-content">
               {{ mostProfitableLesson?.text || 'Keep trading to discover!' }}
@@ -254,7 +243,6 @@
           </div>
 
           <div class="wisdom-card warning">
-            <div class="wisdom-icon">⚠️</div>
             <div class="wisdom-title">Biggest Loss Lesson</div>
             <div class="wisdom-content">
               {{ biggestLossLesson?.text || 'Stay disciplined!' }}
@@ -265,7 +253,6 @@
           </div>
 
           <div class="wisdom-card info">
-            <div class="wisdom-icon">📈</div>
             <div class="wisdom-title">Most Common Theme</div>
             <div class="wisdom-content">
               {{ mostCommonTheme || 'Record more lessons to see patterns' }}
@@ -276,7 +263,7 @@
 
       <!-- Timeline View -->
       <div class="lessons-timeline">
-        <h3>📅 Lessons Timeline</h3>
+        <h3>Lessons Timeline</h3>
         <div class="timeline">
           <div
             v-for="(lesson, index) in recentLessons"
@@ -330,35 +317,35 @@ const categorizeLesson = (lessonText) => {
 
   // Risk Management
   if (text.match(/stop.?loss|risk|position.?size|exit|cut.?loss/)) {
-    categories.push({ name: 'Risk Management', icon: '🛡️' })
+    categories.push({ name: 'Risk Management', icon: '' })
   }
 
   // Entry/Exit
   if (text.match(/entry|exit|timing|early|late|price.?action/)) {
-    categories.push({ name: 'Entry/Exit', icon: '🎯' })
+    categories.push({ name: 'Entry/Exit', icon: '' })
   }
 
   // Emotions
   if (text.match(/emotion|fear|greed|fomo|patience|discipline|rush/)) {
-    categories.push({ name: 'Psychology', icon: '🧠' })
+    categories.push({ name: 'Psychology', icon: '' })
   }
 
   // Strategy
   if (text.match(/strategy|setup|pattern|trend|indicator|signal/)) {
-    categories.push({ name: 'Strategy', icon: '📊' })
+    categories.push({ name: 'Strategy', icon: '' })
   }
 
   // Analysis
   if (text.match(/analysis|over.?analy|chart|technical|fundamental/)) {
-    categories.push({ name: 'Analysis', icon: '🔍' })
+    categories.push({ name: 'Analysis', icon: '' })
   }
 
   // Rules
   if (text.match(/rule|plan|trading.?plan|system|follow/)) {
-    categories.push({ name: 'Trading Rules', icon: '📜' })
+    categories.push({ name: 'Trading Rules', icon: '' })
   }
 
-  return categories.length > 0 ? categories : [{ name: 'General', icon: '📝' }]
+  return categories.length > 0 ? categories : [{ name: 'General', icon: '' }]
 }
 
 // Extract tags from lesson text
@@ -487,7 +474,7 @@ const topFailureModes = computed(() => {
       return {
         id,
         label: mode?.label || id,
-        icon: mode?.icon || '❓',
+        icon: mode?.icon || '',
         color: mode?.color || '#6b7280',
         count,
         percentage: (count / analyzedLosses.value) * 100
@@ -511,7 +498,7 @@ const failureCategoryCount = computed(() => {
 
 // Helper functions for failure modes
 const getFailureModeIcon = (modeId) => {
-  return getFailureModeById(modeId)?.icon || '❓'
+  return getFailureModeById(modeId)?.icon || ''
 }
 
 const getFailureModeLabel = (modeId) => {
@@ -594,10 +581,10 @@ onMounted(() => {
 
 .getting-started-card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 2rem;
   margin-top: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .getting-started-card h3 {
@@ -624,7 +611,7 @@ onMounted(() => {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #2563eb;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -652,9 +639,9 @@ onMounted(() => {
 
 .example-lessons {
   background: var(--bg-f8fafc);
-  border-left: 4px solid #667eea;
+  border-left: 4px solid #2563eb;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .example-lessons h4 {
@@ -681,7 +668,7 @@ onMounted(() => {
   content: '→';
   position: absolute;
   left: 0;
-  color: #667eea;
+  color: #2563eb;
   font-weight: bold;
 }
 
@@ -694,24 +681,24 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #2563eb;
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   text-align: center;
   color: white;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .stat-card:nth-child(2) {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: #10b981;
 }
 
 .stat-card:nth-child(3) {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  background: #ef4444;
 }
 
 .stat-card:nth-child(4) {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: #f59e0b;
 }
 
 .stat-icon {
@@ -753,14 +740,14 @@ onMounted(() => {
 }
 
 .filter-btn:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 .filter-btn.active {
-  background: #667eea;
+  background: #2563eb;
   color: white;
-  border-color: #667eea;
+  border-color: #2563eb;
 }
 
 /* Lessons Grid */
@@ -773,26 +760,25 @@ onMounted(() => {
 
 .lesson-card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #667eea;
+  box-shadow: 0 0 0 1px var(--color-border);
+  border-left: 4px solid #2563eb;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .lesson-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .lesson-card.profit {
   border-left-color: #10b981;
-  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-f0fdf4) 100%);
+  background: var(--bg-ffffff);
 }
 
 .lesson-card.loss {
   border-left-color: #ef4444;
-  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-fef2f2) 100%);
+  background: var(--bg-ffffff);
 }
 
 .lesson-header {
@@ -821,7 +807,7 @@ onMounted(() => {
 
 .lesson-badge {
   padding: 0.25rem 0.75rem;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -901,21 +887,21 @@ onMounted(() => {
 
 .wisdom-card {
   padding: 2rem;
-  border-radius: 12px;
+  border-radius: 6px;
   text-align: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .wisdom-card.success {
-  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
+  background: var(--bg-d1fae5);
 }
 
 .wisdom-card.warning {
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fee2e2);
 }
 
 .wisdom-card.info {
-  background: linear-gradient(135deg, var(--bg-dbeafe) 0%, var(--bg-bfdbfe) 100%);
+  background: var(--bg-dbeafe);
 }
 
 .wisdom-icon {
@@ -958,8 +944,8 @@ onMounted(() => {
 .lessons-timeline {
   background: var(--bg-ffffff);
   padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .lessons-timeline h3 {
@@ -980,7 +966,7 @@ onMounted(() => {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, #667eea, #764ba2);
+  background: #2563eb;
 }
 
 .timeline-item {
@@ -1002,7 +988,7 @@ onMounted(() => {
   height: 14px;
   border-radius: 50%;
   background: var(--bg-ffffff);
-  border: 3px solid #667eea;
+  border: 3px solid #2563eb;
   z-index: 1;
 }
 
@@ -1069,10 +1055,9 @@ onMounted(() => {
 /* Failure Analysis Section */
 .failure-analysis-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 2rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border: 2px solid var(--bd-fef2f2);
 }
 
@@ -1100,9 +1085,9 @@ onMounted(() => {
 }
 
 .failure-stat-card {
-  background: linear-gradient(135deg, var(--bg-fef2f2) 0%, var(--bg-fee2e2) 100%);
+  background: var(--bg-fef2f2);
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 6px;
   text-align: center;
   border: 2px solid var(--bd-fecaca);
 }
@@ -1126,7 +1111,7 @@ onMounted(() => {
 .failure-mode-item {
   background: var(--bg-f9fafb);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border-left: 4px solid #ef4444;
 }
 
@@ -1151,7 +1136,7 @@ onMounted(() => {
   background: #ef4444;
   color: white;
   padding: 0.25rem 0.75rem;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -1185,16 +1170,15 @@ onMounted(() => {
 }
 
 .analyzed-lesson-card {
-  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-fef2f2) 100%);
+  background: var(--bg-ffffff);
   border: 2px solid var(--bd-fecaca);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 1.25rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .analyzed-lesson-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .analyzed-lesson-header {
@@ -1263,7 +1247,7 @@ onMounted(() => {
 }
 
 .confidence-stars {
-  color: #fbbf24;
+  color: #f59e0b;
   font-size: 1rem;
 }
 

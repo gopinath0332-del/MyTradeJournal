@@ -1,18 +1,18 @@
 <template>
   <div class="firebase-debug">
-    <h3>🔧 Firebase Connection Debug</h3>
+    <h3>Firebase Connection Debug</h3>
     <div class="debug-section">
       <h4>Configuration Status</h4>
       <div class="status-item">
         <span class="label">Firebase Initialized:</span>
         <span :class="status.initialized ? 'success' : 'error'">
-          {{ status.initialized ? '✅ Yes' : '❌ No' }}
+          {{ status.initialized ? 'Yes' : 'No' }}
         </span>
       </div>
       <div class="status-item">
         <span class="label">Firestore Connected:</span>
         <span :class="status.firestoreConnected ? 'success' : 'error'">
-          {{ status.firestoreConnected ? '✅ Yes' : '❌ No' }}
+          {{ status.firestoreConnected ? 'Yes' : 'No' }}
         </span>
       </div>
       <div class="status-item">
@@ -27,7 +27,7 @@
         {{ testingTrades ? 'Testing...' : 'Test Trade Service' }}
       </button>
       <div v-if="tradeTestResult" class="test-result" :class="tradeTestResult.success ? 'success' : 'error'">
-        <strong>{{ tradeTestResult.success ? '✅ Success' : '❌ Error' }}</strong>
+        <strong>{{ tradeTestResult.success ? 'Success' : 'Error' }}</strong>
         <pre>{{ tradeTestResult.message }}</pre>
       </div>
     </div>
@@ -38,7 +38,7 @@
         {{ testing ? 'Testing...' : 'Test Firestore Connection' }}
       </button>
       <div v-if="testResult" class="test-result" :class="testResult.success ? 'success' : 'error'">
-        <strong>{{ testResult.success ? '✅ Success' : '❌ Error' }}</strong>
+        <strong>{{ testResult.success ? 'Success' : 'Error' }}</strong>
         <pre>{{ testResult.message }}</pre>
       </div>
     </div>
@@ -48,7 +48,7 @@
       <div class="env-vars">
         <div v-for="(value, key) in envVars" :key="key" class="env-item">
           <span class="env-key">{{ key }}:</span>
-          <span class="env-value">{{ value ? '✅ Set' : '❌ Missing' }}</span>
+          <span class="env-value">{{ value ? 'Set' : 'Missing' }}</span>
         </div>
       </div>
     </div>
@@ -149,7 +149,7 @@ const testConnection = async() => {
     status.value.firestoreConnected = true
     testResult.value = {
       success: true,
-      message: `Connection successful!\n- Read access: ✅\n- Write access: ✅\n- Delete access: ✅\n- Documents in trades: ${snapshot.size}`
+      message: `Connection successful!\n- Read access: \n- Write access: \n- Delete access: \n- Documents in trades: ${snapshot.size}`
     }
   } catch (err) {
     console.error('Firestore connection test failed:', err)
@@ -219,7 +219,7 @@ const testTradeService = async() => {
   margin: 20px auto;
   padding: 20px;
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--bg-f9fafb);
   font-family: 'Courier New', monospace;
 }
@@ -275,7 +275,7 @@ const testTradeService = async() => {
 }
 
 .test-btn:disabled {
-  background: #9ca3af;
+  background: #94a3b8;
   cursor: not-allowed;
 }
 

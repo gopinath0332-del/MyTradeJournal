@@ -2,7 +2,6 @@
   <div class="stress-test-analytics">
     <div class="analytics-header">
       <h3 class="analytics-title">
-        <span class="icon">🛡️</span>
         Equity Curve Stress Test
       </h3>
       <p class="analytics-subtitle">Monte Carlo simulation of future performance based on historical win rate and RR</p>
@@ -17,7 +16,7 @@
 
     <EmptyState
       v-else-if="trades.length === 0"
-      icon="📊"
+      icon=""
       title="No trading data"
       message="Log some trades to simulate your future equity curve"
       :full-height="true"
@@ -26,7 +25,6 @@
     <div v-else class="analytics-content">
       <!-- Data Warning -->
       <div v-if="trades.length < 20" class="data-warning">
-        <span class="warning-icon">⚠️</span>
         <p>Limited data ({{ trades.length }} trades). Simulations are based on small sample sizes and may be less reliable.</p>
       </div>
 
@@ -468,8 +466,7 @@ const generatePathD = (path: number[]) => {
 .stress-test-analytics {
   padding: 1.5rem;
   background: var(--bg-ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
   margin: 1rem 0;
 }
@@ -500,9 +497,9 @@ const generatePathD = (path: number[]) => {
   gap: 0.75rem;
   padding: 1rem;
   background: var(--bg-fffbeb);
-  border: 1px solid #fcd34d;
+  border: 1px solid #f59e0b;
   color: var(--fg-92400e);
-  border-radius: 8px;
+  border-radius: 6px;
   margin-bottom: 1.5rem;
   font-size: 0.875rem;
 }
@@ -522,7 +519,7 @@ const generatePathD = (path: number[]) => {
   padding: 1.25rem;
   background: var(--bg-f9fafb);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -544,7 +541,7 @@ const generatePathD = (path: number[]) => {
 
 .metric-detail {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 .metric-card.positive {
@@ -558,7 +555,7 @@ const generatePathD = (path: number[]) => {
 .chart-section {
   background: var(--bg-f9fafb);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -623,7 +620,7 @@ const generatePathD = (path: number[]) => {
 
 /* Percentile Lines */
 .percentile-line.p95 {
-  stroke: #16a34a;
+  stroke: #059669;
   stroke-width: 2.2;
 }
 
@@ -673,7 +670,7 @@ const generatePathD = (path: number[]) => {
 
 .legend-line.p5 { background: #dc2626; }
 .legend-line.p50 { background: #2563eb; }
-.legend-line.p95 { background: #16a34a; }
+.legend-line.p95 { background: #059669; }
 
 @media (max-width: 768px) {
   .metrics-grid {

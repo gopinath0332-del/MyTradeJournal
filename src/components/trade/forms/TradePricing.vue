@@ -105,7 +105,7 @@
         </div>
       </div>
       <div v-else-if="modelValue.symbol && modelValue.fundingType === 'MTF' && !props.modelValue.mtfLeverage" class="security-warning">
-        ⚠️ Symbol not found in MTF list. <a href="https://zerodha.com/mtf-approved-securities/" target="_blank">Check Zerodha MTF securities</a>
+        Symbol not found in MTF list. <a href="https://zerodha.com/mtf-approved-securities/" target="_blank">Check Zerodha MTF securities</a>
       </div>
 
       <div class="form-row">
@@ -550,7 +550,7 @@ input:focus {
 }
 
 .btn-add:disabled {
-  background-color: #9ca3af;
+  background-color: #94a3b8;
   cursor: not-allowed;
 }
 
@@ -588,9 +588,9 @@ input:focus {
 .mtf-section {
   margin-top: 1.5rem;
   padding: 1rem;
-  background: linear-gradient(135deg, var(--bg-fff7ed) 0%, var(--bg-fef3c7) 100%);
+  background: var(--bg-fff7ed);
   border: 2px solid #f59e0b;
-  border-radius: 0.5rem;
+  border-radius: 6px;
 }
 
 .mtf-section h3 {
@@ -603,7 +603,6 @@ input:focus {
 }
 
 .mtf-section h3::before {
-  content: "💰";
   font-size: 1.3rem;
 }
 
@@ -742,7 +741,7 @@ input[disabled] {
 
 .security-warning {
   background: var(--bg-fef3c7);
-  border: 1px solid #fcd34d;
+  border: 1px solid #f59e0b;
   border-radius: 0.375rem;
   padding: 0.75rem;
   margin-bottom: 1rem;

@@ -34,7 +34,7 @@ defineProps({
   width: 40px;
   height: 40px;
   border: 4px solid var(--bd-f3f3f3);
-  border-top: 4px solid #42b883;
+  border-top: 4px solid #2563eb;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

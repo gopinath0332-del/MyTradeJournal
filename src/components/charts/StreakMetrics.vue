@@ -24,7 +24,6 @@
       </div>
 
       <div class="metric-card">
-        <div class="metric-icon">🏆</div>
         <div class="metric-content">
           <div class="metric-label">Longest Win Streak</div>
           <div class="metric-value positive">{{ globalMetrics.longestWinStreak }}</div>
@@ -33,7 +32,6 @@
       </div>
 
       <div class="metric-card">
-        <div class="metric-icon">📉</div>
         <div class="metric-content">
           <div class="metric-label">Longest Lose Streak</div>
           <div class="metric-value negative">{{ globalMetrics.longestLoseStreak }}</div>
@@ -42,7 +40,6 @@
       </div>
 
       <div class="metric-card">
-        <div class="metric-icon">📊</div>
         <div class="metric-content">
           <div class="metric-label">Avg Win Streak</div>
           <div class="metric-value">{{ formatNumber(globalMetrics.averageWinStreak, 1) }}</div>
@@ -51,7 +48,6 @@
       </div>
 
       <div class="metric-card">
-        <div class="metric-icon">📉</div>
         <div class="metric-content">
           <div class="metric-label">Avg Lose Streak</div>
           <div class="metric-value">{{ formatNumber(globalMetrics.averageLoseStreak, 1) }}</div>
@@ -79,7 +75,7 @@
               <td class="symbol-name">{{ symbol.symbol }}</td>
               <td>
                 <span class="streak-badge" :class="symbol.currentStreakType">
-                  {{ symbol.currentStreak }} {{ symbol.currentStreakType === 'winning' ? '🔥' : '❄️'
+                  {{ symbol.currentStreak }} {{ symbol.currentStreakType === 'winning' ? 'W' : 'L'
                   }}
                 </span>
               </td>
@@ -111,8 +107,8 @@
               <td class="strategy-name">{{ strategy.strategy }}</td>
               <td>
                 <span class="streak-badge" :class="strategy.currentStreakType">
-                  {{ strategy.currentStreak }} {{ strategy.currentStreakType === 'winning' ? '🔥' :
-                    '❄️' }}
+                  {{ strategy.currentStreak }} {{ strategy.currentStreakType === 'winning' ? 'W' :
+                    'L' }}
                 </span>
               </td>
               <td class="positive">{{ strategy.longestWinStreak }}</td>
@@ -134,7 +130,7 @@
             <div class="card-header">
               <span class="card-title">{{ symbol.symbol }}</span>
               <span class="streak-badge" :class="symbol.currentStreakType">
-                {{ symbol.currentStreak }} {{ symbol.currentStreakType === 'winning' ? '🔥' : '❄️' }}
+                {{ symbol.currentStreak }} {{ symbol.currentStreakType === 'winning' ? 'W' : 'L' }}
               </span>
             </div>
             <div class="card-stats">
@@ -163,7 +159,7 @@
             <div class="card-header">
               <span class="card-title">{{ strategy.strategy }}</span>
               <span class="streak-badge" :class="strategy.currentStreakType">
-                {{ strategy.currentStreak }} {{ strategy.currentStreakType === 'winning' ? '🔥' : '❄️'
+                {{ strategy.currentStreak }} {{ strategy.currentStreakType === 'winning' ? 'W' : 'L'
                 }}
               </span>
             </div>
@@ -217,9 +213,9 @@ const streakClass = computed(() => {
 })
 
 const streakIcon = computed(() => {
-    if (props.globalMetrics.currentStreakType === 'winning') return '🔥'
-    if (props.globalMetrics.currentStreakType === 'losing') return '❄️'
-    return '➖'
+    if (props.globalMetrics.currentStreakType === 'winning') return 'W'
+    if (props.globalMetrics.currentStreakType === 'losing') return 'L'
+    return ''
 })
 
 const streakTypeLabel = computed(() => {
@@ -273,32 +269,30 @@ const topStrategyStreaks = computed(() => {
 .metric-card {
     background: var(--bg-ffffff);
     border: 1px solid var(--bd-e5e7eb);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 1.25rem;
     display: flex;
     gap: 1rem;
     align-items: flex-start;
     transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .metric-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .metric-card.current-streak {
     grid-column: 1 / -1;
-    background: linear-gradient(135deg, var(--bg-f8fafc) 0%, var(--bg-e5e7eb) 100%);
+    background: var(--bg-f8fafc);
 }
 
 .metric-card.winning-streak {
-    background: linear-gradient(135deg, var(--bg-dcfce7) 0%, var(--bg-bbf7d0) 100%);
+    background: var(--bg-dcfce7);
     border-color: var(--bd-86efac);
 }
 
 .metric-card.losing-streak {
-    background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+    background: var(--bg-fee2e2);
     border-color: var(--bd-fca5a5);
 }
 
@@ -336,7 +330,7 @@ const topStrategyStreaks = computed(() => {
 
 .metric-sublabel {
     font-size: 0.75rem;
-    color: #9ca3af;
+    color: #94a3b8;
     margin-top: 0.25rem;
 }
 
@@ -359,7 +353,7 @@ const topStrategyStreaks = computed(() => {
 }
 
 .sparkline-bar.winning {
-    background: #22c55e;
+    background: #10b981;
 }
 
 .sparkline-bar.losing {
@@ -368,15 +362,14 @@ const topStrategyStreaks = computed(() => {
 
 .sparkline-bar:hover {
     opacity: 0.8;
-    transform: scaleY(1.1);
 }
 
 /* Streak Sections */
 .streak-section {
     background: var(--bg-ffffff);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .streak-section h4 {
@@ -449,7 +442,7 @@ const topStrategyStreaks = computed(() => {
 }
 
 .positive {
-    color: #22c55e;
+    color: #10b981;
     font-weight: 600;
 }
 
@@ -493,9 +486,8 @@ const topStrategyStreaks = computed(() => {
 .streak-card {
     background: var(--bg-ffffff);
     border: 1px solid var(--bd-e5e7eb);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 1rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .card-header {

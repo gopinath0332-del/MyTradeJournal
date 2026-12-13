@@ -2,7 +2,7 @@
   <div v-if="isOpen" class="modal-overlay" @click.self="close">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>📥 Import Orders (Zerodha Kite)</h3>
+        <h3>Import Orders (Zerodha Kite)</h3>
         <button class="close-btn" @click="close">&times;</button>
       </div>
 
@@ -10,7 +10,6 @@
         <!-- File Selector -->
         <div v-if="!parsedTrades.length" class="upload-section">
           <div class="upload-box" @click="$refs.fileInput.click()">
-            <span class="upload-icon">📄</span>
             <p>Click to select Zerodha orders CSV file</p>
             <input
               ref="fileInput"
@@ -482,13 +481,13 @@ defineExpose({ open })
 
 .modal-content {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   width: 100%;
   max-width: 900px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .modal-header {
@@ -509,7 +508,7 @@ defineExpose({ open })
   background: none;
   border: none;
   font-size: 1.5rem;
-  color: #9ca3af;
+  color: #94a3b8;
   cursor: pointer;
 }
 
@@ -527,7 +526,7 @@ defineExpose({ open })
 
 .upload-box {
   border: 2px dashed var(--bd-d1d5db);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 2.5rem;
   text-align: center;
   cursor: pointer;
@@ -557,7 +556,7 @@ defineExpose({ open })
 .summary-card {
   background: var(--bg-f9fafb);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
   display: flex;
   flex-direction: column;
@@ -584,7 +583,7 @@ defineExpose({ open })
 .global-settings {
   background: var(--bg-fdf2f8);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-fbcfe8);
   margin-bottom: 1.5rem;
   display: grid;
@@ -619,7 +618,7 @@ defineExpose({ open })
 
 .table-container {
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -718,7 +717,7 @@ td {
   padding: 0.6rem 1.2rem;
   border: 1px solid var(--bd-d1d5db);
   background: var(--bg-ffffff);
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 500;
 }
@@ -733,7 +732,7 @@ td {
   background: #3b82f6;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
   transition: background 0.2s;
@@ -744,7 +743,7 @@ td {
 }
 
 .btn-primary:disabled {
-  background: #9ca3af;
+  background: #94a3b8;
   cursor: not-allowed;
 }
 

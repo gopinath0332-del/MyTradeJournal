@@ -74,7 +74,7 @@ const formatCurrency = (amount) => {
 }
 
 .trade-row.profit {
-  background-color: rgba(66, 184, 131, 0.05);
+  background-color: rgba(37, 99, 235, 0.05);
 }
 
 .trade-row.loss {
@@ -101,7 +101,7 @@ td {
 }
 
 .type-buy {
-  color: #42b883;
+  color: #2563eb;
 }
 
 .type-sell {
@@ -109,7 +109,7 @@ td {
 }
 
 td.profit {
-  color: #42b883;
+  color: #2563eb;
   font-weight: 600;
 }
 

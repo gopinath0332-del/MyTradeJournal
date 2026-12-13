@@ -28,7 +28,6 @@
     <!-- Error state -->
     <div v-else-if="error" class="error-container">
       <div class="error-card">
-        <div class="error-icon">⚠️</div>
         <div class="error-message">{{ error }}</div>
         <button v-if="onRetry" class="retry-button" @click="onRetry">
           Try Again
@@ -251,7 +250,7 @@ const monthNames = [
 .weekly-card {
   background-color: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 1rem;
   transition: all 0.2s ease;
   min-height: 140px;
@@ -259,18 +258,17 @@ const monthNames = [
 }
 
 .weekly-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .weekly-card.profitable {
   border-left: 4px solid #10b981;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.02) 0%, var(--bg-ffffff) 100%);
+  background: var(--bg-ffffff);
 }
 
 .weekly-card.loss {
   border-left: 4px solid #ef4444;
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.02) 0%, var(--bg-ffffff) 100%);
+  background: var(--bg-ffffff);
 }
 
 .weekly-header {
@@ -312,15 +310,15 @@ const monthNames = [
 }
 
 .weekly-stat .stat-value.positive {
-  color: #00C853;
+  color: #10b981;
 }
 
 .weekly-stat .stat-value.negative {
-  color: #D50000;
+  color: #ef4444;
 }
 
 .weekly-stat .stat-value.neutral {
-  color: #FF9800;
+  color: #f59e0b;
 }
 
 .trade-count {
@@ -328,7 +326,7 @@ const monthNames = [
   color: var(--text-muted);
   background: var(--bg-f1f5f9);
   padding: 0.25rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .win-loss-breakdown {
@@ -342,19 +340,19 @@ const monthNames = [
 .wins,
 .losses {
   padding: 0.25rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 500;
 }
 
 .wins {
   background: rgba(0, 200, 83, 0.1);
-  color: #00C853;
+  color: #10b981;
 }
 
 .losses {
   background: rgba(213, 0, 0, 0.1);
-  color: #D50000;
+  color: #ef4444;
 }
 
 .loader-container {
@@ -363,7 +361,7 @@ const monthNames = [
   align-items: center;
   padding: 2rem;
   background: var(--bg-ffffff-a90);
-  border-radius: 8px;
+  border-radius: 6px;
   position: relative;
 }
 
@@ -373,17 +371,16 @@ const monthNames = [
   align-items: center;
   padding: 2rem;
   background: var(--bg-ffffff-a90);
-  border-radius: 8px;
+  border-radius: 6px;
   position: relative;
 }
 
 .error-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-fecaca);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 2rem;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   max-width: 300px;
 }
 
@@ -410,7 +407,7 @@ const monthNames = [
 }
 
 .retry-button:hover {
-  background: #b91c1c;
+  background: #dc2626;
 }
 
 .spinner {
@@ -437,7 +434,7 @@ const monthNames = [
   padding: 2rem;
   color: var(--text-muted);
   background: var(--bg-f8fafc);
-  border-radius: 8px;
+  border-radius: 6px;
   margin-top: 1rem;
 }
 

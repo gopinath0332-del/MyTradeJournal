@@ -14,7 +14,7 @@
 
     <EmptyState
       v-else-if="trades.length === 0"
-      icon="🧠"
+      icon=""
       title="No psychology data"
       message="Start tagging your trades with mindset labels to see correlations"
       :full-height="true"
@@ -38,7 +38,6 @@
       <!-- Metrics Grid -->
       <div class="metrics-grid">
         <div v-if="topMindset" class="metric-card success">
-          <div class="metric-icon">🌟</div>
           <div class="metric-info">
             <span class="metric-label">Most Profitable Mindset</span>
             <span class="metric-value">{{ topMindset.name }}</span>
@@ -46,7 +45,6 @@
           </div>
         </div>
         <div v-if="bottomMindset" class="metric-card danger">
-          <div class="metric-icon">⚠️</div>
           <div class="metric-info">
             <span class="metric-label">Psychological Leak</span>
             <span class="metric-value">{{ bottomMindset.name }}</span>
@@ -140,8 +138,7 @@ const bottomMindset = computed(() => {
   margin: 2rem 0;
   padding: 1.5rem;
   background: var(--bg-ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -171,7 +168,7 @@ const bottomMindset = computed(() => {
 .chart-section {
   background: var(--bg-f9fafb);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -212,7 +209,7 @@ const bottomMindset = computed(() => {
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 

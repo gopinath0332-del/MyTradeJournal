@@ -160,17 +160,15 @@ const getStrategyClass = (strategyName) => {
 .strategy-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
 }
 
 .strategy-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .strategy-card.supertrend {
@@ -186,7 +184,7 @@ const getStrategyClass = (strategyName) => {
 }
 
 .strategy-card.rsi-long {
-  border-left: 4px solid #8b5cf6;
+  border-left: 4px solid #3b82f6;
 }
 
 .strategy-header {
@@ -209,7 +207,7 @@ const getStrategyClass = (strategyName) => {
   background: var(--bg-f3f4f6);
   color: var(--fg-6b7280);
   padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
+  border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -238,7 +236,7 @@ const getStrategyClass = (strategyName) => {
   text-align: center;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 0.5rem;
+  border-radius: 6px;
 }
 
 .metric-label {
@@ -346,7 +344,7 @@ const getStrategyClass = (strategyName) => {
   font-style: italic;
   padding: 3rem;
   background: var(--bg-f9fafb);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 2px dashed var(--bd-d1d5db);
 }
 

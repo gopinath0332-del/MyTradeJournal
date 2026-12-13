@@ -108,7 +108,7 @@
 
         <div v-if="!isLoading && trades.length === 0" class="empty-state-mobile">
           <EmptyState
-            icon="📊"
+            icon=""
             :title="`No ${activeTab} trades found`"
             :message="activeTab === 'open' ? 'No open trades at the moment' : 'Try adjusting your filters or add your first trade to get started'"
             :full-height="true"
@@ -186,7 +186,7 @@ const handleSortChange = (event: any) => {
   margin-bottom: 1rem;
   padding: 12px;
   background-color: var(--bg-f8fafc);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .mobile-sort-controls label {
@@ -228,19 +228,17 @@ const handleSortChange = (event: any) => {
 .trade-card {
   background-color: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: all 0.2s ease;
 }
 
 .trade-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .trade-card.profit {
-  border-left: 4px solid #22c55e;
+  border-left: 4px solid #10b981;
   background-color: rgba(34, 197, 94, 0.02);
 }
 
@@ -296,7 +294,7 @@ const handleSortChange = (event: any) => {
 }
 
 .trade-value.type-buy {
-  color: #22c55e;
+  color: #10b981;
 }
 
 .trade-value.type-sell {
@@ -304,7 +302,7 @@ const handleSortChange = (event: any) => {
 }
 
 .pnl-value.profit {
-  color: #22c55e;
+  color: #10b981;
 }
 
 .pnl-value.loss {
@@ -348,7 +346,7 @@ const handleSortChange = (event: any) => {
 }
 
 .edit-btn {
-  background-color: #4CAF50;
+  background-color: #10b981;
   color: white;
   border: none;
 }

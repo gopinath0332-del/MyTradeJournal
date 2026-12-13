@@ -31,8 +31,12 @@
   --color-field-text: FieldText; /* browser default, as before */
 
   /* Brand and meaning */
-  --color-accent: #42b883;
+  --color-accent: #2563eb;
   --color-profit: #10b981;
+  --color-profit-text: #047857;
+  --color-loss-text: #b91c1c;
+  --color-warning-text: #92400e;
+  --color-info-text: #1d4ed8;
   --color-profit-soft: #d1fae5;
   --color-loss: #ef4444;
   --color-loss-soft: #fee2e2;
@@ -44,13 +48,13 @@
   --color-overlay: rgba(0, 0, 0, 0.5);
 
   /* Legacy names from style.css, kept for existing components */
-  --primary-color: #42b883;
+  --primary-color: #2563eb;
   --danger-color: #ef4444;
   --text-color: #213547;
   --text-muted: #64748b;
   --border-color: #e2e8f0;
   --bg-light: #f8fafc;
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow: 0 0 0 1px var(--color-border);
 }
 
 :root[data-theme='dark'] {
@@ -72,8 +76,12 @@
   --color-field: #161a23;
   --color-field-text: #e5e7eb;
 
-  --color-accent: #42b883;
+  --color-accent: #2563eb;
   --color-profit: #34d399;
+  --color-profit-text: #34d399;
+  --color-loss-text: #f87171;
+  --color-warning-text: #fbbf24;
+  --color-info-text: #60a5fa;
   --color-profit-soft: #1c5437;
   --color-loss: #f87171;
   --color-loss-soft: #4b1919;
@@ -88,7 +96,6 @@
   --text-muted: #9ca3af;
   --border-color: #2f3746;
   --bg-light: #1e232f;
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 /*
@@ -99,4 +106,9 @@
 :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset']), select, textarea) {
   background-color: var(--color-field);
   color: var(--color-field-text);
+}
+
+/* Figures line up in tables and stat columns */
+:root {
+  font-variant-numeric: tabular-nums;
 }

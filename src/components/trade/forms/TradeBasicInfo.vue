@@ -125,7 +125,7 @@ input:focus, select:focus {
 
 .type-buy {
   background-color: rgba(34, 197, 94, 0.1);
-  border-color: #22c55e;
+  border-color: #10b981;
 }
 
 .type-sell {

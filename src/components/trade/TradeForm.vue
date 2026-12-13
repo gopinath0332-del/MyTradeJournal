@@ -3,7 +3,7 @@
   <div class="trade-form" :class="{ 'form-submitting': isSubmitting }">
     <div class="form-header">
       <h2>{{ trade.id ? "Edit Trade" : "Log New Trade" }}</h2>
-      <button v-if="!trade.id" class="btn-import" @click="importModal.open()">📥 Import Orders</button>
+      <button v-if="!trade.id" class="btn-import" @click="importModal.open()">Import Orders</button>
     </div>
 
     <!-- Order Import Modal -->
@@ -601,18 +601,17 @@ h2 {
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 1.2rem;
-  background: #42b883;
+  background: #2563eb;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .btn-import:hover {
-  background: #369870;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(66, 184, 131, 0.2);
+  background: #1d4ed8;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 </style>

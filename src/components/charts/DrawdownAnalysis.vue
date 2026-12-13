@@ -5,7 +5,6 @@
       <div class="metric-card critical">
         <div class="metric-header">
           <h4>Maximum Drawdown</h4>
-          <span class="metric-icon">📉</span>
         </div>
         <div class="metric-value">
           <span class="amount" :class="getPerformanceClass(metrics.maxDrawdown)">
@@ -20,7 +19,6 @@
       <div class="metric-card">
         <div class="metric-header">
           <h4>Current Drawdown</h4>
-          <span class="metric-icon">📊</span>
         </div>
         <div class="metric-value">
           <span class="amount" :class="getPerformanceClass(metrics.currentDrawdown)">
@@ -35,7 +33,6 @@
       <div class="metric-card">
         <div class="metric-header">
           <h4>Avg Drawdown Duration</h4>
-          <span class="metric-icon">⏱️</span>
         </div>
         <div class="metric-value">
           <span class="duration">{{ Math.round(metrics.avgDrawdownDuration) }} days</span>
@@ -45,7 +42,6 @@
       <div class="metric-card">
         <div class="metric-header">
           <h4>Avg Recovery Time</h4>
-          <span class="metric-icon">⚡</span>
         </div>
         <div class="metric-value">
           <span class="duration">{{ Math.round(metrics.avgRecoveryTime) }} days</span>
@@ -55,7 +51,6 @@
       <div class="metric-card">
         <div class="metric-header">
           <h4>Drawdown Frequency</h4>
-          <span class="metric-icon">📈</span>
         </div>
         <div class="metric-value">
           <span class="frequency">{{ formatNumber(metrics.drawdownFrequency, 1) }}/year</span>
@@ -65,7 +60,6 @@
       <div class="metric-card">
         <div class="metric-header">
           <h4>Total Periods</h4>
-          <span class="metric-icon">🔢</span>
         </div>
         <div class="metric-value">
           <span class="count">{{ metrics.totalDrawdownPeriods }}</span>
@@ -684,15 +678,13 @@ const hideTooltip = () => {
 .metric-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-f1f5f9);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
 }
 
 .metric-card:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .metric-card.critical {
@@ -737,9 +729,8 @@ const hideTooltip = () => {
 .chart-section {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-f1f5f9);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .chart-header {
@@ -777,8 +768,8 @@ const hideTooltip = () => {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #16a34a;
-  box-shadow: 0 0 0 1.5px var(--bd-ffffff), 0 0 0 2.5px #16a34a;
+  background: #059669;
+  box-shadow: 0 0 0 1.5px var(--bd-ffffff), 0 0 0 2.5px #059669;
 }
 
 .legend-line.peak {
@@ -859,7 +850,7 @@ const hideTooltip = () => {
 
 /* Equity Line Strokes */
 .line-positive {
-  stroke: #16a34a;
+  stroke: #059669;
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -907,7 +898,7 @@ const hideTooltip = () => {
 }
 
 .hover-halo.profit {
-  stroke: #16a34a;
+  stroke: #059669;
 }
 
 .hover-halo.loss {
@@ -931,16 +922,14 @@ const hideTooltip = () => {
 .tooltip {
   position: absolute;
   background: rgba(15, 23, 42, 0.9);
-  backdrop-filter: blur(8px);
   color: #ffffff;
   padding: 0.65rem 0.85rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.8rem;
   pointer-events: none;
   transform: translateX(-50%) translateY(-100%);
   z-index: 1000;
   white-space: nowrap;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
@@ -978,16 +967,15 @@ const hideTooltip = () => {
 }
 
 .tooltip-val.loss {
-  color: #f87171;
+  color: #ef4444;
 }
 
 /* Periods Table */
 .periods-section {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-f1f5f9);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .periods-section h4 {
@@ -1072,7 +1060,7 @@ const hideTooltip = () => {
   font-style: italic;
   padding: 3rem;
   background: var(--bg-f8fafc);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px dashed var(--bd-cbd5e1);
 }
 

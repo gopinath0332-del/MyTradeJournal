@@ -496,7 +496,7 @@ async function switchToProfile(profileId: string) {
   background: #3b82f6;
   color: white;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.2s;
@@ -505,8 +505,7 @@ async function switchToProfile(profileId: string) {
 
 .migration-link:hover {
   background: #2563eb;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .profiles-grid {
@@ -518,20 +517,18 @@ async function switchToProfile(profileId: string) {
 .profile-card {
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   transition: all 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .profile-card:hover {
-  border-color: #4CAF50;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+  border-color: #10b981;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .profile-card.active {
-  border-color: #4CAF50;
+  border-color: #10b981;
   background: var(--bg-f0fdf4);
 }
 
@@ -563,7 +560,7 @@ async function switchToProfile(profileId: string) {
 
 .type-live { background: var(--bg-fee2e2); color: #dc2626; }
 .type-paper { background: var(--bg-dbeafe); color: #2563eb; }
-.type-strategy { background: var(--bg-f3e8ff); color: #9333ea; }
+.type-strategy { background: var(--bg-f3e8ff); color: #2563eb; }
 .type-custom { background: var(--bg-f3f4f6); color: var(--fg-6b7280); }
 
 .card-description {
@@ -621,8 +618,8 @@ async function switchToProfile(profileId: string) {
 }
 
 .action-btn.primary {
-  background: #4CAF50;
-  border-color: #4CAF50;
+  background: #10b981;
+  border-color: #10b981;
   color: #fff;
 }
 
@@ -648,7 +645,7 @@ async function switchToProfile(profileId: string) {
   flex: 1;
   padding: 0.5rem 1rem;
   background: var(--bg-dcfce7);
-  border: 1px solid #4CAF50;
+  border: 1px solid #10b981;
   border-radius: 6px;
   color: var(--fg-166534);
   text-align: center;
@@ -669,7 +666,7 @@ async function switchToProfile(profileId: string) {
 
 .add-card:hover {
   background: var(--bg-f3f4f6);
-  border-color: #9ca3af;
+  border-color: #94a3b8;
 }
 
 .add-content {
@@ -680,7 +677,7 @@ async function switchToProfile(profileId: string) {
   font-size: 3rem;
   display: block;
   margin-bottom: 0.5rem;
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 .add-content h3 {
@@ -708,12 +705,11 @@ async function switchToProfile(profileId: string) {
 .modal-content {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 12px;
+  border-radius: 6px;
   max-width: 600px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .modal-content.small {
@@ -738,7 +734,7 @@ async function switchToProfile(profileId: string) {
   background: none;
   border: none;
   font-size: 2rem;
-  color: #9ca3af;
+  color: #94a3b8;
   cursor: pointer;
   line-height: 1;
   padding: 0;
@@ -781,7 +777,7 @@ async function switchToProfile(profileId: string) {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #4CAF50;
+  border-color: #10b981;
   box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
 }
 
@@ -827,7 +823,7 @@ async function switchToProfile(profileId: string) {
 
 .icon-btn:hover {
   background: var(--bg-f3f4f6);
-  border-color: #4CAF50;
+  border-color: #10b981;
 }
 
 .trade-counter-config {
@@ -835,7 +831,7 @@ async function switchToProfile(profileId: string) {
   padding: 1rem;
   background: var(--bg-f0fdf4);
   border: 1px solid var(--bd-bbf7d0);
-  border-radius: 8px;
+  border-radius: 6px;
   animation: slideDown 0.2s ease;
 }
 
@@ -879,7 +875,7 @@ async function switchToProfile(profileId: string) {
 .advanced-settings summary {
   cursor: pointer;
   font-weight: 500;
-  color: #4CAF50;
+  color: #10b981;
   margin-bottom: 1rem;
 }
 
@@ -908,17 +904,16 @@ async function switchToProfile(profileId: string) {
 }
 
 .currency-pill:hover {
-  border-color: #4CAF50;
+  border-color: #10b981;
   background: var(--bg-f0fdf4);
   color: var(--fg-166534);
-  transform: translateY(-1px);
 }
 
 .currency-pill.selected {
-  border-color: #4CAF50;
-  background: #4CAF50;
+  border-color: #10b981;
+  background: #10b981;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.35);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .currency-flag {
@@ -961,7 +956,7 @@ async function switchToProfile(profileId: string) {
 }
 
 .btn-primary {
-  background: #4CAF50;
+  background: #10b981;
   color: #fff;
 }
 
@@ -990,7 +985,7 @@ async function switchToProfile(profileId: string) {
 }
 
 .btn-danger:hover {
-  background: #b91c1c;
+  background: #dc2626;
 }
 
 .warning-text {
@@ -1012,7 +1007,7 @@ async function switchToProfile(profileId: string) {
   width: 50px;
   height: 50px;
   border: 3px solid var(--bd-e5e7eb);
-  border-top-color: #4CAF50;
+  border-top-color: #10b981;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -1028,8 +1023,8 @@ async function switchToProfile(profileId: string) {
   background: #dc2626;
   color: #fff;
   padding: 1rem 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--color-border);
   z-index: 10001;
   display: flex;
   align-items: center;

@@ -1,15 +1,15 @@
 /* CSS Custom Properties for Dashboard Components */
 :root {
   /* Colors */
-  --dashboard-primary: #3b82f6;
+  --dashboard-primary: var(--primary-color);
   --dashboard-primary-light: rgba(59, 130, 246, 0.1);
-  --dashboard-success: #00C853;
+  --dashboard-success: #10b981;
   --dashboard-success-light: rgba(0, 200, 83, 0.1);
-  --dashboard-danger: #D50000;
+  --dashboard-danger: #ef4444;
   --dashboard-danger-light: rgba(213, 0, 0, 0.1);
-  --dashboard-warning: #FF9800;
+  --dashboard-warning: #f59e0b;
   --dashboard-warning-light: rgba(255, 152, 0, 0.1);
-  --dashboard-info: #2196F3;
+  --dashboard-info: #3b82f6;
   --dashboard-info-light: rgba(33, 150, 243, 0.1);
   
   /* Grays */
@@ -33,15 +33,15 @@
   
   /* Border radius */
   --dashboard-radius-sm: 4px;
-  --dashboard-radius-md: 8px;
-  --dashboard-radius-lg: 12px;
+  --dashboard-radius-md: 6px;
+  --dashboard-radius-lg: 6px;
   --dashboard-radius-full: 50%;
   
   /* Shadows */
-  --dashboard-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --dashboard-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --dashboard-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --dashboard-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --dashboard-shadow-sm: 0 0 0 1px var(--color-border);
+  --dashboard-shadow-md: 0 0 0 1px var(--color-border);
+  --dashboard-shadow-lg: 0 0 0 1px var(--color-border);
+  --dashboard-shadow-xl: 0 0 0 1px var(--color-border);
   
   /* Typography */
   --dashboard-text-xs: 0.75rem;
@@ -95,7 +95,6 @@
   border-radius: var(--dashboard-radius-md);
   padding: var(--dashboard-spacing-xl);
   text-align: center;
-  box-shadow: var(--dashboard-shadow-lg);
   max-width: 300px;
 }
 
@@ -122,7 +121,7 @@
 }
 
 .dashboard-retry-button:hover {
-  background: #b91c1c;
+  background: #dc2626;
 }
 
 /* Spinner */
@@ -147,22 +146,20 @@
   border-radius: var(--dashboard-radius-md);
   padding: var(--dashboard-spacing-md);
   transition: all var(--dashboard-transition-normal);
-  box-shadow: var(--dashboard-shadow-sm);
 }
 
 .dashboard-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--dashboard-shadow-lg);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .dashboard-card--profitable {
   border-left: 4px solid var(--dashboard-success);
-  background: linear-gradient(135deg, var(--dashboard-success-light) 0%, var(--bg-ffffff) 100%);
+  background: var(--dashboard-success-light);
 }
 
 .dashboard-card--loss {
   border-left: 4px solid var(--dashboard-danger);
-  background: linear-gradient(135deg, var(--dashboard-danger-light) 0%, var(--bg-ffffff) 100%);
+  background: var(--dashboard-danger-light);
 }
 
 /* Typography */

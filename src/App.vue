@@ -22,11 +22,11 @@ const {
   themePreference
 } = storeToRefs(uiStore)
 
-const themeButton = computed<{ icon: string, label: string }>(() => {
+const themeButton = computed<{ label: string }>(() => {
   switch (themePreference.value) {
-    case 'light': return { icon: '☀️', label: 'Light theme' }
-    case 'dark': return { icon: '🌙', label: 'Dark theme' }
-    default: return { icon: '🖥️', label: 'System theme' }
+    case 'light': return { label: 'Light theme' }
+    case 'dark': return { label: 'Dark theme' }
+    default: return { label: 'System theme' }
   }
 })
 
@@ -135,7 +135,7 @@ provide('navigateTo', navigateTo)
           <span class="hamburger-line" :class="{ active: isMobileMenuOpen }" />
         </button>
         <h1 class="mobile-title">
-          📈 Trade Journal
+          Trade Journal
         </h1>
         <div class="mobile-profile-selector">
           <ProfileSelector @open-manager="openProfileManager" />
@@ -150,7 +150,7 @@ provide('navigateTo', navigateTo)
         <!-- Sidebar Header -->
         <div class="sidebar-header">
           <h1 v-if="!isSidebarCollapsed" class="sidebar-logo">
-            📈 Trade Journal
+            Trade Journal
           </h1>
           <!-- Desktop Toggle Button -->
           <button class="sidebar-toggle desktop-only" aria-label="Toggle sidebar" @click="toggleSidebar">
@@ -167,7 +167,36 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">📊</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><rect
+                x="3"
+                y="3"
+                width="7"
+                height="9"
+              /><rect
+                x="14"
+                y="3"
+                width="7"
+                height="5"
+              /><rect
+                x="14"
+                y="12"
+                width="7"
+                height="9"
+              /><rect
+                x="3"
+                y="16"
+                width="7"
+                height="5"
+              /></svg>
               <span class="nav-text">Dashboard</span>
             </RouterLink>
           </li>
@@ -178,7 +207,22 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">🧮</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><rect
+                x="4"
+                y="2"
+                width="16"
+                height="20"
+                rx="2"
+              /><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8" /></svg>
               <span class="nav-text">Position Size Calculator</span>
             </RouterLink>
           </li>
@@ -189,7 +233,16 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">📋</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
               <span class="nav-text">Trade History</span>
             </RouterLink>
           </li>
@@ -200,7 +253,16 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">📈</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 6-6" /></svg>
               <span class="nav-text">Statistics</span>
             </RouterLink>
           </li>
@@ -211,7 +273,22 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">📅</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><rect
+                x="3"
+                y="4"
+                width="18"
+                height="18"
+                rx="2"
+              /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
               <span class="nav-text">Calendar</span>
             </RouterLink>
           </li>
@@ -222,7 +299,22 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">🔥</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="2"
+              /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" /></svg>
               <span class="nav-text">Heatmap</span>
             </RouterLink>
           </li>
@@ -233,7 +325,16 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">📚</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /></svg>
               <span class="nav-text">Lessons</span>
             </RouterLink>
           </li>
@@ -244,7 +345,16 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">👤</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
               <span class="nav-text">Profiles</span>
             </RouterLink>
           </li>
@@ -255,7 +365,16 @@ provide('navigateTo', navigateTo)
               active-class="active"
               @click="isMobileMenuOpen = false"
             >
-              <span class="nav-icon">➕</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><path d="M12 5v14M5 12h14" /></svg>
               <span class="nav-text">Log Trade</span>
             </RouterLink>
           </li>
@@ -293,13 +412,31 @@ provide('navigateTo', navigateTo)
               :aria-label="`${themeButton.label}. Click to change theme`"
               @click="uiStore.cycleTheme()"
             >
-              <span class="nav-icon">{{ themeButton.icon }}</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
               <span v-if="!isSidebarCollapsed" class="nav-text">{{ themeButton.label }}</span>
             </button>
 
             <!-- Logout Button -->
             <button class="logout-button" @click="handleSignOut">
-              <span class="nav-icon">🚪</span>
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
               <span v-if="!isSidebarCollapsed" class="nav-text">Log Out</span>
             </button>
           </div>
@@ -358,7 +495,7 @@ provide('navigateTo', navigateTo)
   padding: 15px 20px;
   border-radius: 4px;
   background: var(--bg-ffffff);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--color-border);
   animation: slideIn 0.3s ease-in-out;
 }
 
@@ -376,7 +513,7 @@ provide('navigateTo', navigateTo)
 }
 
 .toast.success {
-  background-color: #42b883;
+  background-color: #059669;
   color: white;
 }
 
@@ -442,7 +579,7 @@ provide('navigateTo', navigateTo)
 .mobile-title {
   font-size: 1.25rem;
   margin: 0;
-  color: #42b883;
+  color: #2563eb;
   flex: 1;
   text-align: center;
 }
@@ -461,7 +598,7 @@ provide('navigateTo', navigateTo)
 /* Sidebar Navigation */
 .sidebar-nav {
   width: 280px;
-  background: linear-gradient(180deg, var(--bg-ffffff) 0%, var(--bg-f8f9fa) 100%);
+  background: var(--bg-ffffff);
   border-right: 1px solid var(--bd-e5e7eb);
   display: flex;
   flex-direction: column;
@@ -471,7 +608,6 @@ provide('navigateTo', navigateTo)
   height: 100vh;
   overflow-y: auto;
   overflow-x: hidden;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
   z-index: 1000;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -503,7 +639,7 @@ provide('navigateTo', navigateTo)
 .sidebar-header {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--bd-e5e7eb);
-  background: linear-gradient(135deg, #42b883 0%, #369870 100%);
+  background: var(--color-surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -518,11 +654,11 @@ provide('navigateTo', navigateTo)
 }
 
 .sidebar-logo {
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   margin: 0;
-  color: white;
+  color: var(--color-text);
   font-weight: 600;
-  text-align: center;
+  text-align: left;
   flex: 1;
   transition: all 0.3s ease;
   white-space: nowrap;
@@ -531,9 +667,9 @@ provide('navigateTo', navigateTo)
 
 /* Sidebar Toggle Button */
 .sidebar-toggle {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
   width: 32px;
   height: 32px;
   display: flex;
@@ -541,15 +677,14 @@ provide('navigateTo', navigateTo)
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  color: white;
+  color: var(--color-text-muted);
   font-size: 1.125rem;
   flex-shrink: 0;
   line-height: 1;
 }
 
 .sidebar-toggle:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.1);
+  background: var(--color-surface-muted);
 }
 
 .sidebar-nav--collapsed .sidebar-toggle {
@@ -558,15 +693,13 @@ provide('navigateTo', navigateTo)
   top: 50%;
   transform: translateY(-50%);
   background: var(--bg-ffffff);
-  color: #42b883;
+  color: #2563eb;
   border: 1px solid var(--bd-e5e7eb);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 10;
 }
 
 .sidebar-nav--collapsed .sidebar-toggle:hover {
   background: var(--bg-f9fafb);
-  transform: translateY(-50%) scale(1.1);
 }
 
 .toggle-icon {
@@ -630,7 +763,7 @@ provide('navigateTo', navigateTo)
   padding: 0.5rem;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 12px;
+  border-radius: 6px;
   min-height: 56px;
 }
 
@@ -655,7 +788,7 @@ provide('navigateTo', navigateTo)
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #2563eb;
   color: white;
   display: flex;
   align-items: center;
@@ -714,7 +847,7 @@ provide('navigateTo', navigateTo)
 .hamburger-line {
   width: 100%;
   height: 3px;
-  background-color: #42b883;
+  background-color: #2563eb;
   border-radius: 2px;
   transition: all 0.3s ease;
   transform-origin: center;
@@ -778,7 +911,7 @@ provide('navigateTo', navigateTo)
   padding: 0.75rem 1rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 6px;
   color: var(--color-text);
   font-weight: 600;
   cursor: pointer;
@@ -809,9 +942,9 @@ provide('navigateTo', navigateTo)
   gap: 0.75rem;
   width: 100%;
   padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fef2f2) 100%);
+  background: var(--bg-fee2e2);
   border: 1px solid var(--bd-fecaca);
-  border-radius: 12px;
+  border-radius: 6px;
   color: #ef4444;
   font-weight: 600;
   cursor: pointer;
@@ -822,15 +955,13 @@ provide('navigateTo', navigateTo)
 }
 
 .logout-button:hover {
-  background: linear-gradient(135deg, var(--bg-fecaca) 0%, var(--bg-fee2e2) 100%);
+  background: var(--bg-fecaca);
   border-color: #ef4444;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .logout-button:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .sidebar-nav--collapsed .logout-button {
@@ -859,8 +990,8 @@ provide('navigateTo', navigateTo)
   text-decoration: none;
   color: #64748b;
   font-weight: 500;
-  border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 6px;
+  transition: background-color 0.15s, color 0.15s;
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -878,115 +1009,31 @@ provide('navigateTo', navigateTo)
   flex-shrink: 0;
 }
 
-/* Ripple effect on hover */
-.nav-link::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(66, 184, 131, 0.1);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.nav-link:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
 .nav-link:hover {
-  background: linear-gradient(135deg, var(--bg-e8f5f1) 0%, var(--bg-f1f9f6) 100%);
-  color: #42b883;
-  transform: translateX(4px);
-  padding-left: 1.25rem;
-}
-
-.sidebar-nav--collapsed .nav-link:hover {
-  transform: scale(1.05);
-  padding-left: 0.75rem;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
 }
 
 .nav-link.active {
-  background: linear-gradient(135deg, #42b883 0%, #369870 100%);
-  color: white;
-  box-shadow: 0 2px 8px rgba(66, 184, 131, 0.3);
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 .nav-link.active::after {
   content: '';
   position: absolute;
   left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 70%;
-  background: var(--bg-ffffff-a80);
-  border-radius: 0 4px 4px 0;
-  animation: slideIn 0.3s ease;
-}
-
-.sidebar-nav--collapsed .nav-link.active::after {
+  top: 25%;
   width: 3px;
-  height: 80%;
-}
-
-@keyframes slideIn {
-  from {
-    height: 0;
-    opacity: 0;
-  }
-  to {
-    height: 70%;
-    opacity: 1;
-  }
-}
-
-.nav-link.active:hover {
-  background: linear-gradient(135deg, #369870 0%, #2d8360 100%);
-  transform: translateX(4px);
+  height: 50%;
+  background: var(--primary-color);
 }
 
 .nav-icon {
-  font-size: 1.375rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  position: relative;
-  z-index: 1;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-}
-
-.sidebar-nav--collapsed .nav-icon {
-  width: 32px;
-  height: 32px;
-  font-size: 1.5rem;
-}
-
-.nav-link:hover .nav-icon {
-  transform: scale(1.15) rotate(5deg);
-}
-
-.sidebar-nav--collapsed .nav-link:hover .nav-icon {
-  transform: scale(1.1);
-}
-
-.nav-link.active .nav-icon {
-  animation: bounce 0.6s ease;
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.2);
-  }
 }
 
 .nav-text {

@@ -72,7 +72,7 @@ const formatValue = (value) => {
 <style scoped>
 .horizontal-bar-chart {
   background: var(--bg-f8fafc);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   padding: 1rem;
 }
 
@@ -223,19 +223,19 @@ const formatValue = (value) => {
   transition: all 0.3s ease;
   position: relative;
   min-width: 60px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .horizontal-bar.positive {
-  background: linear-gradient(90deg, #10b981, #059669);
+  background: #10b981;
 }
 
 .horizontal-bar.negative {
-  background: linear-gradient(90deg, #ef4444, #dc2626);
+  background: #ef4444;
 }
 
 .horizontal-bar.neutral {
-  background: linear-gradient(90deg, #6b7280, #4b5563);
+  background: #64748b;
 }
 
 
@@ -284,18 +284,15 @@ const formatValue = (value) => {
 /* Hover effects */
 @media (hover: hover) {
   .horizontal-bar:hover {
-    transform: scaleX(1.02);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 0 1px var(--color-border);
   }
 
   .bar-item:hover .item-rank {
     background: #2563eb;
-    transform: scale(1.1);
   }
 }
 
 .horizontal-bar:active {
-  transform: scaleX(0.98);
 }
 
 .horizontal-bar:focus {

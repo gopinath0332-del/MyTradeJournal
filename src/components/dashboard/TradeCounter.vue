@@ -2,7 +2,6 @@
   <div v-if="isCryptoProfile" class="trade-counter-card" :class="urgencyClass">
     <div class="counter-header">
       <div class="counter-title-row">
-        <span class="counter-icon">🎯</span>
         <h3 class="counter-title">Trades Remaining</h3>
       </div>
       <button
@@ -154,11 +153,10 @@ defineExpose({ decrementCounter })
 
 <style scoped>
 .trade-counter-card {
-  background: linear-gradient(135deg, var(--bg-ffffff) 0%, var(--bg-f8fafc) 100%);
+  background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 1.25rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -171,29 +169,28 @@ defineExpose({ decrementCounter })
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: #10b981;
   transition: background 0.3s ease;
 }
 
 .trade-counter-card.caution::before {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  background: #f59e0b;
 }
 
 .trade-counter-card.warning::before {
-  background: linear-gradient(90deg, #f97316, #fb923c);
+  background: #f59e0b;
 }
 
 .trade-counter-card.critical::before {
-  background: linear-gradient(90deg, #ef4444, #f87171);
+  background: #ef4444;
 }
 
 .trade-counter-card.depleted::before {
-  background: linear-gradient(90deg, #6b7280, #9ca3af);
+  background: #64748b;
 }
 
 .trade-counter-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 /* Header */
@@ -226,7 +223,7 @@ defineExpose({ decrementCounter })
 .reset-btn {
   background: var(--bg-f1f5f9);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 8px;
+  border-radius: 6px;
   width: 32px;
   height: 32px;
   display: flex;
@@ -240,7 +237,6 @@ defineExpose({ decrementCounter })
 .reset-btn:hover {
   background: var(--bg-e2e8f0);
   color: var(--fg-334155);
-  transform: rotate(180deg);
 }
 
 .reset-icon {
@@ -276,7 +272,7 @@ defineExpose({ decrementCounter })
 }
 
 .counter-value.warning {
-  color: #f97316;
+  color: #f59e0b;
 }
 
 .counter-value.critical {
@@ -311,24 +307,24 @@ defineExpose({ decrementCounter })
 .progress-fill {
   height: 100%;
   border-radius: 100px;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: #10b981;
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
 }
 
 .progress-fill.caution {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  background: #f59e0b;
 }
 
 .progress-fill.warning {
-  background: linear-gradient(90deg, #f97316, #fb923c);
+  background: #f59e0b;
 }
 
 .progress-fill.critical {
-  background: linear-gradient(90deg, #ef4444, #f87171);
+  background: #ef4444;
 }
 
 .progress-fill.depleted {
-  background: linear-gradient(90deg, #6b7280, #9ca3af);
+  background: #64748b;
 }
 
 .progress-label {
@@ -353,10 +349,10 @@ defineExpose({ decrementCounter })
 
 .reset-modal {
   background: var(--bg-ffffff);
-  border-radius: 16px;
+  border-radius: 6px;
   max-width: 380px;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--color-border);
   overflow: hidden;
 }
 
@@ -390,7 +386,7 @@ defineExpose({ decrementCounter })
   width: 100px;
   padding: 0.625rem 0.75rem;
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1.25rem;
   font-weight: 600;
   text-align: center;
@@ -420,7 +416,7 @@ defineExpose({ decrementCounter })
 .btn-cancel {
   padding: 0.5rem 1.25rem;
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--bg-ffffff);
   color: var(--fg-374151);
   cursor: pointer;
@@ -435,8 +431,8 @@ defineExpose({ decrementCounter })
 .btn-reset {
   padding: 0.5rem 1.25rem;
   border: none;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #10b981, #059669);
+  border-radius: 6px;
+  background: #10b981;
   color: #ffffff;
   cursor: pointer;
   font-weight: 600;
@@ -444,9 +440,8 @@ defineExpose({ decrementCounter })
 }
 
 .btn-reset:hover {
-  background: linear-gradient(135deg, #059669, #047857);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  background: #059669;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 /* Modal transitions */

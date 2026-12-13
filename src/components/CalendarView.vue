@@ -34,7 +34,6 @@
           :aria-expanded="isFilterPanelOpen"
           @click="isFilterPanelOpen = !isFilterPanelOpen"
         >
-          <span aria-hidden="true">☷</span>
           Filters
           <span v-if="activeFilterCount" class="filter-count">{{ activeFilterCount }}</span>
         </button>
@@ -892,7 +891,7 @@ onMounted(() => {
 .month-nav-button {
   min-height: 2rem;
   border: 1px solid var(--bd-dedede);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   background: var(--bg-ffffff);
   color: var(--fg-262626);
   font: inherit;
@@ -927,7 +926,7 @@ onMounted(() => {
 
 .range-switch button.active {
   background: var(--bg-ffffff);
-  box-shadow: 0 1px 3px #0002;
+  box-shadow: 0 0 0 1px var(--color-border);
   font-weight: 650;
 }
 
@@ -940,7 +939,7 @@ onMounted(() => {
 }
 
 .filter-toggle.active {
-  border-color: #9ca3af;
+  border-color: #94a3b8;
   background: var(--bg-f8fafc);
 }
 
@@ -990,9 +989,8 @@ onMounted(() => {
   margin: 0 0 0.75rem;
   padding: 0.85rem;
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   background: var(--bg-ffffff);
-  box-shadow: 0 4px 12px #0000000a;
 }
 
 .filter-field label {
@@ -1036,9 +1034,8 @@ onMounted(() => {
   order: 2;
   overflow: hidden;
   border: 1px solid var(--bd-dedede);
-  border-radius: 0.85rem;
+  border-radius: 6px;
   background: var(--bg-ffffff);
-  box-shadow: 0 2px 6px #0000000c;
 }
 
 .calendar-grid {
@@ -1248,9 +1245,8 @@ onMounted(() => {
   gap: 0.4rem;
   padding: 0.9rem 1rem;
   border: 1px solid var(--bd-dedede);
-  border-radius: 0.8rem;
+  border-radius: 6px;
   background: var(--bg-ffffff);
-  box-shadow: 0 2px 5px #0000000c;
 }
 
 .metric-label {
@@ -1407,8 +1403,7 @@ onMounted(() => {
   padding: 1rem;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-radius: 6px;
 }
 
 .insight-card h4 {
@@ -1431,7 +1426,7 @@ onMounted(() => {
 }
 
 .insight-error {
-  color: #b91c1c;
+  color: #dc2626;
 }
 
 .weekly-list,
@@ -1479,7 +1474,7 @@ onMounted(() => {
 .weekly-row strong.loss,
 .weekday-row strong.loss,
 .intraday-row strong.loss {
-  color: #b91c1c;
+  color: #dc2626;
 }
 
 .weekly-row strong.neutral,
@@ -1587,7 +1582,7 @@ onMounted(() => {
 }
 
 .intraday-bar.profit {
-  background: #22c55e;
+  background: #10b981;
 }
 
 .intraday-bar.loss {
@@ -1596,9 +1591,8 @@ onMounted(() => {
 
 .total-pnl-card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--bd-e5e7eb);
   text-align: center;
   min-width: 280px;
@@ -1720,8 +1714,7 @@ onMounted(() => {
 
 .calendar-container {
   background: var(--bg-ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
   overflow: hidden;
 }
@@ -1767,7 +1760,7 @@ onMounted(() => {
 
 .calendar-day.other-month {
   background: var(--bg-f9fafb);
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 .calendar-day.today {
@@ -1781,13 +1774,12 @@ onMounted(() => {
 }
 
 .calendar-day.has-trades:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .calendar-day.profit-day {
   background: var(--bg-f0fdf4);
-  border: 1px solid #22c55e;
+  border: 1px solid #10b981;
 }
 
 .calendar-day.profit-day:hover {
@@ -1805,7 +1797,7 @@ onMounted(() => {
 
 .calendar-day.neutral-day {
   background: var(--bg-f9fafb);
-  border: 1px solid #9ca3af;
+  border: 1px solid #94a3b8;
 }
 
 .calendar-day.neutral-day:hover {
@@ -1844,7 +1836,7 @@ onMounted(() => {
 }
 
 .daily-pnl.loss {
-  color: #b91c1c;
+  color: #dc2626;
   /* background: rgba(239, 68, 68, 0.1); */
   padding: 0.125rem 0.25rem;
   border-radius: 4px;
@@ -1876,12 +1868,12 @@ onMounted(() => {
 
 .trade-details-modal {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   max-width: 600px;
   width: 100%;
   max-height: 80vh;
   overflow-y: auto;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .modal-header {
@@ -1921,7 +1913,7 @@ onMounted(() => {
   align-items: center;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
   margin-bottom: 1.5rem;
 }
 
@@ -1962,13 +1954,13 @@ onMounted(() => {
 
 .trade-detail-item {
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border-left: 4px solid transparent;
   background: var(--bg-f9fafb);
 }
 
 .trade-detail-item.profit {
-  border-left-color: #22c55e;
+  border-left-color: #10b981;
   background: rgba(34, 197, 94, 0.05);
 }
 
@@ -1978,7 +1970,7 @@ onMounted(() => {
 }
 
 .trade-detail-item.neutral {
-  border-left-color: #6b7280;
+  border-left-color: #64748b;
   background: rgba(107, 114, 128, 0.05);
 }
 
@@ -2113,7 +2105,7 @@ onMounted(() => {
   }
 
   .calendar-container {
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   .day-header {
@@ -2152,7 +2144,7 @@ onMounted(() => {
   .trade-details-modal {
     margin: 0.25rem;
     max-height: 95vh;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   .modal-header {
@@ -2261,7 +2253,6 @@ onMounted(() => {
 }
 
 .calendar-day.has-trades:hover {
-  transform: none;
   box-shadow: none;
   filter: brightness(0.97);
 }

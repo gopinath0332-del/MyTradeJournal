@@ -11,7 +11,6 @@
     <!-- Error state -->
     <div v-else-if="error" class="dashboard-loader-overlay">
       <div class="dashboard-error-card">
-        <div class="dashboard-error-icon">⚠️</div>
         <div class="dashboard-error-message">{{ error }}</div>
         <button v-if="onRetry" class="dashboard-retry-button" @click="onRetry">
           Try Again
@@ -22,7 +21,7 @@
     <!-- Empty state -->
     <div v-else-if="!isLoading && stats.tradingDays === 0" class="empty-state-container">
       <EmptyState
-        icon="📊"
+        icon=""
         title="No trading data yet"
         message="Start logging trades to see your statistics here"
         :full-height="false"
@@ -33,7 +32,7 @@
     <template v-else-if="!isLoading && !error && stats.tradingDays > 0">
       <div class="stat-card net-pnl" :class="{ 'net-pnl-positive': stats.netPnL > 0, 'net-pnl-negative': stats.netPnL < 0, 'net-pnl-neutral': stats.netPnL === 0 }">
         <div class="stat-title">Net P&L</div>
-        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.netPnL > 0, 'dashboard-text-negative': stats.netPnL < 0 }">{{ currencySymbol }}{{ stats.netPnL }}</div>
+        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.netPnL > 0, 'dashboard-text-negative': stats.netPnL < 0 }">{{ formatCurrency(stats.netPnL, currencySymbol) }}</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Total Trading Days</div>
@@ -61,43 +60,43 @@
       </div>
       <div class="stat-card max-profit">
         <div class="stat-title">Max Profit in a Day</div>
-        <div class="stat-value">{{ currencySymbol }}{{ stats.maxProfitDay }}</div>
+        <div class="stat-value">{{ formatCurrency(stats.maxProfitDay, currencySymbol) }}</div>
       </div>
       <div class="stat-card max-loss">
         <div class="stat-title">Max Loss in a Day</div>
-        <div class="stat-value">{{ currencySymbol }}{{ stats.maxLossDay }}</div>
+        <div class="stat-value">{{ formatCurrency(stats.maxLossDay, currencySymbol) }}</div>
       </div>
       <div class="stat-card avg-profit">
         <div class="stat-title">Avg Profit per Day</div>
-        <div class="stat-value">{{ currencySymbol }}{{ stats.avgProfitDay }}</div>
+        <div class="stat-value">{{ formatCurrency(stats.avgProfitDay, currencySymbol) }}</div>
       </div>
       <div class="stat-card avg-loss">
         <div class="stat-title">Avg Loss per Day</div>
-        <div class="stat-value">{{ currencySymbol }}{{ stats.avgLossDay }}</div>
+        <div class="stat-value">{{ formatCurrency(stats.avgLossDay, currencySymbol) }}</div>
       </div>
       <div class="stat-card total-profit">
         <div class="stat-title">Total Profit</div>
-        <div class="stat-value">{{ currencySymbol }}{{ stats.totalProfit }}</div>
+        <div class="stat-value">{{ formatCurrency(stats.totalProfit, currencySymbol) }}</div>
       </div>
       <div class="stat-card total-loss">
         <div class="stat-title">Total Loss</div>
-        <div class="stat-value">{{ currencySymbol }}{{ stats.totalLoss }}</div>
+        <div class="stat-value">{{ formatCurrency(stats.totalLoss, currencySymbol) }}</div>
       </div>
       <div class="stat-card avg-daily-pnl">
         <div class="stat-title">Avg Daily P&L</div>
-        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.avgDailyPnL > 0, 'dashboard-text-negative': stats.avgDailyPnL < 0 }">{{ currencySymbol }}{{ stats.avgDailyPnL }}</div>
+        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.avgDailyPnL > 0, 'dashboard-text-negative': stats.avgDailyPnL < 0 }">{{ formatCurrency(stats.avgDailyPnL, currencySymbol) }}</div>
       </div>
       <div class="stat-card total-funding">
         <div class="stat-title">Total Funding</div>
-        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.totalFunding > 0, 'dashboard-text-negative': stats.totalFunding < 0 }">{{ currencySymbol }}{{ stats.totalFunding }}</div>
+        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.totalFunding > 0, 'dashboard-text-negative': stats.totalFunding < 0 }">{{ formatCurrency(stats.totalFunding, currencySymbol) }}</div>
       </div>
       <div class="stat-card total-interest">
         <div class="stat-title">Total Interest Paid</div>
-        <div class="stat-value dashboard-text-negative">{{ currencySymbol }}{{ stats.totalInterestPaid }}</div>
+        <div class="stat-value dashboard-text-negative">{{ formatCurrency(stats.totalInterestPaid, currencySymbol) }}</div>
       </div>
       <div class="stat-card total-fees">
         <div class="stat-title">Total Trading Fees</div>
-        <div class="stat-value dashboard-text-negative">{{ currencySymbol }}{{ stats.totalTradingFees }}</div>
+        <div class="stat-value dashboard-text-negative">{{ formatCurrency(stats.totalTradingFees, currencySymbol) }}</div>
       </div>
     </template>
   </div>
@@ -108,6 +107,7 @@ import '../../styles/dashboard.css'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import EmptyState from '../ui/EmptyState.vue'
 import { useProfiles } from '@/composables/useProfiles'
+import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
 
 const { currencySymbol } = useProfiles()
 
@@ -190,7 +190,6 @@ const _props = defineProps({
   border-radius: var(--dashboard-radius-md);
   padding: 16px;
   text-align: center;
-  box-shadow: var(--shadow);
   transition: transform var(--dashboard-transition-normal);
   min-height: 80px;
   display: flex;
@@ -206,7 +205,6 @@ const _props = defineProps({
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
 }
 
 .stat-title {
@@ -230,6 +228,15 @@ const _props = defineProps({
   line-height: 1.1;
 }
 
+/* scoped .stat-value outranks the global dashboard-text-* classes */
+.stat-value.dashboard-text-positive {
+  color: var(--color-profit-text);
+}
+
+.stat-value.dashboard-text-negative {
+  color: var(--color-loss-text);
+}
+
 @media (min-width: 768px) {
   .stat-value {
     font-size: 1.8em;
@@ -238,79 +245,60 @@ const _props = defineProps({
 
 /* Card type variants */
 .stat-card.profit {
-  border-left: 4px solid var(--primary-color);
 }
 
 .stat-card.loss {
-  border-left: 4px solid var(--danger-color);
 }
 
 .stat-card.streak-win {
-  border-left: 4px solid #4CAF50;
 }
 
 .stat-card.streak-loss {
-  border-left: 4px solid #FF9800;
 }
 
 .stat-card.win-rate {
-  border-left: 4px solid #2196F3;
 }
 
 .stat-card.max-profit {
-  border-left: 4px solid var(--dashboard-success);
 }
 
 .stat-card.max-loss {
-  border-left: 4px solid #D32F2F;
 }
 
 .stat-card.avg-profit {
-  border-left: 4px solid #4CAF50;
 }
 
 .stat-card.avg-loss {
-  border-left: 4px solid #F44336;
 }
 
 .stat-card.total-profit {
-  border-left: 4px solid var(--dashboard-success);
 }
 
 .stat-card.total-loss {
-  border-left: 4px solid var(--dashboard-danger);
 }
 
 .stat-card.net-pnl {
-  border-left: 4px solid #1976D2;
 }
 
 .stat-card.net-pnl.net-pnl-positive {
-  border-left: 4px solid var(--dashboard-success);
 }
 
 .stat-card.net-pnl.net-pnl-negative {
-  border-left: 4px solid var(--dashboard-danger);
 }
 
 .stat-card.net-pnl.net-pnl-neutral {
-  border-left: 4px solid #1976D2;
 }
 
 .stat-card.avg-daily-pnl {
-  border-left: 4px solid #0D47A1;
 }
 
 .stat-card.total-funding {
-  border-left: 4px solid #9C27B0;
 }
 
 .stat-card.total-interest {
-  border-left: 4px solid #E91E63;
 }
 
 .stat-card.total-fees {
-  border-left: 4px solid #607D8B;
 }
 
 /* Empty state styles */

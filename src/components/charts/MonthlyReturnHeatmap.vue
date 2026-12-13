@@ -5,7 +5,6 @@
 
       <!-- Empty state -->
       <div v-if="yearRows.length === 0" class="heatmap-empty">
-        <span class="empty-icon">📅</span>
         <p>No monthly return data available for the selected trades.</p>
       </div>
 
@@ -338,9 +337,8 @@ function formatAmount(amount: number): string {
 
 .heatmap-card {
   background: var(--bg-ffffff);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -358,7 +356,7 @@ function formatAmount(amount: number): string {
   align-items: center;
   justify-content: center;
   padding: 3rem 1rem;
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 .empty-icon {
@@ -456,8 +454,7 @@ function formatAmount(amount: number): string {
 }
 
 .heatmap-cell.has-data:hover {
-  transform: scale(1.08);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--color-border);
   z-index: 2;
 }
 
@@ -510,14 +507,14 @@ function formatAmount(amount: number): string {
 .legend-gradient {
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(to right, #dc2626, var(--bg-fecaca), var(--bg-f3f4f6), var(--bg-bbf7d0), #16a34a);
+  background: linear-gradient(to right, #dc2626, var(--bg-fecaca), var(--bg-f3f4f6), var(--bg-bbf7d0), #059669);
 }
 
 .legend-ticks {
   display: flex;
   justify-content: space-between;
   font-size: 0.65rem;
-  color: #9ca3af;
+  color: #94a3b8;
   margin-top: 2px;
   padding: 0 2px;
 }
@@ -543,14 +540,14 @@ function formatAmount(amount: number): string {
   gap: 0.25rem;
   padding: 0.625rem 0.75rem;
   background: var(--bg-f9fafb);
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid var(--bd-f3f4f6);
 }
 
 .summary-label {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #9ca3af;
+  color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -577,7 +574,7 @@ function formatAmount(amount: number): string {
 @media (max-width: 639px) {
   .heatmap-card {
     padding: 1rem;
-    border-radius: 12px;
+    border-radius: 6px;
   }
 
   .heatmap-title {

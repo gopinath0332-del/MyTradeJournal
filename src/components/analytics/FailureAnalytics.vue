@@ -2,7 +2,6 @@
   <div class="failure-analytics">
     <div class="analytics-header">
       <h3>
-        <span class="icon">📊</span>
         Failure Mode Analysis
       </h3>
       <p class="subtitle">Understanding your trading mistakes to improve performance</p>
@@ -13,7 +12,6 @@
     </div>
 
     <div v-else-if="!hasFailureData" class="empty-state">
-      <div class="empty-icon">✅</div>
       <h4>No Failure Data Available</h4>
       <p>Start analyzing your losing trades by adding failure mode tags in the trade form.</p>
     </div>
@@ -22,28 +20,24 @@
       <!-- Summary Cards -->
       <div class="summary-cards">
         <div class="summary-card">
-          <div class="card-icon">📉</div>
           <div class="card-content">
             <div class="card-value">{{ totalLosingTrades }}</div>
             <div class="card-label">Losing Trades</div>
           </div>
         </div>
         <div class="summary-card">
-          <div class="card-icon">🔍</div>
           <div class="card-content">
             <div class="card-value">{{ analyzedTrades }}</div>
             <div class="card-label">Analyzed</div>
           </div>
         </div>
         <div class="summary-card">
-          <div class="card-icon">📈</div>
           <div class="card-content">
             <div class="card-value">{{ analysisRate }}%</div>
             <div class="card-label">Analysis Rate</div>
           </div>
         </div>
         <div class="summary-card">
-          <div class="card-icon">💰</div>
           <div class="card-content">
             <div class="card-value">{{ formatCurrency(totalLoss) }}</div>
             <div class="card-label">Total Loss</div>
@@ -61,7 +55,6 @@
             class="failure-bar-item"
           >
             <div class="failure-bar-header">
-              <span class="failure-icon">{{ item.icon }}</span>
               <span class="failure-label">{{ item.label }}</span>
               <span class="failure-count">{{ item.count }} trades</span>
             </div>
@@ -93,7 +86,6 @@
             :style="{ '--category-color': category.color }"
           >
             <div class="category-header">
-              <span class="category-icon">{{ category.icon }}</span>
               <span class="category-name">{{ category.label }}</span>
             </div>
             <div class="category-count">{{ category.count }}</div>
@@ -136,10 +128,9 @@
 
       <!-- Insights -->
       <div class="insights-section">
-        <h4>💡 Key Insights</h4>
+        <h4>Key Insights</h4>
         <div class="insights-list">
           <div v-for="(insight, index) in insights" :key="index" class="insight-item">
-            <span class="insight-icon">{{ insight.icon }}</span>
             <span class="insight-text">{{ insight.text }}</span>
           </div>
         </div>
@@ -201,7 +192,7 @@ const topFailureModes = computed(() => {
     return {
       id,
       label: mode?.label || id,
-      icon: mode?.icon || '❓',
+      icon: mode?.icon || '',
       color: mode?.color || '#6b7280',
       count,
       totalLoss: modeLoss[id] || 0,
@@ -252,7 +243,7 @@ const insights = computed(() => {
 
   if (analysisRate.value < 50) {
     insights.push({
-      icon: '⚠️',
+      icon: '',
       text: `Only ${analysisRate.value}% of losing trades have been analyzed. Consider reviewing more trades.`
     })
   }
@@ -260,7 +251,7 @@ const insights = computed(() => {
   if (topFailureModes.value.length > 0) {
     const topMode = topFailureModes.value[0]
     insights.push({
-      icon: '🎯',
+      icon: '',
       text: `"${topMode.label}" is your most common failure mode (${topMode.count} occurrences).`
     })
   }
@@ -269,7 +260,7 @@ const insights = computed(() => {
   const totalModes = categoryBreakdown.value.reduce((sum, c) => sum + c.count, 0)
   if (psychologyCount / totalModes > 0.3) {
     insights.push({
-      icon: '🧠',
+      icon: '',
       text: 'Psychology-related issues account for a significant portion of your failures. Consider working on mental discipline.'
     })
   }
@@ -277,7 +268,7 @@ const insights = computed(() => {
   const entryCount = categoryBreakdown.value.find(c => c.id === 'entry')?.count || 0
   if (entryCount / totalModes > 0.3) {
     insights.push({
-      icon: '🚪',
+      icon: '',
       text: 'Entry timing is a recurring issue. Focus on waiting for better confirmation signals.'
     })
   }
@@ -285,7 +276,7 @@ const insights = computed(() => {
   const exitCount = categoryBreakdown.value.find(c => c.id === 'exit')?.count || 0
   if (exitCount / totalModes > 0.3) {
     insights.push({
-      icon: '🎯',
+      icon: '',
       text: 'Exit management needs improvement. Consider setting clearer profit targets and stop losses.'
     })
   }
@@ -311,7 +302,7 @@ const formatDate = (dateString) => {
 }
 
 const getFailureModeIcon = (modeId) => {
-  return getFailureModeById(modeId)?.icon || '❓'
+  return getFailureModeById(modeId)?.icon || ''
 }
 
 const getFailureModeLabel = (modeId) => {
@@ -345,7 +336,7 @@ onMounted(async() => {
 .failure-analytics {
   padding: 1.5rem;
   background: var(--bg-f9fafb);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .analytics-header {
@@ -406,8 +397,8 @@ onMounted(async() => {
   gap: 1rem;
   padding: 1.25rem;
   background: var(--bg-ffffff);
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .card-icon {
@@ -438,10 +429,10 @@ onMounted(async() => {
 .recent-failures-section,
 .insights-section {
   background: var(--bg-ffffff);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .top-failures-section h4,
@@ -522,14 +513,13 @@ onMounted(async() => {
   padding: 1rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--category-color);
-  border-radius: 8px;
+  border-radius: 6px;
   text-align: center;
   transition: transform 0.2s ease;
 }
 
 .category-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .category-header {
@@ -580,7 +570,7 @@ onMounted(async() => {
 .recent-trade-card {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
   border-left: 4px solid #ef4444;
 }
 
@@ -652,7 +642,7 @@ onMounted(async() => {
   gap: 0.75rem;
   padding: 1rem;
   background: var(--bg-fefce8);
-  border-left: 4px solid #fbbf24;
+  border-left: 4px solid #f59e0b;
   border-radius: 6px;
 }
 

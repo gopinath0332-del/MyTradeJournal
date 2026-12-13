@@ -14,7 +14,7 @@
 
     <EmptyState
       v-else-if="trades.length === 0"
-      icon="📊"
+      icon=""
       title="No trade data"
       message="Log some trades to analyze your timing patterns"
       :full-height="true"
@@ -194,8 +194,7 @@ const formatCurrency = (amount: number) => {
   margin: 2rem 0;
   padding: 1.5rem;
   background: var(--bg-ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -260,8 +259,7 @@ const formatCurrency = (amount: number) => {
 }
 
 .data-cell:hover {
-  border-color: #6b7280;
-  transform: scale(1.05);
+  border-color: #64748b;
   z-index: 10;
 }
 
@@ -273,7 +271,7 @@ const formatCurrency = (amount: number) => {
 
 .no-trade {
   background-color: var(--bg-f3f4f6);
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 .profit {
@@ -321,9 +319,8 @@ const formatCurrency = (amount: number) => {
   position: fixed;
   z-index: 9999;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   border: 1px solid var(--bd-e5e7eb);
   background: var(--bg-ffffff);
   pointer-events: none;
@@ -354,7 +351,7 @@ const formatCurrency = (amount: number) => {
 
 .tooltip-trades {
   font-size: 11px;
-  color: #9ca3af;
+  color: #94a3b8;
   font-style: italic;
 }
 </style>

@@ -29,7 +29,7 @@
 
         <!-- MTF Details Section -->
         <div v-if="trade.fundingType === 'MTF' && (trade.mtfLeverage || trade.investedAmount)" class="mtf-details-section">
-          <div class="section-header">💰 MTF Leverage Details</div>
+          <div class="section-header">MTF Leverage Details</div>
 
           <div v-if="trade.mtfLeverage" class="detail-row">
             <span class="label">Leverage:</span>
@@ -170,7 +170,7 @@
             <span class="confidence-label">Analysis Confidence:</span>
             <span class="confidence-stars">
               <span v-for="i in 5" :key="i" class="star">
-                {{ i <= (trade.failureConfidence || 0) ? '★' : '☆' }}
+                {{ i <= (trade.failureConfidence || 0) ? '' : '' }}
               </span>
             </span>
           </div>
@@ -240,7 +240,7 @@ defineEmits<{
 
 // Helper functions for failure modes
 const getFailureModeIcon = (modeId: string): string => {
-  return getFailureModeById(modeId)?.icon || '❓'
+  return getFailureModeById(modeId)?.icon || ''
 }
 
 const getFailureModeLabel = (modeId: string): string => {
@@ -269,7 +269,7 @@ const getFailureModeColor = (modeId: string): string => {
 .modal-content {
   background: var(--bg-ffffff);
   padding: 30px;
-  border-radius: 8px;
+  border-radius: 6px;
   max-width: 600px;
   width: 90%;
   max-height: 90vh;
@@ -301,7 +301,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .value.profit {
-  color: #42b883;
+  color: #2563eb;
 }
 
 .value.loss {
@@ -309,7 +309,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .value.type-buy {
-  color: #42b883;
+  color: #2563eb;
 }
 
 .value.type-sell {
@@ -339,7 +339,7 @@ const getFailureModeColor = (modeId: string): string => {
   padding: 16px;
   background: var(--bg-f8fafc);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .detail-partial-exits > .label {
@@ -384,7 +384,7 @@ const getFailureModeColor = (modeId: string): string => {
   padding: 20px;
   background: var(--bg-fef2f2);
   border: 2px solid var(--bd-fecaca);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .detail-failure-modes .label {
@@ -449,7 +449,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .confidence-stars .star {
-  color: #fbbf24;
+  color: #f59e0b;
   font-size: 1.125rem;
 }
 
@@ -476,7 +476,7 @@ const getFailureModeColor = (modeId: string): string => {
     width: 95%;
     margin: 10px;
     max-height: 85vh;
-    border-radius: 12px;
+    border-radius: 6px;
   }
 
   .modal-content h3 {
@@ -534,7 +534,7 @@ const getFailureModeColor = (modeId: string): string => {
     padding: 12px;
     font-size: 0.9rem;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 6px;
     background-color: #3b82f6;
     color: white;
     touch-action: manipulation;
@@ -550,9 +550,9 @@ const getFailureModeColor = (modeId: string): string => {
 .mtf-details-section {
   margin-top: 20px;
   padding: 16px;
-  background: linear-gradient(135deg, var(--bg-fff7ed) 0%, var(--bg-fef3c7) 100%);
+  background: var(--bg-fff7ed);
   border: 2px solid #f59e0b;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .section-header {

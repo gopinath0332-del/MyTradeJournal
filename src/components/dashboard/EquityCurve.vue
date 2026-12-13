@@ -235,7 +235,7 @@
 
     <EmptyState
       v-else
-      icon="📈"
+      icon=""
       title="No equity data"
       :message="emptyMessage"
       :full-height="true"
@@ -607,9 +607,8 @@ const onScopeChange = (scope) => {
 <style scoped>
 .equity-curve {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
   border: 1px solid var(--bd-f1f5f9);
   margin-bottom: 2rem;
 }
@@ -697,7 +696,7 @@ const onScopeChange = (scope) => {
   display: inline-flex;
   padding: 3px;
   background: var(--bg-f1f5f9);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .scope-button {
@@ -715,7 +714,7 @@ const onScopeChange = (scope) => {
 .scope-button.active {
   background: var(--bg-ffffff);
   color: var(--fg-0f172a);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .month-selector {
@@ -788,7 +787,7 @@ const onScopeChange = (scope) => {
 
 /* Line Strokes */
 .line-positive {
-  stroke: #16a34a;
+  stroke: #059669;
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -837,7 +836,7 @@ const onScopeChange = (scope) => {
 }
 
 .hover-halo.profit {
-  stroke: #16a34a;
+  stroke: #059669;
 }
 
 .hover-halo.loss {
@@ -867,16 +866,14 @@ const onScopeChange = (scope) => {
 .tooltip {
   position: absolute;
   background: rgba(15, 23, 42, 0.9);
-  backdrop-filter: blur(8px);
   color: #ffffff;
   padding: 0.65rem 0.85rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.8rem;
   pointer-events: none;
   transform: translateX(-50%) translateY(-100%);
   z-index: 1000;
   white-space: nowrap;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
@@ -914,7 +911,7 @@ const onScopeChange = (scope) => {
 }
 
 .tooltip-val.loss {
-  color: #f87171;
+  color: #ef4444;
 }
 
 @media (max-width: 768px) {

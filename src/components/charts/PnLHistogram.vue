@@ -27,7 +27,7 @@
 
     <div v-if="trades.length === 0" class="no-data">
       <EmptyState
-        icon="📊"
+        icon=""
         title="No P&L Data"
         message="Start trading to see profit and loss distribution"
       />
@@ -157,7 +157,6 @@
             class="insight-item"
             :class="insight.type"
           >
-            <div class="insight-icon">{{ insight.icon }}</div>
             <div class="insight-content">
               <span class="insight-title">{{ insight.title }}</span>
               <span class="insight-description">{{ insight.description }}</span>
@@ -358,7 +357,7 @@ const distributionInsights = computed(() => {
     insights.push({
       id: 'skewness',
       type: skewness.value > 0 ? 'warning' : 'info',
-      icon: skewness.value > 0 ? '⚠️' : 'ℹ️',
+      icon: skewness.value > 0 ? '' : '',
       title: skewness.value > 0 ? 'Right-skewed Distribution' : 'Left-skewed Distribution',
       description: skewness.value > 0
         ? 'Most trades are small profits/losses with occasional large profits'
@@ -371,7 +370,7 @@ const distributionInsights = computed(() => {
     insights.push({
       id: 'high-winrate',
       type: 'success',
-      icon: '✅',
+      icon: '',
       title: 'High Win Rate',
       description: `${formatPercentage(profitablePercentage.value)}% of trades are profitable`
     })
@@ -379,7 +378,7 @@ const distributionInsights = computed(() => {
     insights.push({
       id: 'low-winrate',
       type: 'warning',
-      icon: '⚠️',
+      icon: '',
       title: 'Low Win Rate',
       description: `Only ${formatPercentage(profitablePercentage.value)}% of trades are profitable`
     })
@@ -399,7 +398,7 @@ const distributionInsights = computed(() => {
       insights.push({
         id: 'good-rr',
         type: 'success',
-        icon: '💰',
+        icon: '',
         title: 'Excellent Risk-Reward',
         description: `Average profit is ${formatNumber(riskReward, 1)}x larger than average loss`
       })
@@ -407,7 +406,7 @@ const distributionInsights = computed(() => {
       insights.push({
         id: 'poor-rr',
         type: 'warning',
-        icon: '📉',
+        icon: '',
         title: 'Poor Risk-Reward',
         description: `Average loss is larger than average profit (${formatNumber(riskReward, 1)}:1)`
       })
@@ -489,9 +488,8 @@ onMounted(() => {
 <style scoped>
 .pnl-histogram {
   background: var(--bg-ffffff);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -572,7 +570,7 @@ onMounted(() => {
   margin-bottom: 2rem;
   padding: 1.25rem;
   background: var(--bg-f8fafc);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e2e8f0);
 }
 
@@ -659,19 +657,18 @@ onMounted(() => {
 
 .histogram-bin:hover {
   opacity: 0.8;
-  transform: translateY(-2px);
 }
 
 .histogram-bin.profit-bin {
-  background: linear-gradient(to top, #10b981, #34d399);
+  background: #10b981;
 }
 
 .histogram-bin.loss-bin {
-  background: linear-gradient(to top, #ef4444, #f87171);
+  background: #ef4444;
 }
 
 .histogram-bin.mixed-bin {
-  background: linear-gradient(to top, #6b7280, #9ca3af);
+  background: #64748b;
 }
 
 .bin-label {
@@ -722,7 +719,7 @@ onMounted(() => {
   padding: 0.75rem;
   border-radius: 0.375rem;
   font-size: 0.875rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .tooltip-header {
@@ -778,7 +775,7 @@ onMounted(() => {
 
 .insight-item.info {
   background: var(--bg-e0e7ff);
-  border-color: #6366f1;
+  border-color: #3b82f6;
 }
 
 .insight-icon {

@@ -2,7 +2,6 @@
   <div class="failure-mode-selector">
     <div class="failure-mode-header">
       <h3>
-        <span class="icon">🔍</span>
         Failure Analysis
       </h3>
       <p class="subtitle">Identify what went wrong to learn and improve</p>
@@ -19,7 +18,6 @@
         :style="{ '--category-color': category.color }"
         @click="activeCategory = category.id"
       >
-        <span class="category-icon">{{ category.icon }}</span>
         <span class="category-label">{{ category.label }}</span>
         <span v-if="getCategoryCount(category.id) > 0" class="category-badge">
           {{ getCategoryCount(category.id) }}
@@ -38,7 +36,6 @@
         @click="toggleMode(mode.id)"
       >
         <div class="mode-header">
-          <span class="mode-icon">{{ mode.icon }}</span>
           <span class="mode-label">{{ mode.label }}</span>
           <span v-if="isSelected(mode.id)" class="selected-badge">✓</span>
         </div>
@@ -57,7 +54,7 @@
           :style="{ '--tag-color': getModeById(modeId)?.color }"
           @click="removeMode(modeId)"
         >
-          {{ getModeById(modeId)?.icon }} {{ getModeById(modeId)?.label }}
+          {{ getModeById(modeId)?.label }}
           <span class="remove-icon">×</span>
         </span>
       </div>
@@ -66,7 +63,6 @@
     <!-- Additional Notes -->
     <div class="failure-notes">
       <label for="failure-notes">
-        <span class="icon">📝</span>
         Detailed Failure Analysis (Optional)
       </label>
       <textarea
@@ -81,7 +77,6 @@
     <!-- Confidence Rating -->
     <div class="confidence-rating">
       <label>
-        <span class="icon">📊</span>
         How confident are you in this analysis?
       </label>
       <div class="confidence-options">
@@ -93,7 +88,7 @@
           :class="{ active: confidence === level }"
           @click="setConfidence(level)"
         >
-          <span class="star">{{ confidence >= level ? '★' : '☆' }}</span>
+          <span class="star">{{ confidence >= level ? '' : '' }}</span>
         </button>
         <span class="confidence-label">{{ confidenceLabel }}</span>
       </div>
@@ -200,7 +195,7 @@ watch(() => props.initialConfidence, (newVal) => {
 .failure-mode-selector {
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin: 1rem 0;
 }
@@ -243,7 +238,7 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 0.625rem 1rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 0.875rem;
@@ -252,14 +247,13 @@ watch(() => props.initialConfidence, (newVal) => {
 
 .category-tab:hover {
   background: var(--bg-f3f4f6);
-  transform: translateY(-1px);
 }
 
 .category-tab.active {
   background: var(--category-color);
   color: white;
   border-color: var(--category-color);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .category-icon {
@@ -275,7 +269,7 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 0 6px;
   background: var(--bg-ffffff-a90);
   color: var(--category-color);
-  border-radius: 10px;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -296,22 +290,21 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 1rem;
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .failure-mode-card:hover {
   border-color: var(--mode-color);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .failure-mode-card.selected {
   background: var(--mode-color);
   color: white;
   border-color: var(--mode-color);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .mode-header {
@@ -361,7 +354,7 @@ watch(() => props.initialConfidence, (newVal) => {
 .selected-summary {
   background: var(--bg-f0fdf4);
   border: 2px solid var(--bd-86efac);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -394,7 +387,6 @@ watch(() => props.initialConfidence, (newVal) => {
 .selected-tag:hover {
   background: var(--tag-color);
   color: white;
-  transform: scale(1.05);
 }
 
 .remove-icon {
@@ -425,7 +417,7 @@ watch(() => props.initialConfidence, (newVal) => {
   width: 100%;
   padding: 0.75rem;
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 8px;
+  border-radius: 6px;
   font-family: inherit;
   font-size: 0.875rem;
   resize: vertical;
@@ -462,7 +454,6 @@ watch(() => props.initialConfidence, (newVal) => {
 }
 
 .confidence-btn:hover {
-  transform: scale(1.2);
 }
 
 .confidence-btn .star {
@@ -472,7 +463,7 @@ watch(() => props.initialConfidence, (newVal) => {
 }
 
 .confidence-btn.active .star {
-  color: #fbbf24;
+  color: #f59e0b;
 }
 
 .confidence-label {

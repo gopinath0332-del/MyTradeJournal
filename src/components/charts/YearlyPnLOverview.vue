@@ -19,7 +19,6 @@
       <section class="overview-card">
         <header class="card-header">
           <div class="card-title-group">
-            <span class="title-icon" aria-hidden="true">📅</span>
             <h3 class="card-title">Year</h3>
           </div>
         </header>
@@ -631,7 +630,7 @@ const onTileLeave = () => {
   padding: 2rem;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 12px;
+  border-radius: 6px;
   color: #64748b;
   font-size: 0.925rem;
 }
@@ -667,7 +666,7 @@ const onTileLeave = () => {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -678,11 +677,11 @@ const onTileLeave = () => {
 }
 
 .overview-card {
+  min-width: 0;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.25rem 1.35rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
 }
@@ -749,7 +748,7 @@ const onTileLeave = () => {
 
 @media (max-width: 640px) {
   .year-row {
-    grid-template-columns: 40px 1fr;
+    grid-template-columns: 40px minmax(0, 1fr);
     gap: 0.5rem 0.75rem;
   }
   .year-row .metric-block:last-child {
@@ -780,6 +779,7 @@ const onTileLeave = () => {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  flex-wrap: wrap;
 }
 
 .label-hit {
@@ -888,8 +888,7 @@ const onTileLeave = () => {
 }
 
 .pnl-tile:hover {
-  transform: scale(1.08);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 0 0 1px var(--color-border);
   z-index: 2;
 }
 
@@ -910,9 +909,8 @@ const onTileLeave = () => {
   transform: translate(-50%, -100%);
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-cbd5e1);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 0.5rem 0.75rem;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
   pointer-events: none;
   z-index: 1000;
   white-space: nowrap;
@@ -950,7 +948,6 @@ const onTileLeave = () => {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -963,9 +960,8 @@ const onTileLeave = () => {
   max-width: 400px;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.35rem;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
 }
 
 .month-modal-card.profitable {
@@ -1007,7 +1003,7 @@ const onTileLeave = () => {
   background: var(--bg-f1f5f9);
   color: var(--fg-475569);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 8px;
+  border-radius: 6px;
   width: 32px;
   height: 32px;
   min-height: 32px;

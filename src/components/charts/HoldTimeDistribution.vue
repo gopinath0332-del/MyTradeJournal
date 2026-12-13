@@ -25,7 +25,7 @@
 
     <div v-if="tradesWithHoldTime.length === 0" class="no-data">
       <EmptyState
-        icon="⏱️"
+        icon=""
         title="No Hold Time Data"
         message="Completed trades with exit dates are needed to analyze hold time distribution"
       />
@@ -160,7 +160,6 @@
             class="insight-item"
             :class="insight.type"
           >
-            <div class="insight-icon">{{ insight.icon }}</div>
             <div class="insight-content">
               <span class="insight-title">{{ insight.title }}</span>
               <span class="insight-description">{{ insight.description }}</span>
@@ -386,7 +385,7 @@ const holdTimeInsights = computed(() => {
     insights.push({
       id: 'long-tail',
       type: 'info',
-      icon: '📊',
+      icon: '',
       title: 'Long-tail Distribution',
       description: 'You have some very long-held trades that skew the average hold time upward'
     })
@@ -401,7 +400,7 @@ const holdTimeInsights = computed(() => {
     insights.push({
       id: 'best-duration',
       type: 'success',
-      icon: '⭐',
+      icon: '',
       title: 'Optimal Hold Duration',
       description: `${bestRange.label} trades perform best with ${formatPercentage(bestRange.winRate)}% win rate`
     })
@@ -415,7 +414,7 @@ const holdTimeInsights = computed(() => {
     insights.push({
       id: 'intraday-trader',
       type: 'info',
-      icon: '⚡',
+      icon: '',
       title: 'Intraday Trader',
       description: `${formatPercentage((intradayTrades.length / holdTimesInHours.value.length) * 100)}% of your trades are closed within the same day`
     })
@@ -423,7 +422,7 @@ const holdTimeInsights = computed(() => {
     insights.push({
       id: 'swing-trader',
       type: 'info',
-      icon: '🌊',
+      icon: '',
       title: 'Swing Trader',
       description: `${formatPercentage((swingTrades.length / holdTimesInHours.value.length) * 100)}% of your trades are held for more than a day`
     })
@@ -435,7 +434,7 @@ const holdTimeInsights = computed(() => {
     insights.push({
       id: 'fast-trader',
       type: 'warning',
-      icon: '🏃',
+      icon: '',
       title: 'Fast Trading Style',
       description: 'You typically close trades quickly. Consider if this allows enough time for trades to develop'
     })
@@ -443,7 +442,7 @@ const holdTimeInsights = computed(() => {
     insights.push({
       id: 'patient-trader',
       type: 'success',
-      icon: '🧘',
+      icon: '',
       title: 'Patient Trading Style',
       description: 'You hold trades for extended periods. This can be beneficial for trend-following strategies'
     })
@@ -502,9 +501,8 @@ onMounted(() => {
 <style scoped>
 .hold-time-distribution {
   background: var(--bg-ffffff);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -589,7 +587,7 @@ onMounted(() => {
   margin-bottom: 1.5rem;
   padding: 1.25rem;
   background: var(--bg-f8fafc);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e2e8f0);
 }
 
@@ -628,7 +626,7 @@ onMounted(() => {
 .performance-item {
   padding: 1rem;
   background: var(--bg-ffffff);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -710,24 +708,23 @@ onMounted(() => {
   transition: all 0.2s ease;
   border-radius: 2px 2px 0 0;
   position: relative;
-  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  background: #3b82f6;
 }
 
 .distribution-bin:hover {
   opacity: 0.8;
-  transform: translateY(-2px);
 }
 
 .distribution-bin.high-performance {
-  background: linear-gradient(to top, #10b981, #34d399);
+  background: #10b981;
 }
 
 .distribution-bin.low-performance {
-  background: linear-gradient(to top, #ef4444, #f87171);
+  background: #ef4444;
 }
 
 .distribution-bin.neutral-performance {
-  background: linear-gradient(to top, #6b7280, #9ca3af);
+  background: #64748b;
 }
 
 .bin-label {
@@ -778,7 +775,7 @@ onMounted(() => {
   padding: 0.75rem;
   border-radius: 0.375rem;
   font-size: 0.875rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .tooltip-header {
@@ -834,7 +831,7 @@ onMounted(() => {
 
 .insight-item.info {
   background: var(--bg-e0e7ff);
-  border-color: #6366f1;
+  border-color: #3b82f6;
 }
 
 .insight-icon {

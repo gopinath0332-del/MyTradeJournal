@@ -2,7 +2,6 @@
   <div class="cohort-analytics">
     <div class="analytics-header">
       <h3>
-        <span class="icon">📊</span>
         Cohort Analysis: Early vs Recent Performance
       </h3>
       <p class="subtitle">Compare your trading evolution and identify improvement areas</p>
@@ -11,7 +10,6 @@
     <LoadingSpinner v-if="isLoading" message="Analyzing trading cohorts..." />
 
     <div v-else-if="!hasData" class="empty-state">
-      <div class="empty-icon">📈</div>
       <h4>Insufficient Data</h4>
       <p>Need at least 20 closed trades to perform cohort analysis.</p>
     </div>
@@ -38,7 +36,7 @@
       <div class="cohort-periods">
         <div class="period-card early">
           <div class="period-header">
-            <h4>📅 Early Trades</h4>
+            <h4>Early Trades</h4>
             <span class="date-range">
               {{ formatDate(comparison.earlyCohort.startDate) }} -
               {{ formatDate(comparison.earlyCohort.endDate) }}
@@ -64,7 +62,7 @@
 
         <div class="period-card recent">
           <div class="period-header">
-            <h4>📅 Recent Trades</h4>
+            <h4>Recent Trades</h4>
             <span class="date-range">
               {{ formatDate(comparison.recentCohort.startDate) }} -
               {{ formatDate(comparison.recentCohort.endDate) }}
@@ -91,7 +89,7 @@
 
       <!-- Key Insights -->
       <div v-if="comparison.keyInsights.length > 0" class="insights-section">
-        <h4>💡 Key Insights</h4>
+        <h4>Key Insights</h4>
         <div class="insights-grid">
           <div
             v-for="(insight, index) in comparison.keyInsights"
@@ -105,11 +103,11 @@
 
       <!-- Metric Comparisons -->
       <div class="metrics-comparison">
-        <h4>📊 Detailed Metric Comparison</h4>
+        <h4>Detailed Metric Comparison</h4>
 
         <!-- Improvements -->
         <div v-if="comparison.improvements.length > 0" class="metric-category improvements">
-          <h5>✅ Improvements</h5>
+          <h5>Improvements</h5>
           <div class="metrics-grid">
             <div
               v-for="metric in comparison.improvements"
@@ -118,7 +116,6 @@
               :class="metric.significance"
             >
               <div class="metric-header">
-                <span class="metric-icon">{{ metric.icon }}</span>
                 <span class="metric-name">{{ metric.name }}</span>
                 <span class="significance-badge" :class="metric.significance">
                   {{ metric.significance }}
@@ -151,7 +148,7 @@
 
         <!-- Deteriorations -->
         <div v-if="comparison.deteriorations.length > 0" class="metric-category deteriorations">
-          <h5>⚠️ Areas Needing Attention</h5>
+          <h5>Areas Needing Attention</h5>
           <div class="metrics-grid">
             <div
               v-for="metric in comparison.deteriorations"
@@ -160,7 +157,6 @@
               :class="metric.significance"
             >
               <div class="metric-header">
-                <span class="metric-icon">{{ metric.icon }}</span>
                 <span class="metric-name">{{ metric.name }}</span>
                 <span class="significance-badge" :class="metric.significance">
                   {{ metric.significance }}
@@ -193,14 +189,14 @@
 
         <!-- Stable Metrics -->
         <div v-if="comparison.stableMetrics.length > 0" class="metric-category stable">
-          <h5>➡️ Stable Metrics</h5>
+          <h5>Stable Metrics</h5>
           <div class="stable-metrics-list">
             <span
               v-for="metric in comparison.stableMetrics"
               :key="metric.name"
               class="stable-metric-tag"
             >
-              {{ metric.icon }} {{ metric.name }}
+              {{ metric.name }}
             </span>
           </div>
         </div>
@@ -208,7 +204,7 @@
 
       <!-- Performance Evolution Chart -->
       <div class="evolution-chart">
-        <h4>📈 Performance Evolution</h4>
+        <h4>Performance Evolution</h4>
         <div class="comparison-bars">
           <div class="bar-group">
             <div class="bar-label">Win Rate</div>
@@ -320,7 +316,7 @@ const formatMetricValue = (value, unit) => {
 }
 
 const getTrendIcon = (trend) => {
-  return trend === 'improving' ? '📈' : trend === 'declining' ? '📉' : '➡️'
+  return trend === 'improving' ? '↑' : trend === 'declining' ? '↓' : '→'
 }
 
 const getTrendTitle = (trend) => {
@@ -367,7 +363,7 @@ onMounted(async() => {
 .cohort-analytics {
   padding: 1.5rem;
   background: var(--bg-f9fafb);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .analytics-header {
@@ -397,7 +393,7 @@ onMounted(async() => {
   padding: 3rem;
   text-align: center;
   background: var(--bg-ffffff);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .empty-icon {
@@ -421,21 +417,21 @@ onMounted(async() => {
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .trend-banner.improving {
-  background: linear-gradient(135deg, var(--bg-d1fae5) 0%, var(--bg-a7f3d0) 100%);
+  background: var(--bg-d1fae5);
 }
 
 .trend-banner.declining {
-  background: linear-gradient(135deg, var(--bg-fee2e2) 0%, var(--bg-fecaca) 100%);
+  background: var(--bg-fee2e2);
 }
 
 .trend-banner.stable {
-  background: linear-gradient(135deg, var(--bg-dbeafe) 0%, var(--bg-bfdbfe) 100%);
+  background: var(--bg-dbeafe);
 }
 
 .trend-icon {
@@ -462,7 +458,7 @@ onMounted(async() => {
   text-align: center;
   padding: 1rem;
   background: var(--bg-ffffff-a50);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .score-label {
@@ -506,9 +502,9 @@ onMounted(async() => {
 
 .period-card {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .period-card.early {
@@ -568,10 +564,10 @@ onMounted(async() => {
 /* Insights */
 .insights-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .insights-section h4 {
@@ -588,8 +584,8 @@ onMounted(async() => {
 
 .insight-card {
   padding: 1rem;
-  background: linear-gradient(135deg, var(--bg-fef3c7) 0%, var(--bg-fde68a) 100%);
-  border-radius: 8px;
+  background: var(--bg-fef3c7);
+  border-radius: 6px;
   font-size: 0.875rem;
   color: var(--fg-78350f);
   font-weight: 500;
@@ -598,10 +594,10 @@ onMounted(async() => {
 /* Metrics Comparison */
 .metrics-comparison {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .metrics-comparison > h4 {
@@ -633,7 +629,7 @@ onMounted(async() => {
 
 .metric-card {
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 2px solid var(--bd-e5e7eb);
   background: var(--bg-f9fafb);
 }
@@ -663,7 +659,7 @@ onMounted(async() => {
 
 .significance-badge {
   padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -749,9 +745,9 @@ onMounted(async() => {
 /* Evolution Chart */
 .evolution-chart {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .evolution-chart h4 {
@@ -798,11 +794,11 @@ onMounted(async() => {
 }
 
 .bar.early {
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  background: #3b82f6;
 }
 
 .bar.recent {
-  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  background: #10b981;
 }
 
 .bar-value {
@@ -834,11 +830,11 @@ onMounted(async() => {
 }
 
 .legend-color.early {
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  background: #3b82f6;
 }
 
 .legend-color.recent {
-  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  background: #10b981;
 }
 
 @media (max-width: 768px) {

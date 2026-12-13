@@ -2,7 +2,6 @@
   <div class="drift-analytics">
     <div class="analytics-header">
       <h3>
-        <span class="icon">📉</span>
         Equity Curve Drift Detection
       </h3>
       <p class="subtitle">CUSUM and Z-score analysis for performance regime changes</p>
@@ -11,7 +10,6 @@
     <LoadingSpinner v-if="isLoading" message="Analyzing equity drift patterns..." />
 
     <div v-else-if="!hasData" class="empty-state">
-      <div class="empty-icon">📊</div>
       <h4>Insufficient Data</h4>
       <p>Need at least {{ driftConfig.zScoreWindow }} closed trades for drift analysis.</p>
     </div>
@@ -25,10 +23,9 @@
           class="alert-card"
           :class="alert.type"
         >
-          <div class="alert-icon">{{ alert.icon }}</div>
           <div class="alert-content">
             <div class="alert-message">{{ alert.message }}</div>
-            <div class="alert-recommendation">💡 {{ alert.recommendation }}</div>
+            <div class="alert-recommendation">{{ alert.recommendation }}</div>
           </div>
         </div>
       </div>
@@ -727,12 +724,12 @@ const generateMiniChartPath = (values) => {
 
 const getRegimeIcon = (regime) => {
   const icons = {
-    normal: '✅',
-    improving: '📈',
-    deteriorating: '📉',
-    volatile: '🌪️'
+    normal: '',
+    improving: '',
+    deteriorating: '',
+    volatile: ''
   }
-  return icons[regime] || '❓'
+  return icons[regime] || ''
 }
 
 const getRegimeName = (regime) => {
@@ -775,7 +772,7 @@ const getZScoreDescription = (zScore) => {
 }
 
 const getEventIcon = (type) => {
-  return type === 'positive' ? '📈' : type === 'negative' ? '📉' : '⚡'
+  return type === 'positive' ? '↑' : type === 'negative' ? '↓' : '→'
 }
 
 const getEventTypeName = (type) => {
@@ -820,7 +817,7 @@ onMounted(async() => {
 .drift-analytics {
   padding: 1.5rem;
   background: var(--bg-f9fafb);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .analytics-header {
@@ -850,7 +847,7 @@ onMounted(async() => {
   padding: 3rem;
   text-align: center;
   background: var(--bg-ffffff);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .empty-icon {
@@ -881,7 +878,7 @@ onMounted(async() => {
   align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border-left: 4px solid;
 }
 
@@ -929,9 +926,9 @@ onMounted(async() => {
 
 .status-card {
   background: var(--bg-ffffff);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 1.25rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .status-card.improving {
@@ -974,17 +971,16 @@ onMounted(async() => {
 
 .status-info {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: #94a3b8;
   margin-top: 0.25rem;
 }
 
 /* Charts */
 .chart-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--bd-f1f5f9);
 }
 
@@ -1052,7 +1048,7 @@ onMounted(async() => {
 
 /* Equity Line Strokes */
 .line-positive {
-  stroke: #16a34a;
+  stroke: #059669;
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1106,7 +1102,7 @@ onMounted(async() => {
 }
 
 .hover-halo.profit {
-  stroke: #16a34a;
+  stroke: #059669;
 }
 
 .hover-halo.loss {
@@ -1130,16 +1126,14 @@ onMounted(async() => {
 .tooltip {
   position: absolute;
   background: rgba(15, 23, 42, 0.9);
-  backdrop-filter: blur(8px);
   color: #ffffff;
   padding: 0.65rem 0.85rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.8rem;
   pointer-events: none;
   transform: translateX(-50%) translateY(-100%);
   z-index: 1000;
   white-space: nowrap;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
@@ -1177,7 +1171,7 @@ onMounted(async() => {
 }
 
 .tooltip-val.loss {
-  color: #f87171;
+  color: #ef4444;
 }
 
 .chart-legend {
@@ -1199,8 +1193,8 @@ onMounted(async() => {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #16a34a;
-  box-shadow: 0 0 0 1.5px var(--bd-ffffff), 0 0 0 2.5px #16a34a;
+  background: #059669;
+  box-shadow: 0 0 0 1.5px var(--bd-ffffff), 0 0 0 2.5px #059669;
 }
 
 .legend-marker {
@@ -1231,7 +1225,7 @@ onMounted(async() => {
 
 .cusum-chart {
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 1rem;
 }
 
@@ -1261,10 +1255,10 @@ onMounted(async() => {
 /* Events */
 .events-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .events-section h4 {
@@ -1281,7 +1275,7 @@ onMounted(async() => {
 
 .event-card {
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 2px solid;
 }
 
@@ -1320,7 +1314,7 @@ onMounted(async() => {
 
 .severity-badge {
   padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1337,7 +1331,7 @@ onMounted(async() => {
 }
 
 .severity-badge.low {
-  background: #6b7280;
+  background: #64748b;
   color: white;
 }
 
@@ -1363,10 +1357,10 @@ onMounted(async() => {
 /* Timeline */
 .regime-section {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .regime-section h4 {
@@ -1407,7 +1401,6 @@ onMounted(async() => {
   position: absolute;
   left: -2rem;
   border: 3px solid var(--bd-ffffff);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .timeline-marker.improving {
@@ -1423,14 +1416,14 @@ onMounted(async() => {
 }
 
 .timeline-marker.normal {
-  background: #6b7280;
+  background: #64748b;
 }
 
 .timeline-content {
   flex: 1;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .timeline-header {
@@ -1447,7 +1440,7 @@ onMounted(async() => {
 
 .confidence-badge {
   padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--bg-dbeafe);
   color: #1e40af;
   font-size: 0.625rem;
@@ -1461,7 +1454,7 @@ onMounted(async() => {
 }
 
 .timeline-change .arrow {
-  color: #9ca3af;
+  color: #94a3b8;
   margin: 0 0.5rem;
 }
 
@@ -1473,9 +1466,9 @@ onMounted(async() => {
 /* Stats Summary */
 .stats-summary {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .stats-summary h4 {
@@ -1493,7 +1486,7 @@ onMounted(async() => {
 .summary-item {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

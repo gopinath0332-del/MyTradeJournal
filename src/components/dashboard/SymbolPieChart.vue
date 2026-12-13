@@ -25,7 +25,6 @@
     </div>
 
     <div v-else-if="error" class="error-state">
-      <div class="error-icon">⚠️</div>
       <div class="error-message">{{ error }}</div>
       <button v-if="onRetry" class="retry-button" @click="onRetry">
         Try Again
@@ -33,7 +32,6 @@
     </div>
 
     <div v-else-if="symbolData.length === 0" class="empty-state">
-      <div class="empty-icon">📊</div>
       <div class="empty-message">No trading data available</div>
     </div>
 
@@ -380,9 +378,8 @@ const formatCurrency = (amount) => {
 <style scoped>
 .symbol-pie-chart {
   background: var(--bg-ffffff);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   border: 1px solid var(--bd-e5e7eb);
   margin: 2rem 0;
 }
@@ -466,7 +463,7 @@ const formatCurrency = (amount) => {
 }
 
 .month-selector select:hover {
-  border-color: #9ca3af;
+  border-color: #94a3b8;
 }
 
 .total-symbols {
@@ -509,7 +506,7 @@ const formatCurrency = (amount) => {
   color: white;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 500;
   transition: background 0.2s;
@@ -569,9 +566,8 @@ const formatCurrency = (amount) => {
   z-index: 10;
   background: var(--bg-ffffff-a90);
   padding: 0.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .center-title {
@@ -614,7 +610,7 @@ const formatCurrency = (amount) => {
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -652,11 +648,11 @@ const formatCurrency = (amount) => {
 }
 
 .legend-trades {
-  color: #9ca3af;
+  color: #94a3b8;
   font-size: 0.75rem;
   background: var(--bg-f3f4f6);
   padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 6px;
   white-space: nowrap;
 }
 

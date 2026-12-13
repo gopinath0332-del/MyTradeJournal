@@ -1,7 +1,7 @@
 <template>
   <div class="statistics-view">
     <div class="stats-header">
-      <h2>📊 Advanced Statistics</h2>
+      <h2>Advanced Statistics</h2>
       <div class="stats-controls">
         <YearSelector
           v-if="availableYears.length > 0"
@@ -23,7 +23,7 @@
     <!-- Error State -->
     <div v-else-if="error" class="error-state">
       <EmptyState
-        icon="⚠️"
+        icon=""
         title="Error Loading Statistics"
         :message="error"
         action-text="Try Again"
@@ -42,7 +42,6 @@
           :class="{ active: activeTab === tab.id }"
           @click="activeTab = tab.id"
         >
-          <span class="tab-icon">{{ tab.icon }}</span>
           <span class="tab-label">{{ tab.label }}</span>
         </button>
       </div>
@@ -263,7 +262,7 @@
     <!-- Empty State -->
     <EmptyState
       v-else-if="!isLoading && trades.length === 0"
-      icon="📈"
+      icon=""
       title="No trading data available"
       message="Start logging trades to see advanced statistics and analytics"
       :full-height="true"
@@ -314,20 +313,20 @@ const activeTab = ref('returns')
 
 // Tab configuration
 const tabs = [
-  { id: 'returns', label: 'Returns', icon: '🗓️' },
-  { id: 'symbols', label: 'Symbols', icon: '🎯' },
-  { id: 'streaks', label: 'Streaks', icon: '🔥' },
-  { id: 'time', label: 'Time Analysis', icon: '📅' },
-  { id: 'strategy', label: 'Strategy', icon: '📋' },
-  { id: 'risk', label: 'Risk', icon: '⚠️' },
-  { id: 'patterns', label: 'Patterns', icon: '🔍' },
-  { id: 'efficiency', label: 'Efficiency', icon: '⚡' },
-  { id: 'sequences', label: 'Sequences', icon: '🔄' },
-  { id: 'cohort', label: 'Cohort', icon: '📊' },
-  { id: 'drift', label: 'Drift', icon: '📉' },
-  { id: 'notes', label: 'Notes', icon: '💬' },
-  { id: 'psychology', label: 'Psychology', icon: '🧠' },
-  { id: 'stress-test', label: 'Stress Test', icon: '🛡️' }
+  { id: 'returns', label: 'Returns', icon: '' },
+  { id: 'symbols', label: 'Symbols', icon: '' },
+  { id: 'streaks', label: 'Streaks', icon: '' },
+  { id: 'time', label: 'Time Analysis', icon: '' },
+  { id: 'strategy', label: 'Strategy', icon: '' },
+  { id: 'risk', label: 'Risk', icon: '' },
+  { id: 'patterns', label: 'Patterns', icon: '' },
+  { id: 'efficiency', label: 'Efficiency', icon: '' },
+  { id: 'sequences', label: 'Sequences', icon: '' },
+  { id: 'cohort', label: 'Cohort', icon: '' },
+  { id: 'drift', label: 'Drift', icon: '' },
+  { id: 'notes', label: 'Notes', icon: '' },
+  { id: 'psychology', label: 'Psychology', icon: '' },
+  { id: 'stress-test', label: 'Stress Test', icon: '' }
 ]
 
 import { useProfiles } from '@/composables/useProfiles'
@@ -569,10 +568,9 @@ onMounted(async() => {
 .tab-navigation {
   display: flex;
   background: var(--bg-ffffff);
-  border-radius: 0.75rem;
+  border-radius: 6px;
   padding: 0.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--border-color, var(--bd-e5e7eb));
   overflow-x: auto;
   gap: 0.5rem;
@@ -606,7 +604,7 @@ onMounted(async() => {
   padding: 0.875rem 1.125rem;
   border: none;
   background: transparent;
-  border-radius: 0.5rem;
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
   font-weight: 500;
@@ -627,7 +625,7 @@ onMounted(async() => {
 .tab-button.active {
   background: var(--dashboard-primary, #3b82f6);
   color: white;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .tab-icon {
@@ -642,7 +640,7 @@ onMounted(async() => {
 .tab-scroll-hint {
   text-align: center;
   font-size: 0.75rem;
-  color: var(--text-muted, #9ca3af);
+  color: var(--text-muted, #94a3b8);
   margin-top: -1rem;
   margin-bottom: 0.5rem;
   padding: 0.25rem;
@@ -677,9 +675,9 @@ onMounted(async() => {
 
 .stats-section {
   background: var(--bg-ffffff);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--color-border);
   position: relative;
   overflow: hidden;
 }
@@ -761,7 +759,7 @@ onMounted(async() => {
   width: 100%;
   border-collapse: collapse;
   background: var(--bg-ffffff);
-  border-radius: 0.5rem;
+  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -864,7 +862,7 @@ onMounted(async() => {
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-muted, #9ca3af);
+    color: var(--text-muted, #94a3b8);
     font-size: 1.2rem;
     pointer-events: none;
     z-index: 6;
@@ -1173,7 +1171,7 @@ onMounted(async() => {
     padding: 0.25rem;
     margin-bottom: 0.75rem;
     gap: 0.25rem;
-    border-radius: 0.5rem;
+    border-radius: 6px;
   }
 
   .tab-button {
@@ -1268,7 +1266,6 @@ onMounted(async() => {
 
   /* Enhanced touch feedback */
   .tab-button:active {
-    transform: scale(0.98);
     transition: transform 0.1s ease;
   }
 }

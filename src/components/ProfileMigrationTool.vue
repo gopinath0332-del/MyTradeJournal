@@ -1,7 +1,7 @@
 <template>
   <div class="migration-tool">
     <div class="migration-header">
-      <h3>🔄 Profile Data Migration</h3>
+      <h3>Profile Data Migration</h3>
       <p>Move trades from other profiles to F&O profile (keeping Swing and Paper unchanged)</p>
     </div>
 
@@ -11,7 +11,7 @@
         :disabled="loading"
         @click="loadPreview"
       >
-        {{ loading ? '⏳ Loading...' : '🔍 Preview Migration' }}
+        {{ loading ? 'Loading...' : 'Preview Migration' }}
       </button>
 
       <div v-if="preview" class="preview-results">
@@ -36,7 +36,7 @@
         </div>
 
         <div v-if="!preview.fnoProfileExists" class="alert alert-error">
-          ⚠️ F&O profile not found! Please create a profile named "F&O" first.
+          F&O profile not found! Please create a profile named "F&O" first.
         </div>
 
         <div v-if="preview.fnoProfileExists && preview.tradesToMigrate > 0" class="migration-actions">
@@ -45,15 +45,15 @@
             :disabled="loading"
             @click="startMigration"
           >
-            ✅ Start Migration
+            Start Migration
           </button>
           <p class="warning-text">
-            ⚠️ This will update {{ preview.tradesToMigrate }} trade(s). This action can be undone manually if needed.
+            This will update {{ preview.tradesToMigrate }} trade(s). This action can be undone manually if needed.
           </p>
         </div>
 
         <div v-if="preview.tradesToMigrate === 0" class="alert alert-success">
-          ✅ No migration needed! All trades are already in correct profiles.
+          No migration needed! All trades are already in correct profiles.
         </div>
       </div>
     </div>
@@ -66,12 +66,12 @@
 
       <div v-if="!loading && result" class="migration-results">
         <div v-if="result.success" class="alert alert-success">
-          <h4>✅ Migration Completed Successfully!</h4>
+          <h4>Migration Completed Successfully!</h4>
           <p>{{ result.migratedCount }} trade(s) have been moved to F&O profile.</p>
         </div>
 
         <div v-if="!result.success" class="alert alert-error">
-          <h4>⚠️ Migration Completed with Errors</h4>
+          <h4>Migration Completed with Errors</h4>
           <p>{{ result.migratedCount }} trade(s) migrated, but {{ result.errors.length }} error(s) occurred.</p>
         </div>
 
@@ -93,7 +93,7 @@
         </div>
 
         <button class="btn btn-primary" @click="resetMigration">
-          🔄 Run Another Migration
+          Run Another Migration
         </button>
       </div>
     </div>
@@ -179,8 +179,8 @@ const resetMigration = () => {
   margin: 2rem auto;
   padding: 2rem;
   background: var(--bg-ffffff);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .migration-header {
@@ -225,7 +225,7 @@ const resetMigration = () => {
 .stat-card {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
   border: 2px solid var(--bd-e5e7eb);
   text-align: center;
 }
@@ -267,7 +267,7 @@ const resetMigration = () => {
 
 .alert {
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   margin: 1rem 0;
 }
 
@@ -286,7 +286,7 @@ const resetMigration = () => {
 .btn {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -346,7 +346,7 @@ const resetMigration = () => {
   margin: 1.5rem 0;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .results-details h5 {

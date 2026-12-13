@@ -42,7 +42,7 @@
           <div class="monthly-stat">
             <span class="stat-label">P&L:</span>
             <span class="stat-value" :class="{ 'positive': month.totalPnL > 0, 'negative': month.totalPnL < 0 }">
-              {{ currencySymbol }}{{ month.totalPnL.toLocaleString() }}
+              {{ formatCurrency(month.totalPnL, currencySymbol) }}
             </span>
           </div>
           <div class="monthly-stat">
@@ -52,7 +52,7 @@
           <div class="monthly-stat">
             <span class="stat-label">Avg P&L:</span>
             <span class="stat-value" :class="{ 'positive': month.avgPnL > 0, 'negative': month.avgPnL < 0 }">
-              {{ currencySymbol }}{{ month.avgPnL.toLocaleString() }}
+              {{ formatCurrency(month.avgPnL, currencySymbol) }}
             </span>
           </div>
           <div class="monthly-stat">
@@ -67,19 +67,19 @@
           <div class="monthly-stat">
             <span class="stat-label">Funding:</span>
             <span class="stat-value" :class="{ 'positive': month.totalFunding > 0, 'negative': month.totalFunding < 0 }">
-              {{ currencySymbol }}{{ month.totalFunding.toLocaleString() }}
+              {{ formatCurrency(month.totalFunding, currencySymbol) }}
             </span>
           </div>
           <div class="monthly-stat">
             <span class="stat-label">Interest Paid:</span>
             <span class="stat-value negative">
-              {{ currencySymbol }}{{ month.totalInterestPaid.toLocaleString() }}
+              {{ formatCurrency(month.totalInterestPaid, currencySymbol) }}
             </span>
           </div>
           <div class="monthly-stat">
             <span class="stat-label">Trading Fees:</span>
             <span class="stat-value negative">
-              {{ currencySymbol }}{{ month.totalTradingFees.toLocaleString() }}
+              {{ formatCurrency(month.totalTradingFees, currencySymbol) }}
             </span>
           </div>
 
@@ -118,6 +118,7 @@
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import EmptyState from '../ui/EmptyState.vue'
 import { useProfiles } from '@/composables/useProfiles'
+import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
 
 const { currencySymbol } = useProfiles()
 

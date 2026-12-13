@@ -39,7 +39,7 @@
             </div>
             <div class="summary-card primary">
               <span class="label">Total Capital Invested</span>
-              <span class="value">{{ currencySymbol }}{{ stats.totalCapital.toLocaleString() }}</span>
+              <span class="value">{{ formatCurrency(stats.totalCapital, currencySymbol) }}</span>
             </div>
           </div>
 
@@ -94,7 +94,7 @@
                   <td>{{ trade.lots }}</td>
                   <td>{{ currencySymbol }}{{ trade.entryPrice }}</td>
                   <td>{{ trade.exitPrice ? currencySymbol + trade.exitPrice : '-' }}</td>
-                  <td>{{ currencySymbol }}{{ trade.capitalUsed.toLocaleString() }}</td>
+                  <td>{{ formatCurrency(trade.capitalUsed, currencySymbol) }}</td>
                   <td>
                     <div class="row-actions">
                       <button class="btn-edit" @click="editTrade(trade, index)">Edit</button>
@@ -127,6 +127,7 @@
 <script setup>
 import { ref, computed, inject } from 'vue'
 import { useProfiles } from '@/composables/useProfiles'
+import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '../../utils/logger'
 import { v4 as uuidv4 } from 'uuid'

@@ -55,7 +55,7 @@
           <div class="weekly-stat">
             <span class="stat-label">P&L:</span>
             <span class="stat-value" :class="{ 'positive': week.totalPnL > 0, 'negative': week.totalPnL < 0 }">
-              {{ currencySymbol }}{{ week.totalPnL.toLocaleString() }}
+              {{ formatCurrency(week.totalPnL, currencySymbol) }}
             </span>
           </div>
           <div class="weekly-stat">
@@ -65,7 +65,7 @@
           <div class="weekly-stat">
             <span class="stat-label">Avg P&L:</span>
             <span class="stat-value" :class="{ 'positive': week.avgPnL > 0, 'negative': week.avgPnL < 0 }">
-              {{ currencySymbol }}{{ week.avgPnL.toLocaleString() }}
+              {{ formatCurrency(week.avgPnL, currencySymbol) }}
             </span>
           </div>
           <div class="weekly-stat">
@@ -80,13 +80,13 @@
           <div class="weekly-stat">
             <span class="stat-label">Funding:</span>
             <span class="stat-value" :class="{ 'positive': week.totalFunding > 0, 'negative': week.totalFunding < 0 }">
-              {{ currencySymbol }}{{ week.totalFunding.toLocaleString() }}
+              {{ formatCurrency(week.totalFunding, currencySymbol) }}
             </span>
           </div>
           <div class="weekly-stat">
             <span class="stat-label">Trading Fees:</span>
             <span class="stat-value negative">
-              {{ currencySymbol }}{{ week.totalTradingFees.toLocaleString() }}
+              {{ formatCurrency(week.totalTradingFees, currencySymbol) }}
             </span>
           </div>
           <div class="win-loss-breakdown">
@@ -107,6 +107,7 @@
 
 <script setup>
 import { useProfiles } from '@/composables/useProfiles'
+import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
 
 const { currencySymbol } = useProfiles()
 

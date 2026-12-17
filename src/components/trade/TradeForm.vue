@@ -234,7 +234,8 @@ const calculatePnL = () => {
 
       const fundingCharge = parseFloat((trade.value.fundingCharge || 0).toString())
       const tradingCharge = parseFloat((trade.value.tradingCharge || 0).toString())
-      const interestPaid = parseFloat((trade.value.interestPaid || 0).toString())
+      // MTF interest only applies to MTF trades (older edits may leave a stale value)
+      const interestPaid = trade.value.fundingType === 'MTF' ? parseFloat((trade.value.interestPaid || 0).toString()) : 0
 
       pnl.value.amount = totalPnL + fundingCharge - tradingCharge - interestPaid
       lastCalculatedPnl.value = pnl.value.amount
@@ -344,6 +345,14 @@ const handleSubmit = async() => {
       pnlPercentage: pnl.value.percentage,
       status: trade.value.exitDate ? 'CLOSED' : 'OPEN'
     }))
+
+    // Clear leftover MTF fields when the trade isn't MTF (null, because updateDoc keeps missing fields)
+    if (tradeData.fundingType !== 'MTF') {
+      tradeData.mtfLeverage = null
+      tradeData.investedAmount = null
+      tradeData.borrowedAmount = null
+      tradeData.interestPaid = null
+    }
 
     if (trade.value.id) {
       await tradeService.updateTrade(trade.value.id, tradeData)

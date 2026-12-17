@@ -26,17 +26,17 @@
             Entry Price
             <span class="sort-arrow">{{ getSortArrow('entryPrice') }}</span>
           </th>
-          <th :class="{ active: sortKey === 'exitPrice' }" @click="$emit('sort', 'exitPrice')">
-            {{ activeTab === 'open' ? 'LTP' : 'Exit Price' }}
+          <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'lots' }" @click="$emit('sort', 'lots')">
+            Qty
+            <span class="sort-arrow">{{ getSortArrow('lots') }}</span>
+          </th>
+          <th v-if="activeTab !== 'open'" :class="{ active: sortKey === 'exitPrice' }" @click="$emit('sort', 'exitPrice')">
+            Exit Price
             <span class="sort-arrow">{{ getSortArrow('exitPrice') }}</span>
           </th>
-          <th :class="{ active: sortKey === 'pnlPercentage' }" @click="$emit('sort', 'pnlPercentage')">
+          <th v-if="activeTab !== 'open'" :class="{ active: sortKey === 'pnlPercentage' }" @click="$emit('sort', 'pnlPercentage')">
             Return %
             <span class="sort-arrow">{{ getSortArrow('pnlPercentage') }}</span>
-          </th>
-          <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'pnlAmount' }" @click="$emit('sort', 'pnlAmount')">
-            PnL Amount
-            <span class="sort-arrow">{{ getSortArrow('pnlAmount') }}</span>
           </th>
           <th v-if="activeTab !== 'open'" :class="{ active: sortKey === 'fundingCharge' }" @click="$emit('sort', 'fundingCharge')">
             Funding
@@ -46,6 +46,8 @@
             Capital Used
             <span class="sort-arrow">{{ getSortArrow('capitalUsed') }}</span>
           </th>
+          <th v-if="activeTab === 'open'">Weight %</th>
+          <th v-if="activeTab === 'open'">Days</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -64,15 +66,12 @@
             {{ trade.type }}
           </td>
           <td>{{ formatVal(trade.entryPrice) }}</td>
-          <td>
+          <td v-if="activeTab === 'open'">{{ trade.lots }}</td>
+          <td v-if="activeTab !== 'open'">
             {{ formatVal(trade.exitPrice) }}
-            <span v-if="trade.isLive" class="live-badge">LIVE</span>
           </td>
-          <td :class="{ 'profit': (trade.pnlPercentage || 0) > 0, 'loss': (trade.pnlPercentage || 0) < 0 }">
+          <td v-if="activeTab !== 'open'" :class="{ 'profit': (trade.pnlPercentage || 0) > 0, 'loss': (trade.pnlPercentage || 0) < 0 }">
             {{ (trade.pnlPercentage || 0).toFixed(2) }}%
-          </td>
-          <td v-if="activeTab === 'open'" :class="{ 'profit': (trade.pnlAmount || 0) > 0, 'loss': (trade.pnlAmount || 0) < 0 }">
-            {{ formatVal(trade.pnlAmount) }}
           </td>
           <td v-if="activeTab !== 'open'" :class="{ 'profit': (trade.fundingCharge || 0) > 0, 'loss': (trade.fundingCharge || 0) < 0 }">
             {{ formatVal(trade.fundingCharge) }}
@@ -80,6 +79,8 @@
           <td v-if="activeTab === 'open'">
             {{ formatVal(trade.capitalUsed) }}
           </td>
+          <td v-if="activeTab === 'open'">{{ weightPct(trade.capitalUsed, totalCapital) }}</td>
+          <td v-if="activeTab === 'open'">{{ daysSince(trade.entryDate) }}</td>
           <td class="actions-cell">
             <div class="actions-container">
               <button
@@ -116,7 +117,8 @@
 <script setup lang="ts">
 import LoadingSpinner from '../../ui/LoadingSpinner.vue'
 import EmptyState from '../../ui/EmptyState.vue'
-import { formatDate, formatCurrency } from './tradeHistoryUtils'
+import { computed } from 'vue'
+import { formatDate, formatCurrency, daysSince, weightPct } from './tradeHistoryUtils'
 import { useProfiles } from '@/composables/useProfiles'
 
 const { currencySymbol } = useProfiles()
@@ -129,6 +131,7 @@ interface Trade {
   type: string
   entryDate: string
   entryPrice: number
+  lots?: number
   exitPrice: number
   pnlAmount: number
   pnlPercentage?: number
@@ -136,7 +139,6 @@ interface Trade {
   capitalUsed: number
   remarks?: string
   failureModes?: string[]
-  isLive?: boolean
 }
 
 const props = defineProps<{
@@ -154,6 +156,8 @@ defineEmits<{
   edit: [trade: Trade]
   delete: [trade: Trade]
 }>()
+
+const totalCapital = computed(() => props.trades.reduce((sum, t) => sum + (t.capitalUsed || 0), 0))
 
 const getSortArrow = (key: string) => {
   if (props.sortKey !== key) return ''
@@ -368,22 +372,5 @@ td.loss {
   padding: 0 !important;
 }
 
-.live-badge {
-  display: inline-block;
-  padding: 2px 4px;
-  background-color: #dc2626;
-  color: white;
-  font-size: 0.6rem;
-  font-weight: 800;
-  border-radius: 4px;
-  margin-left: 4px;
-  vertical-align: middle;
-  animation: pulse 2s infinite;
-}
 
-@keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.6; }
-  100% { opacity: 1; }
-}
 </style>

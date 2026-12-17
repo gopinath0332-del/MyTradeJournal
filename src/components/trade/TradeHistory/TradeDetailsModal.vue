@@ -1,5 +1,5 @@
 <template>
-  <div v-if="trade" class="modal">
+  <div v-if="trade" class="modal" @click.self="$emit('close')">
     <div class="modal-content">
       <h3>Trade Details</h3>
       <div class="trade-details">
@@ -182,6 +182,7 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
 import { formatDate, formatCurrency } from './tradeHistoryUtils'
 import { getFailureModeById } from '@/types/failureMode'
 import { useProfiles } from '@/composables/useProfiles'
@@ -230,13 +231,19 @@ interface Trade {
   failureConfidence?: number
 }
 
-defineProps<{
+const props = defineProps<{
   trade: Trade | null
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   close: []
 }>()
+
+const onKeydown = (e: KeyboardEvent): void => {
+  if (e.key === 'Escape' && props.trade) emit('close')
+}
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 // Helper functions for failure modes
 const getFailureModeIcon = (modeId: string): string => {

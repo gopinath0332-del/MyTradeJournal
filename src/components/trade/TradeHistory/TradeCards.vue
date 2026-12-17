@@ -15,9 +15,9 @@
           <option value="symbol">Symbol</option>
           <option value="type">Type</option>
           <option value="entryPrice">Entry Price</option>
-          <option value="exitPrice">{{ activeTab === 'open' ? 'LTP' : 'Exit Price' }}</option>
-          <option value="pnlPercentage">Return %</option>
-          <option v-if="activeTab === 'open'" value="pnlAmount">PnL Amount</option>
+          <option v-if="activeTab === 'open'" value="lots">Qty</option>
+          <option v-if="activeTab !== 'open'" value="exitPrice">Exit Price</option>
+          <option v-if="activeTab !== 'open'" value="pnlPercentage">Return %</option>
           <option v-if="activeTab !== 'open'" value="fundingCharge">Funding</option>
           <option v-if="activeTab === 'open'" value="capitalUsed">Capital Used</option>
         </select>
@@ -52,29 +52,21 @@
               <span class="trade-label">Entry:</span>
               <span class="trade-value">{{ formatVal(trade.entryPrice) }}</span>
             </div>
-            <div class="trade-row">
-              <span class="trade-label">{{ activeTab === 'open' ? 'LTP:' : 'Exit:' }}</span>
-              <span class="trade-value">
-                {{ formatVal(trade.exitPrice) }}
-                <span v-if="trade.isLive" class="live-badge">LIVE</span>
-              </span>
+            <div v-if="activeTab === 'open'" class="trade-row">
+              <span class="trade-label">Qty:</span>
+              <span class="trade-value">{{ trade.lots }}</span>
             </div>
-            <div class="trade-row">
+            <div v-if="activeTab !== 'open'" class="trade-row">
+              <span class="trade-label">Exit:</span>
+              <span class="trade-value">{{ formatVal(trade.exitPrice) }}</span>
+            </div>
+            <div v-if="activeTab !== 'open'" class="trade-row">
               <span class="trade-label">Return %:</span>
               <span
                 class="trade-value"
                 :class="{ 'profit': (trade.pnlPercentage || 0) > 0, 'loss': (trade.pnlPercentage || 0) < 0 }"
               >
                 {{ (trade.pnlPercentage || 0).toFixed(2) }}%
-              </span>
-            </div>
-            <div v-if="activeTab === 'open'" class="trade-row">
-              <span class="trade-label">PnL Amount:</span>
-              <span
-                class="trade-value"
-                :class="{ 'profit': (trade.pnlAmount || 0) > 0, 'loss': (trade.pnlAmount || 0) < 0 }"
-              >
-                {{ formatVal(trade.pnlAmount) }}
               </span>
             </div>
             <div v-if="activeTab !== 'open'" class="trade-row">
@@ -86,6 +78,14 @@
             <div v-if="activeTab === 'open'" class="trade-row">
               <span class="trade-label">Capital Used:</span>
               <span class="trade-value">{{ formatVal(trade.capitalUsed) }}</span>
+            </div>
+            <div v-if="activeTab === 'open'" class="trade-row">
+              <span class="trade-label">Weight %:</span>
+              <span class="trade-value">{{ weightPct(trade.capitalUsed, totalCapital) }}</span>
+            </div>
+            <div v-if="activeTab === 'open'" class="trade-row">
+              <span class="trade-label">Days:</span>
+              <span class="trade-value">{{ daysSince(trade.entryDate) }}</span>
             </div>
           </div>
 
@@ -122,7 +122,8 @@
 <script setup lang="ts">
 import LoadingSpinner from '../../ui/LoadingSpinner.vue'
 import EmptyState from '../../ui/EmptyState.vue'
-import { formatDate, formatCurrency } from './tradeHistoryUtils'
+import { computed } from 'vue'
+import { formatDate, formatCurrency, daysSince, weightPct } from './tradeHistoryUtils'
 import { useProfiles } from '@/composables/useProfiles'
 
 const { currencySymbol } = useProfiles()
@@ -134,16 +135,16 @@ interface Trade {
   type: string
   entryDate: string
   entryPrice: number
+  lots?: number
   exitPrice: number
   pnlAmount: number
   pnlPercentage?: number
   fundingCharge?: number
   capitalUsed: number
   remarks?: string
-  isLive?: boolean
 }
 
-defineProps<{
+const props = defineProps<{
   trades: Trade[]
   sortKey: string
   sortOrder: string
@@ -151,6 +152,8 @@ defineProps<{
   loadingMessage?: string
   activeTab: string
 }>()
+
+const totalCapital = computed(() => props.trades.reduce((sum, t) => sum + (t.capitalUsed || 0), 0))
 
 const emit = defineEmits<{
   sort: [key: string]
@@ -369,22 +372,5 @@ const handleSortChange = (event: any) => {
   width: 100%;
 }
 
-.live-badge {
-  display: inline-block;
-  padding: 1px 3px;
-  background-color: #dc2626;
-  color: white;
-  font-size: 0.55rem;
-  font-weight: 800;
-  border-radius: 3px;
-  margin-left: 4px;
-  vertical-align: middle;
-  animation: pulse 2s infinite;
-}
 
-@keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.6; }
-  100% { opacity: 1; }
-}
 </style>

@@ -55,3 +55,20 @@ export const calculatePnL = (trade: TradeForPnL): number => {
   }
   return 0
 }
+
+/**
+ * Calendar days from the entry date to today (0 on the entry day)
+ */
+export const daysSince = (dateStr: string): number => {
+  const start = new Date(dateStr)
+  const today = new Date()
+  start.setHours(0, 0, 0, 0)
+  today.setHours(0, 0, 0, 0)
+  return Math.round((today.getTime() - start.getTime()) / 86_400_000)
+}
+
+/**
+ * Each trade's share of the total capital, as a percentage
+ */
+export const weightPct = (capitalUsed: number, totalCapital: number): string =>
+  totalCapital > 0 ? `${((capitalUsed || 0) / totalCapital * 100).toFixed(1)}%` : '-'

@@ -38,16 +38,18 @@
             Return %
             <span class="sort-arrow">{{ getSortArrow('pnlPercentage') }}</span>
           </th>
-          <th v-if="activeTab !== 'open'" :class="{ active: sortKey === 'fundingCharge' }" @click="$emit('sort', 'fundingCharge')">
-            Funding
-            <span class="sort-arrow">{{ getSortArrow('fundingCharge') }}</span>
-          </th>
           <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'capitalUsed' }" @click="$emit('sort', 'capitalUsed')">
             Capital Used
             <span class="sort-arrow">{{ getSortArrow('capitalUsed') }}</span>
           </th>
-          <th v-if="activeTab === 'open'">Weight %</th>
-          <th v-if="activeTab === 'open'">Days</th>
+          <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'weight' }" @click="$emit('sort', 'weight')">
+            Weight %
+            <span class="sort-arrow">{{ getSortArrow('weight') }}</span>
+          </th>
+          <th :class="{ active: sortKey === 'daysHeld' }" @click="$emit('sort', 'daysHeld')">
+            Days
+            <span class="sort-arrow">{{ getSortArrow('daysHeld') }}</span>
+          </th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -73,14 +75,11 @@
           <td v-if="activeTab !== 'open'" :class="{ 'profit': (trade.pnlPercentage || 0) > 0, 'loss': (trade.pnlPercentage || 0) < 0 }">
             {{ (trade.pnlPercentage || 0).toFixed(2) }}%
           </td>
-          <td v-if="activeTab !== 'open'" :class="{ 'profit': (trade.fundingCharge || 0) > 0, 'loss': (trade.fundingCharge || 0) < 0 }">
-            {{ formatVal(trade.fundingCharge) }}
-          </td>
           <td v-if="activeTab === 'open'">
             {{ formatVal(trade.capitalUsed) }}
           </td>
           <td v-if="activeTab === 'open'">{{ weightPct(trade.capitalUsed, totalCapital) }}</td>
-          <td v-if="activeTab === 'open'">{{ daysSince(trade.entryDate) }}</td>
+          <td>{{ daysSince(trade.entryDate, trade.exitDate) }}</td>
           <td class="actions-cell">
             <div class="actions-container">
               <button
@@ -130,12 +129,12 @@ interface Trade {
   symbol: string
   type: string
   entryDate: string
+  exitDate?: string | null
   entryPrice: number
   lots?: number
   exitPrice: number
   pnlAmount: number
   pnlPercentage?: number
-  fundingCharge?: number
   capitalUsed: number
   remarks?: string
   failureModes?: string[]

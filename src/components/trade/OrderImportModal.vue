@@ -47,7 +47,7 @@
             <div class="form-group">
               <label for="global-strategy">Set Strategy for All Trades</label>
               <select id="global-strategy" v-model="defaultStrategy" @change="applyStrategyToAll">
-                <option v-for="s in strategies" :key="s" :value="s">{{ s }}</option>
+                <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
               </select>
             </div>
             <div class="form-group">
@@ -139,7 +139,7 @@ const isSaving = ref(false)
 const parsedTrades = ref([])
 const openPositions = ref([])
 const defaultStrategy = ref(STRATEGIES[0])
-const defaultFundingType = ref('MTF')
+const defaultFundingType = ref('CASH')
 const { currencySymbol, activeProfile, updateProfile } = useProfiles()
 
 const startEditingTrade = inject('startEditingTrade')

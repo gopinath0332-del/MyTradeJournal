@@ -57,14 +57,14 @@ export const calculatePnL = (trade: TradeForPnL): number => {
 }
 
 /**
- * Calendar days from the entry date to today (0 on the entry day)
+ * Calendar days from the entry date to the exit date, or to today when there is none (0 on the entry day)
  */
-export const daysSince = (dateStr: string): number => {
+export const daysSince = (dateStr: string, endStr?: string | null): number => {
   const start = new Date(dateStr)
-  const today = new Date()
+  const end = endStr ? new Date(endStr) : new Date()
   start.setHours(0, 0, 0, 0)
-  today.setHours(0, 0, 0, 0)
-  return Math.round((today.getTime() - start.getTime()) / 86_400_000)
+  end.setHours(0, 0, 0, 0)
+  return Math.round((end.getTime() - start.getTime()) / 86_400_000)
 }
 
 /**

@@ -18,8 +18,9 @@
           <option v-if="activeTab === 'open'" value="lots">Qty</option>
           <option v-if="activeTab !== 'open'" value="exitPrice">Exit Price</option>
           <option v-if="activeTab !== 'open'" value="pnlPercentage">Return %</option>
-          <option v-if="activeTab !== 'open'" value="fundingCharge">Funding</option>
           <option v-if="activeTab === 'open'" value="capitalUsed">Capital Used</option>
+          <option v-if="activeTab === 'open'" value="weight">Weight %</option>
+          <option value="daysHeld">Days</option>
         </select>
         <button class="sort-direction-btn" @click="$emit('toggleSort')">
           {{ sortOrder === 'asc' ? '↑' : '↓' }}
@@ -69,12 +70,6 @@
                 {{ (trade.pnlPercentage || 0).toFixed(2) }}%
               </span>
             </div>
-            <div v-if="activeTab !== 'open'" class="trade-row">
-              <span class="trade-label">Funding:</span>
-              <span class="trade-value" :class="{ 'profit': (trade.fundingCharge || 0) > 0, 'loss': (trade.fundingCharge || 0) < 0 }">
-                {{ formatVal(trade.fundingCharge) }}
-              </span>
-            </div>
             <div v-if="activeTab === 'open'" class="trade-row">
               <span class="trade-label">Capital Used:</span>
               <span class="trade-value">{{ formatVal(trade.capitalUsed) }}</span>
@@ -83,9 +78,9 @@
               <span class="trade-label">Weight %:</span>
               <span class="trade-value">{{ weightPct(trade.capitalUsed, totalCapital) }}</span>
             </div>
-            <div v-if="activeTab === 'open'" class="trade-row">
+            <div class="trade-row">
               <span class="trade-label">Days:</span>
-              <span class="trade-value">{{ daysSince(trade.entryDate) }}</span>
+              <span class="trade-value">{{ daysSince(trade.entryDate, trade.exitDate) }}</span>
             </div>
           </div>
 
@@ -134,12 +129,12 @@ interface Trade {
   symbol: string
   type: string
   entryDate: string
+  exitDate?: string | null
   entryPrice: number
   lots?: number
   exitPrice: number
   pnlAmount: number
   pnlPercentage?: number
-  fundingCharge?: number
   capitalUsed: number
   remarks?: string
 }

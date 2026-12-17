@@ -86,6 +86,7 @@ import TradeResultsSummary from './TradeHistory/TradeResultsSummary.vue'
 import TradeTable from './TradeHistory/TradeTable.vue'
 import TradeCards from './TradeHistory/TradeCards.vue'
 import TradeDetailsModal from './TradeHistory/TradeDetailsModal.vue'
+import { daysSince } from './TradeHistory/tradeHistoryUtils'
 
 // Loading states
 const isLoadingTrades = ref(false)
@@ -111,7 +112,7 @@ const allOpenTrades = ref([])   // All open trades regardless of date
 const uniqueSymbols = ref([])
 const sortKey = ref('entryDate')
 const sortDir = ref('desc')
-const activeTab = ref('closed') // Default to closed trades
+const activeTab = ref('open') // Default to open trades
 const route = useRoute()
 const isValidRouteDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
 const routeDate = typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date)
@@ -272,6 +273,13 @@ const toggleSortOrder = () => {
   sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
 }
 
+// Derived columns sort by their source field; weight follows capital since the total is shared
+const sortValue = (t) => {
+  if (sortKey.value === 'daysHeld') return daysSince(t.entryDate, t.exitDate)
+  if (sortKey.value === 'weight') return t.capitalUsed || 0
+  return t[sortKey.value]
+}
+
 // Open trades: always show all, regardless of date filter
 const openTrades = computed(() => {
   const isLiveDataEnabled = activeProfile.value?.settings?.fetchLiveData
@@ -300,8 +308,8 @@ const openTrades = computed(() => {
 
   const sorted = [...mapped]
   sorted.sort((a, b) => {
-    let aVal = a[sortKey.value]
-    let bVal = b[sortKey.value]
+    let aVal = sortValue(a)
+    let bVal = sortValue(b)
     if (sortKey.value.includes('Date')) {
       aVal = new Date(aVal)
       bVal = new Date(bVal)
@@ -330,8 +338,8 @@ const sortedTrades = computed(() => {
 
   // Sort trades
   sorted.sort((a, b) => {
-    let aVal = a[sortKey.value]
-    let bVal = b[sortKey.value]
+    let aVal = sortValue(a)
+    let bVal = sortValue(b)
 
     // Handle date comparison
     if (sortKey.value.includes('Date')) {

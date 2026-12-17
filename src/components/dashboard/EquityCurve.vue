@@ -832,6 +832,9 @@ const onScopeChange = (scope) => {
   fill: var(--bg-ffffff);
   stroke-width: 3;
   pointer-events: none;
+  /* scale around the circle itself, not the SVG origin */
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pulse-halo 1.5s infinite;
 }
 

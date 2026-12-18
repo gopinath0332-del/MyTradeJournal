@@ -32,7 +32,8 @@ const themeButton = computed<{ label: string }>(() => {
   }
 })
 
-interface NavItem { to: string, label: string, icon: string[] }
+// short: label for the narrow phone bottom bar
+interface NavItem { to: string, label: string, icon: string[], short?: string }
 interface NavGroup { title: string, items: NavItem[] }
 
 // Icons are stroke paths on a 24×24 grid
@@ -72,7 +73,7 @@ const navGroups: NavGroup[] = [
 
 const bottomNav: NavItem[] = [
   { to: '/dashboard', label: 'Home', icon: ICON.dashboard },
-  { to: '/calendar', label: 'Calendar', icon: ICON.calendar },
+  { to: '/calculator', label: 'Position size', short: 'Position', icon: ICON.calculator },
   { to: '/trade', label: 'Log trade', icon: ICON.plus },
   { to: '/history', label: 'History', icon: ICON.history }
 ]
@@ -350,6 +351,7 @@ provide('navigateTo', navigateTo)
           :to="item.to"
           class="bottom-link"
           :class="{ 'bottom-link--primary': item.to === '/trade' }"
+          :aria-label="item.short ? item.label : undefined"
           active-class="active"
           exact-active-class="active"
         >
@@ -366,7 +368,7 @@ provide('navigateTo', navigateTo)
               <path v-for="d in item.icon" :key="d" :d="d" />
             </svg>
           </span>
-          <span class="bottom-label">{{ item.label }}</span>
+          <span class="bottom-label">{{ item.short || item.label }}</span>
         </RouterLink>
         <button
           class="bottom-link"
@@ -863,6 +865,7 @@ provide('navigateTo', navigateTo)
   text-decoration: none;
   font-size: 11px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .bottom-link:hover {

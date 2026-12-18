@@ -414,6 +414,7 @@ import { useRouter } from 'vue-router'
 import { useCalendar } from '@/composables/useCalendar'
 import { useProfiles } from '@/composables/useProfiles'
 import { formatToISODate } from '@/utils/dateUtils'
+import { isOpenTrade } from '@/utils/tradeCalc'
 
 const { currencySymbol, activeProfiles, activeProfileId } = useProfiles()
 const router = useRouter()
@@ -532,10 +533,7 @@ const clearFilters = () => {
   selectedStatus.value = 'closed'
 }
 
-const isClosedTrade = (trade) => {
-  if (trade.status) return String(trade.status).toUpperCase() === 'CLOSED'
-  return Boolean(trade.exitDate || (trade.exitPrice !== null && trade.exitPrice !== undefined && trade.exitPrice !== 0))
-}
+const isClosedTrade = (trade) => !isOpenTrade(trade)
 
 const getTradePnL = (trade) => {
   const pnl = Number(trade.pnlAmount ?? trade.pnl ?? 0)
@@ -782,7 +780,7 @@ const formatDate = (dateString) => new Date(`${dateString}T12:00:00`).toLocaleDa
     year: 'numeric'
   })
 
-const shortDate = (dateString) => new Date(`${dateString}T12:00:00`).toLocaleDateString('en-US', {
+const shortDate = (dateString) => new Date(`${dateString}T12:00:00`).toLocaleDateString('en-IN', {
   month: 'short',
   day: 'numeric'
 })

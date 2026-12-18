@@ -2,6 +2,7 @@ import { ref, computed, watch } from 'vue'
 import { tradeService } from '@/firebase/tradeService'
 import { logger } from '@/utils/logger'
 import { formatToISODate } from '@/utils/dateUtils'
+import { isOpenTrade, pnlDate } from '@/utils/tradeCalc'
 import type { EquityPoint, Trade } from '@/types'
 
 type EquityScope = 'profile' | 'month'
@@ -47,12 +48,15 @@ export function useDashboardStats() {
     return tradesCache.value.get(cacheKey) || []
   })
 
+  // P&L views use closed trades only, booked on the exit date (see pnlDate)
+  const closedYearTrades = computed(() => currentYearTrades.value.filter(trade => !isOpenTrade(trade)))
+
   // Computed daily P&L data
   const dailyPnLData = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
-    const tradesByDate = currentYearTrades.value.reduce((acc: Record<string, Trade[]>, trade: Trade) => {
-      const date = new Date(trade.entryDate).toDateString()
+    const tradesByDate = closedYearTrades.value.reduce((acc: Record<string, Trade[]>, trade: Trade) => {
+      const date = new Date(pnlDate(trade)).toDateString()
       if (!acc[date]) {
         acc[date] = []
       }
@@ -160,11 +164,11 @@ export function useDashboardStats() {
     trades
       .filter((trade: Trade) => trade.pnlAmount !== undefined && trade.pnlAmount !== null)
       .forEach((trade: Trade) => {
-        const pnlDate = trade.exitDate || trade.entryDate
-        const dateStr = formatToISODate(pnlDate)
+        const bookedOn = pnlDate(trade)
+        const dateStr = formatToISODate(bookedOn)
 
         if (!dateStr) {
-          logger.warn(`Trade ${trade.id || 'unknown'} has an invalid date: ${pnlDate}`, 'useDashboardStats')
+          logger.warn(`Trade ${trade.id || 'unknown'} has an invalid date: ${bookedOn}`, 'useDashboardStats')
           return
         }
 
@@ -193,20 +197,20 @@ export function useDashboardStats() {
 
   // Computed equity curve data for the active profile across the selected year
   const profileEquityData = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
-    return buildEquityData(currentYearTrades.value)
+    return buildEquityData(closedYearTrades.value)
   })
 
   // Computed equity curve data for selected month
   const currentMonthEquityData = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
     const currentYear = selectedYear.value
 
-    const selectedMonthTrades = currentYearTrades.value.filter((trade: Trade) => {
-      const pnlDate = new Date(trade.exitDate || trade.entryDate)
-      return pnlDate.getMonth() === selectedEquityMonth.value && pnlDate.getFullYear() === currentYear
+    const selectedMonthTrades = closedYearTrades.value.filter((trade: Trade) => {
+      const bookedOn = new Date(pnlDate(trade))
+      return bookedOn.getMonth() === selectedEquityMonth.value && bookedOn.getFullYear() === currentYear
     })
 
     return buildEquityData(selectedMonthTrades)
@@ -232,12 +236,12 @@ export function useDashboardStats() {
 
   // Available months for equity curve
   const availableEquityMonths = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
-    const monthsWithData = [...new Set(currentYearTrades.value
+    const monthsWithData = [...new Set(closedYearTrades.value
       .filter((trade: Trade) => trade.pnlAmount !== undefined && trade.pnlAmount !== null)
       .map((trade: Trade) =>
-        new Date(trade.exitDate || trade.entryDate).getMonth()
+        new Date(pnlDate(trade)).getMonth()
       ))].sort((a: number, b: number) => a - b)
 
     return monthsWithData.map(month => ({
@@ -248,7 +252,7 @@ export function useDashboardStats() {
 
   // Heatmap data for calendar view
   const heatmapData = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
     const year = selectedYear.value
     const months: Array<{
@@ -299,8 +303,8 @@ export function useDashboardStats() {
         const dateString = date.toDateString()
 
         // Find trades for this day
-        const dayTrades = currentYearTrades.value.filter(trade =>
-          new Date(trade.entryDate).toDateString() === dateString
+        const dayTrades = closedYearTrades.value.filter(trade =>
+          new Date(pnlDate(trade)).toDateString() === dateString
         )
 
         const dayPnL = dayTrades.reduce((sum, trade) => sum + (trade.pnlAmount || 0), 0)
@@ -370,7 +374,7 @@ export function useDashboardStats() {
 
   // Computed monthly breakdown
   const monthlyData = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
     const monthlyStats: Record<number, {
       month: string;
@@ -378,8 +382,8 @@ export function useDashboardStats() {
       trades: Trade[];
     }> = {}
 
-    currentYearTrades.value.forEach((trade: Trade) => {
-      const month = new Date(trade.entryDate).getMonth()
+    closedYearTrades.value.forEach((trade: Trade) => {
+      const month = new Date(pnlDate(trade)).getMonth()
 
       if (!monthlyStats[month]) {
         monthlyStats[month] = {
@@ -436,18 +440,18 @@ export function useDashboardStats() {
 
   // Computed weekly breakdown
   const weeklyData = computed(() => {
-    if (!currentYearTrades.value.length) return []
+    if (!closedYearTrades.value.length) return []
 
     // Get available months
-    const monthsWithData = [...new Set(currentYearTrades.value.map(trade =>
-      new Date(trade.entryDate).getMonth()
+    const monthsWithData = [...new Set(closedYearTrades.value.map(trade =>
+      new Date(pnlDate(trade)).getMonth()
     ))].sort((a, b) => a - b)
 
     availableMonths.value = monthsWithData
 
     // Filter trades by selected month
-    const filteredTrades = currentYearTrades.value.filter(trade =>
-      new Date(trade.entryDate).getMonth() === selectedMonth.value
+    const filteredTrades = closedYearTrades.value.filter(trade =>
+      new Date(pnlDate(trade)).getMonth() === selectedMonth.value
     )
 
     if (!filteredTrades.length) return []
@@ -459,7 +463,7 @@ export function useDashboardStats() {
     }> = {}
 
     filteredTrades.forEach((trade: Trade) => {
-      const tradeDate = new Date(trade.entryDate)
+      const tradeDate = new Date(pnlDate(trade))
       const weekStart = getWeekStart(tradeDate)
       const weekKey = weekStart.getTime()
 
@@ -524,8 +528,8 @@ export function useDashboardStats() {
     const weekEnd = new Date(weekStart)
     weekEnd.setDate(weekEnd.getDate() + 6)
 
-    const startStr = weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-    const endStr = weekEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    const startStr = weekStart.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
+    const endStr = weekEnd.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
 
     return `${startStr} - ${endStr}`
   }
@@ -610,8 +614,8 @@ export function useDashboardStats() {
       await loadTradesForYear(selectedYear.value)
 
       // Update available months based on current year trades
-      const monthsWithData = [...new Set(currentYearTrades.value.map((trade: Trade) =>
-        new Date(trade.entryDate).getMonth()
+      const monthsWithData = [...new Set(closedYearTrades.value.map((trade: Trade) =>
+        new Date(pnlDate(trade)).getMonth()
       ))].sort((a: number, b: number) => a - b)
 
       availableMonths.value = monthsWithData

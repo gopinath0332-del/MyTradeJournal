@@ -21,8 +21,6 @@
     <TradeResultsSummary
       :trades="currentTabTrades"
       :active-tab="activeTab"
-      :is-live-data-loading="isLiveDataLoading"
-      :last-updated="lastUpdated"
     />
 
     <!-- Desktop Table Component -->
@@ -59,15 +57,6 @@
       :trade="selectedTrade"
       @close="selectedTrade = null"
     />
-
-    <!-- Live Status Footer -->
-    <div v-if="activeTab === 'open' && activeProfile?.settings?.fetchLiveData" class="history-footer">
-      <div class="live-status-footer">
-        <span v-if="isLiveDataLoading" class="loading-text">Fetching live prices...</span>
-        <span v-else-if="lastUpdated" class="updated-text">Live prices updated at {{ formatTime(lastUpdated) }}</span>
-        <span v-else class="error-text">Failed to fetch live prices</span>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -77,9 +66,6 @@ import { useRoute } from 'vue-router'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '@/utils/logger'
 import { formatToISODate } from '@/utils/dateUtils'
-import { useLiveDataStore } from '@/stores'
-import { storeToRefs } from 'pinia'
-import { useProfiles } from '@/composables/useProfiles'
 import TradeTabs from './TradeHistory/TradeTabs.vue'
 import TradeFilters from './TradeHistory/TradeFilters.vue'
 import TradeResultsSummary from './TradeHistory/TradeResultsSummary.vue'
@@ -87,6 +73,7 @@ import TradeTable from './TradeHistory/TradeTable.vue'
 import TradeCards from './TradeHistory/TradeCards.vue'
 import TradeDetailsModal from './TradeHistory/TradeDetailsModal.vue'
 import { daysSince } from './TradeHistory/tradeHistoryUtils'
+import { isOpenTrade } from '@/utils/tradeCalc'
 
 // Loading states
 const isLoadingTrades = ref(false)
@@ -139,29 +126,9 @@ const filters = ref({
     : 'all'
 })
 
-const { activeProfile } = useProfiles()
-const liveDataStore = useLiveDataStore()
-const { prices, isLoading: isLiveDataLoading, lastUpdated } = storeToRefs(liveDataStore)
+const isAnyLoading = computed(() => isLoadingTrades.value)
 
-const isAnyLoading = computed(() => {
-  if (isLoadingTrades.value) return true
-  // Only block for live data if we are in the open trades tab and live data is enabled
-  if (activeTab.value === 'open' && activeProfile.value?.settings?.fetchLiveData) {
-    return isLiveDataLoading.value
-  }
-  return false
-})
-
-const loadingMessage = computed(() => {
-  if (isLoadingTrades.value) return 'Loading trades...'
-  if (isLiveDataLoading.value) return 'Fetching live prices...'
-  return 'Loading...'
-})
-
-const formatTime = (isoString) => {
-  if (!isoString) return ''
-  return new Date(isoString).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-}
+const loadingMessage = computed(() => (isLoadingTrades.value ? 'Loading trades...' : 'Loading...'))
 
 // Load trades with current filters
 const loadTrades = async() => {
@@ -201,9 +168,7 @@ const loadTrades = async() => {
 
     trades.value = filteredTrades
     // Extract open trades from all trades (no date restriction)
-    allOpenTrades.value = allTrades.filter(
-      trade => !trade.exitPrice || trade.exitPrice === null || trade.exitPrice === 0
-    )
+    allOpenTrades.value = allTrades.filter(isOpenTrade)
   } catch (error) {
     logger.error('Error loading trades', 'TradeHistory', error)
     trades.value = []
@@ -243,8 +208,7 @@ watch(filters, () => {
 onMounted(async() => {
   await Promise.all([
     loadTrades(),
-    loadUniqueSymbols(),
-    liveDataStore.refreshPrices()
+    loadUniqueSymbols()
   ])
 })
 
@@ -282,31 +246,7 @@ const sortValue = (t) => {
 
 // Open trades: always show all, regardless of date filter
 const openTrades = computed(() => {
-  const isLiveDataEnabled = activeProfile.value?.settings?.fetchLiveData
-
-  const mapped = allOpenTrades.value.map(trade => {
-    // If live data is enabled and we have a price for this symbol
-    if (isLiveDataEnabled && prices.value[trade.symbol]) {
-      const livePrice = prices.value[trade.symbol].price
-      const multiplier = trade.type === 'SELL' ? -1 : 1
-      const quantity = trade.lots || trade.quantity || 0
-      const lotMultiplier = trade.lotMultiplier || 1
-
-      const pnlAmount = (livePrice - trade.entryPrice) * quantity * lotMultiplier * multiplier
-      const pnlPercentage = ((livePrice - trade.entryPrice) / trade.entryPrice) * 100 * multiplier
-
-      return {
-        ...trade,
-        exitPrice: livePrice,
-        pnlAmount,
-        pnlPercentage,
-        isLive: true
-      }
-    }
-    return trade
-  })
-
-  const sorted = [...mapped]
+  const sorted = [...allOpenTrades.value]
   sorted.sort((a, b) => {
     let aVal = sortValue(a)
     let bVal = sortValue(b)
@@ -324,7 +264,7 @@ const openTrades = computed(() => {
 
 // Closed trades: respect the date filter
 const closedTrades = computed(() => {
-  return sortedTrades.value.filter(trade => trade.exitPrice && trade.exitPrice !== null && trade.exitPrice !== 0)
+  return sortedTrades.value.filter(trade => !isOpenTrade(trade))
 })
 
 // Current tab trades based on active tab
@@ -399,25 +339,6 @@ const deleteTrade = async(trade) => {
 .trade-history {
   padding: 1rem;
 }
-
-.history-footer {
-  margin-top: 1.5rem;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.live-status-footer {
-  font-size: 0.85rem;
-  color: #64748b;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.loading-text { color: #3b82f6; }
-.updated-text { color: #10b981; }
-.error-text { color: #ef4444; }
 
 @media (min-width: 768px) {
   .trade-history {

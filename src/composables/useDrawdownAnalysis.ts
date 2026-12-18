@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import type { Trade } from '@/types'
+import { pnlDate } from '@/utils/tradeCalc'
 
 export interface DrawdownPeriod {
   startDate: string
@@ -45,9 +46,9 @@ export function useDrawdownAnalysis(trades: any) {
   const equityCurve = computed(() => {
     if (!trades.value.length) return []
 
-    // Sort trades by entry date
+    // Sort trades by the date their P&L is booked
     const sortedTrades = [...trades.value].sort((a, b) =>
-      new Date(a.entryDate).getTime() - new Date(b.entryDate).getTime()
+      new Date(pnlDate(a)).getTime() - new Date(pnlDate(b)).getTime()
     )
 
     let cumulativePnL = 0
@@ -68,7 +69,7 @@ export function useDrawdownAnalysis(trades: any) {
       const drawdownPercentage = runningPeak > 0 ? (drawdown / runningPeak) * 100 : 0
 
       equityPoints.push({
-        date: trade.entryDate,
+        date: pnlDate(trade),
         dailyPnL: tradePnL,
         cumulativePnL,
         runningPeak,

@@ -15,11 +15,12 @@ Shared instructions for AI coding agents (Claude Code, Codex, Copilot, Cursor, �
 ```bash
 npm run type-check   # must pass (vue-tsc)
 npm run lint:check   # must report 0 errors (warnings are known debt, don't add new ones)
+npm test             # unit tests for pure money/date logic (src/utils/*.test.ts, node --test)
 npm run build        # must succeed for changes that touch build/config/routing
 ```
 
-There is **no automated test suite**. For UI changes, also run `npm run dev` (http://localhost:5173) and exercise the feature at desktop width and at a 320px mobile width.
-CI (`.github/workflows/ci.yml`) runs type-check and lint on every PR and push.
+Unit tests cover only pure logic in `src/utils/` (no test framework: Node's built-in runner). Put P&L and other money rules there, with a test. For UI changes, also run `npm run dev` (http://localhost:5173) and exercise the feature at desktop width and at a 320px mobile width.
+CI (`.github/workflows/ci.yml`) runs type-check, lint and tests on every PR and push.
 
 ## Project in one paragraph
 
@@ -27,7 +28,7 @@ A trading-journal SPA: users log trades, analyse performance (dashboard, calenda
 
 ## Stack
 
-Vue 3.5 (`<script setup>`, Composition API) · TypeScript 5.9 strict · Vite 7 · Pinia 3 · Vue Router 4 · Firebase 12 (Auth + Firestore + Analytics) · `idb`. Node 22 in CI.
+Vue 3.5 (`<script setup>`, Composition API) · TypeScript 5.9 strict · Vite 7 · Pinia 3 · Vue Router 4 · Firebase 12 (Auth + Firestore + Analytics). Node 22 in CI.
 
 ## Commands
 
@@ -36,6 +37,7 @@ Vue 3.5 (`<script setup>`, Composition API) · TypeScript 5.9 strict · Vite 7 �
 | `npm run dev` | Dev server, http://localhost:5173, base `/` |
 | `npm run dev:prod` | Dev server with production base path |
 | `npm run type-check` | `vue-tsc --noEmit` |
+| `npm test` | Unit tests (`node --test`, `src/utils/*.test.ts`) |
 | `npm run lint:check` / `npm run lint` | ESLint check / autofix |
 | `npm run build` | type-check + production build to `dist/` |
 | `npm run build:no-check` | Faster build without type-check |
@@ -55,9 +57,8 @@ src/
 │   ├── authService.ts     #   Google sign-in
 │   ├── profileService.ts  #   profiles collection
 │   └── tradeService.ts    #   trades collection (+ caching)
-├── services/yahooFinanceService.ts   # Live quotes via CORS proxies
-├── stores/                # Pinia (setup-style): auth, profiles, ui, liveData; index.ts re-exports
-├── composables/           # use*.ts: business logic / derived stats (13 files)
+├── stores/                # Pinia (setup-style): auth, profiles, ui; index.ts re-exports
+├── composables/           # use*.ts: business logic / derived stats (12 files)
 ├── components/
 │   ├── dashboard/         # Stats grid, equity curve, monthly/weekly breakdowns, heatmap
 │   ├── trade/             # TradeForm, TradeHistory, OrderImportModal (Zerodha CSV), forms/ sections
@@ -67,7 +68,7 @@ src/
 │   ├── ui/                # VirtualScroll, LoadingSpinner, EmptyState, …
 │   └── *.vue              # Top-level views: Calendar, Heatmap, Statistics, Lessons, Profiles, Calculator
 ├── types/                 # Shared interfaces (index.ts = Trade etc., profile.ts, nlp.ts, …)
-├── utils/                 # cache.ts (TTL+LRU), offlineData.ts (IndexedDB), logger.ts, dateUtils.ts, …
+├── utils/                 # cache.ts (TTL+LRU), tradeCalc.ts (P&L, open/closed, booking date; has tests), logger.ts, dateUtils.ts, …
 ├── constants/strategies.js
 └── styles/
 firestore.rules            # Security rules: deploy changes via Firebase console/CLI
@@ -82,7 +83,7 @@ Routes: `/dashboard`, `/history`, `/statistics`, `/calendar`, `/heatmap`, `/less
 |---|---|
 | New page | component in `src/components/`, lazy route in `src/router/index.js`, nav link in `App.vue` |
 | New stat or metric | a `src/composables/use*.ts` composable, rendered by a component in `dashboard/` or `charts/` |
-| New Trade field | `src/types/index.ts` → `src/components/trade/forms/*` → `useTradeForm.ts` → `tradeService.ts` (and handle older trades without the field) |
+| New Trade field | `src/types/index.ts` → `src/components/trade/forms/*` → `TradeForm.vue` → `tradeService.ts` (and handle older trades without the field) |
 | Firestore query | `src/firebase/*Service.ts` only, never inside components |
 | Profile behaviour | `stores/profiles.ts`, `firebase/profileService.ts`, `utils/profileMigration.ts` |
 | Broker CSV import | `components/trade/OrderImportModal.vue` |

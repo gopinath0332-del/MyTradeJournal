@@ -2,6 +2,7 @@ import { ref, computed } from 'vue'
 import { tradeService } from '@/firebase/tradeService'
 import { logger } from '@/utils/logger'
 import type { Trade } from '@/types'
+import { isOpenTrade, pnlDate } from '@/utils/tradeCalc'
 
 export function useMultiYearHeatmap() {
   // Loading states
@@ -54,8 +55,9 @@ export function useMultiYearHeatmap() {
 
     // Process each year's data
     availableYears.value.forEach(year => {
+      // Closed trades, booked on the exit date
       const yearTrades = allTrades.value.filter(trade =>
-        new Date(trade.entryDate).getFullYear() === year
+        !isOpenTrade(trade) && Number(pnlDate(trade).slice(0, 4)) === year
       )
 
       if (yearTrades.length === 0) return
@@ -95,7 +97,7 @@ export function useMultiYearHeatmap() {
 
           // Find trades for this day
           const dayTrades = yearTrades.filter(trade =>
-            new Date(trade.entryDate).toDateString() === dateString
+            new Date(pnlDate(trade)).toDateString() === dateString
           )
 
           const dayPnL = dayTrades.reduce((sum, trade) => sum + (trade.pnlAmount || 0), 0)

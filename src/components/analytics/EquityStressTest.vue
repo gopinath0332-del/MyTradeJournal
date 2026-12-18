@@ -263,10 +263,10 @@ const formatAxisCurrency = (val: number) => {
   if (abs >= 10000000) formatted = `${(abs / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`
   else if (abs >= 100000) formatted = `${(abs / 100000).toFixed(1).replace(/\.0$/, '')}L`
   else if (abs >= 1000) formatted = `${(abs / 1000).toFixed(1).replace(/\.0$/, '')}k`
-  else formatted = abs.toLocaleString('en-US')
+  else formatted = abs.toLocaleString('en-IN')
 
   const sym = currencySymbol.value || '₹'
-  return val < 0 ? `${sym}-${formatted}` : `${sym}${formatted}`
+  return val < 0 ? `-${sym}${formatted}` : `${sym}${formatted}`
 }
 
 const yScaleConfig = computed(() => {

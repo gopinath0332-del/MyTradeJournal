@@ -107,6 +107,7 @@ import { computed, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useUIStore } from '@/stores'
 import type { Trade } from '@/types'
+import { pnlDate } from '@/utils/tradeCalc'
 
 const props = defineProps<{
   trades: Trade[]
@@ -133,7 +134,7 @@ const monthlyDataMap = computed(() => {
   const map = new Map<string, { pnl: number; trades: number; weightedPctSum: number; totalCapital: number }>()
 
   props.trades.forEach((trade) => {
-    const date = new Date(trade.entryDate)
+    const date = new Date(pnlDate(trade))
     const year = date.getFullYear()
     const month = date.getMonth()
     const key = `${year}-${month}`
@@ -184,7 +185,7 @@ const yearRows = computed<YearRow[]>(() => {
   // Collect all unique years
   const yearsSet = new Set<number>()
   props.trades.forEach((t) => {
-    yearsSet.add(new Date(t.entryDate).getFullYear())
+    yearsSet.add(new Date(pnlDate(t)).getFullYear())
   })
 
   const years = Array.from(yearsSet).sort((a, b) => a - b)

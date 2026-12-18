@@ -80,7 +80,7 @@
                     <div class="symbol-info">
                       <div class="symbol-header">
                         <strong>{{ trade.symbol }}</strong>
-                        <span v-if="trade.isClosure" class="closure-badge">CLOSURE</span>
+                        <span v-if="trade.isClosure" class="closure-badge">{{ trade.isPartial ? 'PARTIAL EXIT' : 'CLOSURE' }}</span>
                       </div>
                       <span class="trade-date">{{ trade.entryDate }}</span>
                     </div>
@@ -92,7 +92,7 @@
                   </td>
                   <td>{{ trade.lots }}</td>
                   <td>{{ currencySymbol }}{{ trade.entryPrice }}</td>
-                  <td>{{ trade.exitPrice ? currencySymbol + trade.exitPrice : '-' }}</td>
+                  <td>{{ (trade.exitPrice || trade.partialSellPrice) ? currencySymbol + (trade.exitPrice || trade.partialSellPrice) : '-' }}</td>
                   <td>{{ formatCurrency(trade.capitalUsed, currencySymbol) }}</td>
                   <td>
                     <div class="row-actions">
@@ -129,15 +129,17 @@ import { useProfiles } from '@/composables/useProfiles'
 import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '../../utils/logger'
-import { v4 as uuidv4 } from 'uuid'
 import { loadMTFData, getLeverageBySymbol } from '@/utils/mtfLeverageData'
 import { formatToISODate } from '@/utils/dateUtils'
 import { STRATEGIES } from '@/constants/strategies'
+import { calcPnL, isOpenTrade } from '@/utils/tradeCalc'
 
 const isOpen = ref(false)
 const isSaving = ref(false)
 const parsedTrades = ref([])
 const openPositions = ref([])
+const existingTrades = ref([])
+const skippedDuplicates = ref(0)
 const defaultStrategy = ref(STRATEGIES[0])
 const defaultFundingType = ref('CASH')
 const { currencySymbol, activeProfile, updateProfile } = useProfiles()
@@ -166,8 +168,8 @@ const open = async() => {
 
 const fetchOpenPositions = async() => {
   try {
-    const trades = await tradeService.getFilteredTrades({ status: 'OPEN' })
-    openPositions.value = trades || []
+    existingTrades.value = await tradeService.getAllTrades()
+    openPositions.value = existingTrades.value.filter(isOpenTrade)
   } catch (err) {
     logger.error('Failed to fetch open positions', 'OrderImport', err)
   }
@@ -207,20 +209,23 @@ const normalizeDate = (dateStr) => {
   return formatted || dateStr
 }
 
-const calculateTradePnL = (trade) => {
-  if (!trade.exitPrice) return { amount: 0, percentage: 0 }
-
-  const multiplier = trade.type === 'SELL' ? -1 : 1
-  const grossPnL = (trade.exitPrice - trade.entryPrice) * trade.lots * (trade.lotMultiplier || 1) * multiplier
-  const interestPaid = parseFloat((trade.interestPaid || 0).toString())
-  const pnlAmount = grossPnL - interestPaid
-  const pnlPercentage = trade.capitalUsed > 0 ? (pnlAmount / trade.capitalUsed) * 100 : 0
-
-  return {
-    amount: parseFloat(pnlAmount.toFixed(2)),
-    percentage: parseFloat(pnlPercentage.toFixed(2))
+// Same P&L rule as the trade form; days held only once the trade is closed
+const applyPnL = (trade) => {
+  const pnl = calcPnL(trade)
+  trade.pnlAmount = pnl.amount
+  trade.pnlPercentage = pnl.percentage
+  if (trade.status === 'CLOSED') {
+    trade.daysHeld = calculateHoldingDays(trade.entryDate, trade.exitDate)
   }
 }
+
+// A re-imported CSV must not add the same trade twice
+const isDuplicateTrade = (trade) => existingTrades.value.some(t =>
+  t.symbol === trade.symbol &&
+  t.entryDate === trade.entryDate &&
+  Number(t.lots) === trade.lots &&
+  Math.abs(Number(t.entryPrice) - trade.entryPrice) < 0.01
+)
 
 const calculateHoldingDays = (entryDate, exitDate) => {
   if (!entryDate || !exitDate) return 0
@@ -296,10 +301,10 @@ const consolidateOrders = (orders) => {
     if (totalBuyQty > 0 && totalSellQty === 0) {
       trades.push(createTradeObj(symbol, 'BUY', totalBuyQty, avgBuyPrice, null, buys[0].time))
     } else if (totalSellQty > 0 && totalBuyQty === 0) {
-      const openMatch = openPositions.value.find(p => p.symbol === symbol && p.status === 'OPEN')
+      const openMatch = openPositions.value.find(p => p.symbol === symbol)
 
       if (openMatch) {
-        trades.push(createClosureObj(openMatch, avgSellPrice, sells[0].time))
+        trades.push(createClosureObj(openMatch, avgSellPrice, totalSellQty, sells[0].time))
       }
       // If no openMatch is found, we don't add a standalone SELL trade
     } else if (totalBuyQty === totalSellQty) {
@@ -309,23 +314,30 @@ const consolidateOrders = (orders) => {
         trades.push(createTradeObj(symbol, 'BUY', totalBuyQty, avgBuyPrice, null, buys[0].time))
       }
       if (totalSellQty > 0) {
-        const openMatch = openPositions.value.find(p => p.symbol === symbol && p.status === 'OPEN')
+        const openMatch = openPositions.value.find(p => p.symbol === symbol)
         if (openMatch) {
-          trades.push(createClosureObj(openMatch, avgSellPrice, sells[0].time))
+          trades.push(createClosureObj(openMatch, avgSellPrice, totalSellQty, sells[0].time))
         }
         // If no openMatch, ignore standalone SELL trades in complex scenarios
       }
     }
   })
 
-  parsedTrades.value = trades
+  const fresh = trades.filter(t => t && (t.isClosure || !isDuplicateTrade(t)))
+  skippedDuplicates.value = trades.length - fresh.length
+  if (skippedDuplicates.value) {
+    showToast('info', 'Duplicates Skipped', `${skippedDuplicates.value} trade(s) already exist and were left out.`)
+  }
+  parsedTrades.value = fresh
 }
 
+// Sets MTF fields, then P&L, so interest is always counted
 const calculateMTFDetails = (trade) => {
   if (trade.fundingType !== 'MTF') {
     delete trade.mtfLeverage
     delete trade.investedAmount
     delete trade.interestPaid
+    applyPnL(trade)
     return
   }
 
@@ -343,13 +355,14 @@ const calculateMTFDetails = (trade) => {
       trade.interestPaid = parseFloat(interestPaid.toFixed(2))
     }
   }
+  applyPnL(trade)
 }
 
 const createTradeObj = (symbol, type, lots, entryPrice, exitPrice, entryTime, exitTime) => {
   const capitalUsed = parseFloat((entryPrice * lots).toFixed(2))
   const fundingType = defaultFundingType.value
   const trade = {
-    tradeId: uuidv4(),
+    tradeId: crypto.randomUUID(),
     symbol,
     type,
     lots,
@@ -369,33 +382,40 @@ const createTradeObj = (symbol, type, lots, entryPrice, exitPrice, entryTime, ex
 
   calculateMTFDetails(trade)
 
-  if (trade.status === 'CLOSED') {
-    const pnl = calculateTradePnL(trade)
-    trade.pnlAmount = pnl.amount
-    trade.pnlPercentage = pnl.percentage
-    trade.daysHeld = calculateHoldingDays(trade.entryDate, trade.exitDate)
-  }
-
   return trade
 }
 
-const createClosureObj = (existingTrade, exitPrice, exitTime) => {
+// Applies a sell to an open trade: a partial exit if fewer lots are sold than are open, else a full close
+const createClosureObj = (existingTrade, exitPrice, sellQty, exitTime) => {
   const exitDate = normalizeDate(exitTime || new Date().toISOString())
+  const price = parseFloat(exitPrice.toFixed(4))
+  const partialExits = existingTrade.partialExits || []
+  const openLots = Number(existingTrade.lots) - partialExits.reduce((sum, e) => sum + (Number(e.lots) || 0), 0)
+
+  if (sellQty < openLots) {
+    if (partialExits.some(e => e.date === exitDate && Number(e.lots) === sellQty && Math.abs(Number(e.price) - price) < 0.01)) {
+      return null // already imported
+    }
+    const trade = {
+      ...existingTrade,
+      partialExits: [...partialExits, { date: exitDate, price, lots: sellQty }],
+      isClosure: true,
+      isPartial: true,
+      partialSellPrice: price,
+      notes: `${existingTrade.notes || ''}\n[Imported partial exit of ${sellQty} from Zerodha]`
+    }
+    applyPnL(trade)
+    return trade
+  }
 
   const trade = {
     ...existingTrade,
-    exitPrice: parseFloat(exitPrice.toFixed(4)),
+    exitPrice: price,
     exitDate,
     status: 'CLOSED',
     isClosure: true,
     notes: `${existingTrade.notes || ''}\n[Imported exit from Zerodha]`
   }
-
-
-  const pnl = calculateTradePnL(trade)
-  trade.pnlAmount = pnl.amount
-  trade.pnlPercentage = pnl.percentage
-  trade.daysHeld = calculateHoldingDays(trade.entryDate, trade.exitDate)
 
   calculateMTFDetails(trade)
 
@@ -435,13 +455,18 @@ const saveAllTrades = async() => {
   let savedCount = 0
 
   try {
-    for (const trade of parsedTrades.value) {
-      if (trade.isClosure && trade.id) {
-        await tradeService.updateTrade(trade.id, trade)
+    while (parsedTrades.value.length) {
+      const trade = parsedTrades.value[0]
+      // UI-only fields stay out of Firestore
+      const { id, isNew: _isNew, isClosure, isPartial: _isPartial, partialSellPrice: _price, ...data } = trade
+      if (isClosure && id) {
+        await tradeService.updateTrade(id, data)
       } else {
-        await tradeService.addTrade(trade)
+        await tradeService.addTrade(data)
         await decrementTradeCounter()
       }
+      // Remove each saved row at once, so pressing Save again after a failure can't add it twice
+      parsedTrades.value.shift()
       savedCount++
     }
 
@@ -450,7 +475,7 @@ const saveAllTrades = async() => {
     close()
   } catch (error) {
     logger.error('Error in bulk save', 'OrderImport', error)
-    showToast('error', 'Import Failed', 'An error occurred while saving trades. Some trades may have been saved.')
+    showToast('error', 'Import Failed', `Saved ${savedCount} trades. The ${parsedTrades.value.length} unsaved trade(s) are still listed; press Save to retry.`)
   } finally {
     isSaving.value = false
   }

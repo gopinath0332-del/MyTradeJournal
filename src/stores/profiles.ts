@@ -34,21 +34,39 @@ export const useProfilesStore = defineStore('profiles', () => {
   })
 
   // Actions
-  async function loadProfiles() {
+  let loadPromise: Promise<void> | null = null
+  let loaded = false
+
+  // Many components call this on mount: load once per sign-in unless forced
+  function loadProfiles(force = false): Promise<void> {
+    if (loadPromise) return loadPromise
+    if (loaded && !force) return Promise.resolve()
+    loadPromise = fetchProfiles().finally(() => { loadPromise = null })
+    return loadPromise
+  }
+
+  async function fetchProfiles() {
     loading.value = true
     error.value = null
 
     try {
       profiles.value = await profileService.getAllProfiles()
 
-      // Load active profile ID
-      activeProfileId.value = profileService.getActiveProfileId()
-
       // Initialize default profile if none exists
       if (profiles.value.length === 0) {
         const defaultProfile = await profileService.initializeDefaultProfile()
         profiles.value = [defaultProfile]
-        activeProfileId.value = defaultProfile.id || null
+      }
+
+      // The stored id may be stale (deleted elsewhere, or from an older shared key): fall back to the first profile
+      const storedId = profileService.getActiveProfileId()
+      const validId = profiles.value.some(p => p.id === storedId) ? storedId : profiles.value[0]?.id || null
+      activeProfileId.value = validId
+      loaded = true
+      if (validId) profileService.setActiveProfile(validId) // also moves it off the old shared key
+      if (validId && validId !== storedId) {
+        // Views may already have loaded trades for the stale id
+        window.dispatchEvent(new CustomEvent('profile-changed', { detail: { profileId: validId } }))
       }
 
       logger.info(`Loaded ${profiles.value.length} profiles`, 'profilesStore')
@@ -58,6 +76,14 @@ export const useProfilesStore = defineStore('profiles', () => {
     } finally {
       loading.value = false
     }
+  }
+
+  // Called when the signed-in user changes
+  function reset() {
+    profiles.value = []
+    activeProfileId.value = null
+    error.value = null
+    loaded = false
   }
 
   async function createProfile(profileData: Omit<Profile, 'id' | 'createdAt' | 'updatedAt'>) {
@@ -87,7 +113,7 @@ export const useProfilesStore = defineStore('profiles', () => {
       await profileService.updateProfile(id, updates)
 
       // Reload profiles to get latest data
-      await loadProfiles()
+      await loadProfiles(true)
 
       logger.info(`Profile updated: ${id}`, 'profilesStore')
     } catch (err) {
@@ -203,6 +229,7 @@ export const useProfilesStore = defineStore('profiles', () => {
     deleteProfile,
     switchProfile,
     duplicateProfile,
-    getProfileById
+    getProfileById,
+    reset
   }
 })

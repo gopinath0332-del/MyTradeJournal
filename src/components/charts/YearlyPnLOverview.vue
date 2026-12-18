@@ -268,6 +268,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Trade } from '@/types'
+import { pnlDate } from '@/utils/tradeCalc'
 import { tradeService } from '@/firebase/tradeService'
 import { useProfiles } from '@/composables/useProfiles'
 import { logger } from '@/utils/logger'
@@ -367,8 +368,8 @@ const yearSummaries = computed<YearSummary[]>(() => {
   >()
 
   for (const trade of trades) {
-    if (!trade.entryDate) continue
-    const date = new Date(trade.entryDate)
+    if (!pnlDate(trade)) continue
+    const date = new Date(pnlDate(trade))
     if (Number.isNaN(date.getTime())) continue
 
     const year = date.getFullYear()

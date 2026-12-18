@@ -50,8 +50,6 @@ interface Trade {
 const props = defineProps<{
   trades: Trade[]
   activeTab: string
-  isLiveDataLoading?: boolean
-  lastUpdated?: string | null
 }>()
 
 const totalCount = computed(() => props.trades.length)

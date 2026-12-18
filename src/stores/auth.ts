@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { authService } from '@/firebase/authService'
+import { useProfilesStore } from './profiles'
 import { logger } from '@/utils/logger'
 import type { User } from 'firebase/auth'
 
@@ -25,6 +26,10 @@ export const useAuthStore = defineStore('auth', () => {
     if (unsubscribe) return // Already initialized
 
     unsubscribe = authService.onAuthStateChanged((user) => {
+      // A different account must not see the previous one's profiles
+      if (currentUser.value?.uid !== user?.uid) {
+        useProfilesStore().reset()
+      }
       currentUser.value = user
       isAuthReady.value = true
       authLoading.value = false

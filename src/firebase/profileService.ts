@@ -17,6 +17,8 @@ import type { Profile } from '@/types/profile'
 
 const COLLECTION_NAME = 'profiles'
 const ACTIVE_PROFILE_KEY = 'activeProfileId'
+// Stored per user, so another account on the same browser never inherits it
+const activeProfileKey = (): string => `${ACTIVE_PROFILE_KEY}:${authService.getCurrentUserId() ?? ''}`
 
 export const profileService = {
   // Create a new profile
@@ -147,41 +149,10 @@ export const profileService = {
     }
   },
 
-  // Get active profiles only
-  async getActiveProfiles(): Promise<Profile[]> {
-    try {
-      // Get current user ID
-      const userId = authService.getCurrentUserId()
-      if (!userId) {
-        throw new Error('User must be authenticated to access profiles')
-      }
-
-      // Query with userId filter for security
-      const q = query(
-        collection(db, COLLECTION_NAME),
-        where('userId', '==', userId),
-        where('isActive', '==', true),
-        orderBy('name', 'asc')
-      )
-      const querySnapshot = await getDocs(q)
-
-      return querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Profile[]
-    } catch (error) {
-      logger.warn('Filtered query failed, falling back to client-side filtering', 'profileService', error)
-
-      // Fallback: get all and filter client-side
-      const allProfiles = await this.getAllProfiles()
-      return allProfiles.filter(p => p.isActive)
-    }
-  },
-
   // Set active profile in localStorage
   setActiveProfile(profileId: string): void {
     try {
-      localStorage.setItem(ACTIVE_PROFILE_KEY, profileId)
+      localStorage.setItem(activeProfileKey(), profileId)
       logger.info(`Active profile set to: ${profileId}`, 'profileService')
     } catch (error) {
       logger.error('Error setting active profile', 'profileService', error)
@@ -192,7 +163,8 @@ export const profileService = {
   // Get active profile ID from localStorage
   getActiveProfileId(): string | null {
     try {
-      return localStorage.getItem(ACTIVE_PROFILE_KEY)
+      // Falls back to the old shared key once; the profiles store checks the id belongs to this user
+      return localStorage.getItem(activeProfileKey()) ?? localStorage.getItem(ACTIVE_PROFILE_KEY)
     } catch (error) {
       logger.error('Error getting active profile', 'profileService', error)
       return null
@@ -202,21 +174,12 @@ export const profileService = {
   // Clear active profile
   clearActiveProfile(): void {
     try {
-      localStorage.removeItem(ACTIVE_PROFILE_KEY)
+      localStorage.removeItem(activeProfileKey())
       logger.info('Active profile cleared', 'profileService')
     } catch (error) {
       logger.error('Error clearing active profile', 'profileService', error)
       throw error
     }
-  },
-
-  // Get active profile with full data
-  async getActiveProfile(): Promise<Profile | null> {
-    const activeId = this.getActiveProfileId()
-    if (!activeId) {
-      return null
-    }
-    return this.getProfileById(activeId)
   },
 
   // Create default profile if none exists
@@ -232,8 +195,7 @@ export const profileService = {
           isActive: true,
           settings: {
             showInDashboard: true,
-            includeInGlobalStats: true,
-            fetchLiveData: false
+            includeInGlobalStats: true
           }
         })
 

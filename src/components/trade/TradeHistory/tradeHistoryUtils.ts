@@ -38,25 +38,6 @@ export const formatCurrency = (amount: number | null | undefined, symbol = '₹'
 }
 
 /**
- * Calculate P&L for a trade
- */
-interface TradeForPnL {
-  entryPrice?: number
-  exitPrice?: number
-  lots?: number
-  type?: string
-}
-
-export const calculatePnL = (trade: TradeForPnL): number => {
-  if (trade.entryPrice && trade.exitPrice && trade.lots) {
-    const priceDiff = trade.exitPrice - trade.entryPrice
-    const multiplier = trade.type === 'SELL' ? -1 : 1
-    return priceDiff * trade.lots * multiplier
-  }
-  return 0
-}
-
-/**
  * Calendar days from the entry date to the exit date, or to today when there is none (0 on the entry day)
  */
 export const daysSince = (dateStr: string, endStr?: string | null): number => {

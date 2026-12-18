@@ -80,12 +80,12 @@
 
 <script setup>
 import { ref, inject, watch, onMounted } from 'vue'
-import { v4 as uuidv4 } from 'uuid'
 import { useRouter, useRoute } from 'vue-router'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '../../utils/logger'
 import { useProfiles } from '@/composables/useProfiles'
 import { STRATEGIES } from '@/constants/strategies'
+import { calcPnL, localToday } from '@/utils/tradeCalc'
 
 // Import sub-components
 import TradeBasicInfo from './forms/TradeBasicInfo.vue'
@@ -154,13 +154,13 @@ const lastCalculatedPnl = ref(0)
 
 // Trade data
 const trade = ref({
-  tradeId: uuidv4(),
+  tradeId: crypto.randomUUID(),
   symbol: '',
   contract: '',
   type: '',
   entryPrice: null,
   exitPrice: null,
-  entryDate: new Date().toISOString().slice(0, 10), // Set today as default
+  entryDate: localToday(), // Set today as default
   exitDate: '',
   lots: 2,
   lotMultiplier: 1,
@@ -200,47 +200,9 @@ const calculatePnL = () => {
   }
 
   if (trade.value.entryPrice && trade.value.lots && trade.value.capitalUsed) {
-    const entryPrice = parseFloat(trade.value.entryPrice.toString())
-    const capitalUsed = parseFloat(trade.value.capitalUsed.toString())
-    const lots = parseFloat(trade.value.lots.toString())
-    const lotMultiplier = parseFloat((trade.value.lotMultiplier || 1).toString())
-
-    if (!isNaN(entryPrice) && !isNaN(lots) && !isNaN(capitalUsed)) {
-      let totalPnL = 0
-      let remainingLots = lots
-      const multiplier = trade.value.type === 'SELL' ? -1 : 1
-
-      // Calculate P&L from partial exits
-      if (trade.value.partialExits && trade.value.partialExits.length > 0) {
-        trade.value.partialExits.forEach((exit) => {
-          const exitPrice = parseFloat((exit.price || '').toString())
-          const exitLots = parseFloat((exit.lots || '').toString())
-
-          if (!isNaN(exitPrice) && !isNaN(exitLots)) {
-            const partialPnL = (exitPrice - entryPrice) * exitLots * multiplier * lotMultiplier
-            totalPnL += partialPnL
-            remainingLots -= exitLots
-          }
-        })
-      }
-
-      // Calculate P&L for remaining lots
-      if (remainingLots > 0) {
-        const exitPriceString = trade.value.exitPrice ? trade.value.exitPrice.toString() : ''
-        const exitPrice = exitPriceString ? parseFloat(exitPriceString) : entryPrice
-        const remainingPnL = (exitPrice - entryPrice) * remainingLots * multiplier * lotMultiplier
-        totalPnL += remainingPnL
-      }
-
-      const fundingCharge = parseFloat((trade.value.fundingCharge || 0).toString())
-      const tradingCharge = parseFloat((trade.value.tradingCharge || 0).toString())
-      // MTF interest only applies to MTF trades (older edits may leave a stale value)
-      const interestPaid = trade.value.fundingType === 'MTF' ? parseFloat((trade.value.interestPaid || 0).toString()) : 0
-
-      pnl.value.amount = totalPnL + fundingCharge - tradingCharge - interestPaid
-      lastCalculatedPnl.value = pnl.value.amount
-      updateReturnFromPnL()
-    }
+    pnl.value.amount = calcPnL(trade.value).amount
+    lastCalculatedPnl.value = pnl.value.amount
+    updateReturnFromPnL()
   } else if (!editingTrade.value?.pnlAmount) {
     pnl.value.amount = 0
     pnl.value.percentage = 0
@@ -403,10 +365,10 @@ const handleCancel = () => {
 
 // Form reset
 const resetForm = () => {
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localToday()
 
   trade.value = {
-    tradeId: uuidv4(),
+    tradeId: crypto.randomUUID(),
     symbol: '',
     contract: '',
     type: '',

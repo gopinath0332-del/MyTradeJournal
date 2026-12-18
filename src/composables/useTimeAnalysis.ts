@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import type { Trade } from '@/types'
+import { pnlDate } from '@/utils/tradeCalc'
 
 export function useTimeAnalysis(trades: any) {
   // Day of week performance (all days including weekends)
@@ -47,7 +48,7 @@ export function useTimeAnalysis(trades: any) {
     })
 
     trades.value.forEach((trade: Trade) => {
-      const month = new Date(trade.entryDate).getMonth()
+      const month = new Date(pnlDate(trade)).getMonth()
       if (months[month]) {
         months[month].pnl += (trade.pnlAmount || 0)
         months[month].tradeCount += 1

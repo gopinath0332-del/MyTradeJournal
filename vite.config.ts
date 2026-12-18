@@ -39,9 +39,7 @@ export default defineConfig(({ command: _command, mode }) => {
             // Vendor chunk for third-party libraries
             vendor: ['vue', 'vue-router'],
             // Firebase chunk
-            firebase: ['firebase/app', 'firebase/firestore'],
-            // Utils chunk for utilities
-            utils: ['uuid']
+            firebase: ['firebase/app', 'firebase/firestore']
           },
           // Use content hash for better caching
           chunkFileNames: 'assets/[name]-[hash].js',
@@ -71,7 +69,7 @@ export default defineConfig(({ command: _command, mode }) => {
     },
     // Optimization options
     optimizeDeps: {
-      include: ['vue', 'vue-router', 'firebase/app', 'firebase/firestore', 'uuid'],
+      include: ['vue', 'vue-router', 'firebase/app', 'firebase/firestore'],
       // Force optimize these dependencies
       force: false
     },

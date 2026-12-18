@@ -31,3 +31,6 @@ jobs:
 
       - name: Lint (0 errors required)
         run: npm run lint:check
+
+      - name: Unit tests
+        run: npm test

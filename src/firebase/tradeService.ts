@@ -13,28 +13,34 @@ import {
 import { db } from './config'
 import { logger } from '@/utils/logger'
 import { cacheService } from '@/utils/cache'
+import { formatToISODate } from '@/utils/dateUtils'
+import { pnlDate } from '@/utils/tradeCalc'
 import { profileService } from './profileService'
 import { authService } from './authService'
 import type { Trade, TradeFilters } from '@/types'
 
 const COLLECTION_NAME = 'trades'
 
-// Listen for profile changes and invalidate caches
+// Profile switch or a different signed-in user: drop cached trades (cache keys carry no user id)
+const resetCaches = (): void => {
+  cacheService.clear()
+  tradeService._allTradesRequest = null
+  tradeService._defaultProfileId = null
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('profile-changed', () => {
     logger.info('Profile changed, invalidating trade caches', 'tradeService')
-    // Clear cache service
-    cacheService.clear()
-    // Clear default profile ID cache
-    if (tradeService._defaultProfileId) {
-      tradeService._defaultProfileId = null
-    }
+    resetCaches()
   })
+  authService.onAuthStateChanged(() => resetCaches())
 }
 
 export const tradeService = {
   // Helper to get default profile ID (cached)
   _defaultProfileId: null as string | null,
+  // In-flight/cached read of all trades, shared by every view (cleared on any write, profile or user change)
+  _allTradesRequest: null as Promise<Trade[]> | null,
 
   async _getDefaultProfileId(): Promise<string | null> {
     if (this._defaultProfileId) {
@@ -50,8 +56,9 @@ export const tradeService = {
         return defaultProfile.id
       }
 
-      // If no default profile found, return the first profile
-      return profiles[0]?.id || null
+      // If no default profile found, use (and remember) the first profile
+      this._defaultProfileId = profiles[0]?.id || null
+      return this._defaultProfileId
     } catch (error) {
       logger.warn('Could not get default profile ID', 'tradeService', error)
       return null
@@ -61,22 +68,6 @@ export const tradeService = {
   // Helper to get current profile ID
   _getCurrentProfileId(): string | null {
     return profileService.getActiveProfileId()
-  },
-
-  // Helper to add userId filter to query conditions (REQUIRED for security)
-  _addUserIdFilter(conditions: ReturnType<typeof where>[]): void {
-    const userId = authService.getCurrentUserId()
-    if (userId) {
-      conditions.push(where('userId', '==', userId))
-    }
-  },
-
-  // Helper to add profile filter to query conditions
-  _addProfileFilter(conditions: ReturnType<typeof where>[]): void {
-    const profileId = this._getCurrentProfileId()
-    if (profileId) {
-      conditions.push(where('profileId', '==', profileId))
-    }
   },
 
   // Helper to filter trades by profile on client side
@@ -220,8 +211,17 @@ export const tradeService = {
     }
   },
 
-  // Get all trades with fallback
-  async getAllTrades() {
+  // All trades of the active profile. Cached: many views call this on mount.
+  // Returns a fresh array each time so callers may sort it in place.
+  async getAllTrades(): Promise<Trade[]> {
+    if (!this._allTradesRequest) {
+      this._allTradesRequest = this._fetchAllTrades()
+      this._allTradesRequest.catch(() => { this._allTradesRequest = null })
+    }
+    return [...await this._allTradesRequest]
+  },
+
+  async _fetchAllTrades(): Promise<Trade[]> {
     try {
       logger.info('Attempting to get all trades with ordering', 'tradeService')
 
@@ -270,94 +270,19 @@ export const tradeService = {
     }
   },
 
-  // Get trades for a specific year with fallback
-  async getTradesByYear(year: number) {
-    try {
-      // Get current user ID
-      const userId = authService.getCurrentUserId()
-      if (!userId) {
-        throw new Error('User must be authenticated to access trades')
-      }
-
-      // Try complex query first
-      const startDate = `${year}-01-01`
-      const endDate = `${year + 1}-01-01`
-
-      const q = query(
-        collection(db, COLLECTION_NAME),
-        where('userId', '==', userId),
-        where('entryDate', '>=', startDate),
-        where('entryDate', '<', endDate),
-        orderBy('entryDate', 'desc')
-      )
-      const querySnapshot = await getDocs(q)
-      const allTrades = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Trade[]
-
-      // Filter by active profile
-      return await this._filterByProfile(allTrades)
-    } catch (error: any) {
-      logger.warn(`Complex query for year ${year} failed, falling back to client-side filtering`, 'tradeService', error)
-
-      // Fallback: get all trades and filter on client side
-      try {
-        const allTrades = await this.getAllTradesSimple()
-        return allTrades.filter(trade => {
-          const tradeYear = new Date(trade.entryDate).getFullYear()
-          return tradeYear === year
-        }).sort((a, b) => new Date(b.entryDate).getTime() - new Date(a.entryDate).getTime())
-      } catch (fallbackError: any) {
-        logger.error(`Error getting trades for year ${year}`, 'tradeService', fallbackError)
-        throw new Error(`Failed to retrieve trades for ${year}: ${fallbackError.message || fallbackError}`)
-      }
-    }
+  // Trades whose P&L falls in the given year (exit date, else entry date), newest first
+  async getTradesByYear(year: number): Promise<Trade[]> {
+    const trades = await this.getAllTrades()
+    return trades
+      .filter(trade => Number(pnlDate(trade).slice(0, 4)) === year)
+      .sort((a, b) => b.entryDate.localeCompare(a.entryDate))
   },
 
-  // Get available years with fallback
-  async getAvailableYears() {
-    try {
-      // Get current user ID
-      const userId = authService.getCurrentUserId()
-      if (!userId) {
-        throw new Error('User must be authenticated to access trades')
-      }
-
-      // Try complex query first
-      const q = query(
-        collection(db, COLLECTION_NAME),
-        where('userId', '==', userId),
-        orderBy('entryDate', 'desc')
-      )
-      const querySnapshot = await getDocs(q)
-      const allTrades = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Trade[]
-
-      // Filter by active profile
-      const filteredTrades = await this._filterByProfile(allTrades)
-
-      const years = [...new Set(filteredTrades.map(trade =>
-        new Date(trade.entryDate).getFullYear()
-      ))]
-      return years.sort((a, b) => b - a)
-    } catch (error: any) {
-      logger.warn('Complex query for available years failed, falling back to simple query', 'tradeService', error)
-
-      // Fallback: get all trades and extract years on client side
-      try {
-        const allTrades = await this.getAllTradesSimple()
-        const years = [...new Set(allTrades.map(trade =>
-          new Date(trade.entryDate).getFullYear()
-        ))]
-        return years.sort((a, b) => b - a)
-      } catch (fallbackError: any) {
-        logger.error('Error getting available years', 'tradeService', fallbackError)
-        throw new Error(`Failed to retrieve available years: ${fallbackError.message || fallbackError}`)
-      }
-    }
+  // Years that have P&L, newest first
+  async getAvailableYears(): Promise<number[]> {
+    const trades = await this.getAllTrades()
+    const years = new Set(trades.map(trade => Number(pnlDate(trade).slice(0, 4))).filter(Boolean))
+    return [...years].sort((a, b) => b - a)
   },
 
   // Get trades with filters applied on server-side
@@ -410,7 +335,8 @@ export const tradeService = {
           const daysBack = 7
           startDate = new Date()
           startDate.setDate(startDate.getDate() - daysBack)
-          conditions.push(where('entryDate', '>=', startDate.toISOString()))
+          // entryDate is YYYY-MM-DD: a full timestamp would sort after that day and drop it
+          conditions.push(where('entryDate', '>=', formatToISODate(startDate.toISOString())))
         }
       }
 
@@ -480,61 +406,16 @@ export const tradeService = {
     }
   },
 
-  // Get unique symbols without loading all trade data
-  async getUniqueSymbols() {
-    const profileId = this._getCurrentProfileId()
-    const cacheKey = `unique-symbols:${profileId || 'all'}`
-
-    // Try to get from cache first
-    const cached = cacheService.get(cacheKey)
-    if (cached) {
-      return cached
-    }
-
-    try {
-      // Get current user ID
-      const userId = authService.getCurrentUserId()
-      if (!userId) {
-        throw new Error('User must be authenticated to access trades')
-      }
-
-      // Query with userId filter for security
-      const q = query(
-        collection(db, COLLECTION_NAME),
-        where('userId', '==', userId)
-      )
-      const querySnapshot = await getDocs(q)
-      const allTrades = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Trade[]
-
-      // Filter by active profile
-      const filteredTrades = await this._filterByProfile(allTrades)
-
-      const symbols = [...new Set(filteredTrades.map(trade => trade.symbol))]
-      const sortedSymbols = symbols.sort()
-
-      // Cache for 30 minutes (symbols don't change frequently)
-      cacheService.set(cacheKey, sortedSymbols, 30 * 60 * 1000)
-
-      return sortedSymbols
-    } catch (error) {
-      logger.error('Error getting unique symbols', 'tradeService', error)
-      throw error
-    }
+  // Unique symbols of the active profile
+  async getUniqueSymbols(): Promise<string[]> {
+    const trades = await this.getAllTrades()
+    return [...new Set(trades.map(trade => trade.symbol))].sort()
   },
 
   // Cache management methods
   _invalidateTradesCaches() {
-    // Clear all trade-related caches when data changes
-    const keys = ['all-trades', 'unique-symbols', 'available-years']
-    keys.forEach(key => {
-      cacheService.delete(key)
-    })
-
-    // Also clear any filter-based caches
-    cacheService.clear() // For now, clear all - could be more selective
+    this._allTradesRequest = null
+    cacheService.clear()
   },
 
   // Get cache statistics for debugging

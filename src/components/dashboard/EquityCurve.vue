@@ -481,10 +481,10 @@ const formatXDate = (dateStr) => {
   const parts = String(dateStr).split('T')[0].split('-')
   if (parts.length === 3) {
     const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10))
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
   }
   const d = new Date(dateStr)
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
 }
 
 // X-axis labels distributed cleanly across the width
@@ -540,10 +540,10 @@ const formatAxisCurrency = (val) => {
   } else if (abs >= 1000) {
     formatted = `${(abs / 1000).toFixed(1).replace(/\.0$/, '')}k`
   } else {
-    formatted = abs.toLocaleString('en-US')
+    formatted = abs.toLocaleString('en-IN')
   }
 
-  return val < 0 ? `${currencySymbol.value}-${formatted}` : `${currencySymbol.value}${formatted}`
+  return val < 0 ? `-${currencySymbol.value}${formatted}` : `${currencySymbol.value}${formatted}`
 }
 
 const formatTooltipDate = (dateStr) => {
@@ -551,9 +551,9 @@ const formatTooltipDate = (dateStr) => {
   const parts = String(dateStr).split('T')[0].split('-')
   if (parts.length === 3) {
     const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10))
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
   }
-  return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  return new Date(dateStr).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
 // Interactive scrubbing over chart

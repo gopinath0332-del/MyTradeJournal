@@ -476,12 +476,17 @@ watch(
   }
 )
 
+// Log trade (/trade) is always a new, blank trade. A trade left half-edited (user navigated
+// away from /trade/edit/:id without saving or cancelling) must not reappear here.
+const startNewTrade = () => {
+  if (editingTrade) editingTrade.value = null
+  resetForm()
+}
+
 watch(
   () => route.name,
   (newRouteName) => {
-    if (newRouteName === 'LogTrade' && !editingTrade.value) {
-      resetForm()
-    }
+    if (newRouteName === 'LogTrade') startNewTrade()
   }
 )
 
@@ -506,7 +511,7 @@ onMounted(async() => {
       )
       showToast('error', 'Error', 'Failed to load trade for editing.')
     }
-  } else if (editingTrade.value) {
+  } else if (route.name !== 'LogTrade' && editingTrade.value) {
     // Handle editing via injection (legacy)
     trade.value = { ...editingTrade.value }
     pnl.value.amount = editingTrade.value.pnlAmount || 0
@@ -514,7 +519,7 @@ onMounted(async() => {
     calculatePnL()
   } else {
     // For new trades, ensure we have today's date
-    resetForm()
+    startNewTrade()
     openImportFromQuery()
   }
 })

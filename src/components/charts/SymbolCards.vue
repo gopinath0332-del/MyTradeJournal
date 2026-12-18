@@ -101,7 +101,7 @@ const getPerformanceClass = (value) => {
 .symbol-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1rem;
   transition: all 0.3s ease;
 }
@@ -165,7 +165,7 @@ const getPerformanceClass = (value) => {
 }
 
 .metric-value.negative {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .metric-value.neutral {

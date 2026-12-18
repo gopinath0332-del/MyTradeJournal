@@ -139,12 +139,12 @@ onUnmounted(() => {
 
 .scroll-container::-webkit-scrollbar-track {
   background: var(--bg-f1f1f1);
-  border-radius: 4px;
+  border-radius: var(--radius-card);
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
   background: var(--bg-c1c1c1);
-  border-radius: 4px;
+  border-radius: var(--radius-card);
 }
 
 .scroll-container::-webkit-scrollbar-thumb:hover {

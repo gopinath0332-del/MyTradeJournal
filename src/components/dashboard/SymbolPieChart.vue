@@ -4,7 +4,7 @@
       <div class="chart-title-section">
         <h3>P&L Breakdown by Symbol</h3>
         <div class="chart-info">
-          <span class="total-symbols">{{ symbolData.length }} symbols</span>
+          <span class="total-symbols">{{ symbolData.length }} symbol{{ symbolData.length === 1 ? '' : 's' }}</span>
         </div>
       </div>
       <div class="chart-controls">
@@ -83,7 +83,7 @@
               'neutral': totalPnL === 0
             }"
           >
-            {{ totalPnL >= 0 ? '+' : '' }}{{ currencySymbol }}{{ formatCurrency(Math.abs(totalPnL)) }}
+            {{ totalPnL > 0 ? '+' : totalPnL < 0 ? '−' : '' }}{{ currencySymbol }}{{ formatCurrency(Math.abs(totalPnL)) }}
           </div>
         </div>
       </div>
@@ -114,7 +114,7 @@
                     'neutral': item.pnl === 0
                   }"
                 >
-                  {{ item.pnl >= 0 ? '+' : '' }}{{ currencySymbol }}{{ formatCurrency(Math.abs(item.pnl)) }}
+                  {{ item.pnl > 0 ? '+' : item.pnl < 0 ? '−' : '' }}{{ currencySymbol }}{{ formatCurrency(Math.abs(item.pnl)) }}
                 </span>
                 <span class="legend-percentage">({{ item.percentage.toFixed(1) }}%)</span>
               </div>
@@ -378,10 +378,9 @@ const formatCurrency = (amount) => {
 <style scoped>
 .symbol-pie-chart {
   background: var(--bg-ffffff);
-  border-radius: 6px;
-  padding: 1.5rem;
-  border: 1px solid var(--bd-e5e7eb);
-  margin: 2rem 0;
+  border-radius: var(--radius-card);
+  padding: 20px;
+  border: 1px solid var(--color-border);
 }
 
 .chart-header {
@@ -447,7 +446,7 @@ const formatCurrency = (amount) => {
 .month-selector select {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 0.375rem 0.75rem;
   font-size: 0.875rem;
   color: var(--fg-374151);
@@ -467,7 +466,8 @@ const formatCurrency = (amount) => {
 }
 
 .total-symbols {
-  background: var(--bg-f3f4f6);
+  background: var(--color-surface-muted);
+  white-space: nowrap;
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   font-weight: 500;
@@ -502,18 +502,18 @@ const formatCurrency = (amount) => {
 }
 
 .retry-button {
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-weight: 500;
   transition: background 0.2s;
 }
 
 .retry-button:hover {
-  background: #2563eb;
+  background: var(--color-accent);
 }
 
 .chart-container {
@@ -586,11 +586,11 @@ const formatCurrency = (amount) => {
 }
 
 .center-amount.profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .center-amount.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .center-amount.neutral {
@@ -648,7 +648,7 @@ const formatCurrency = (amount) => {
 }
 
 .legend-trades {
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-size: 0.75rem;
   background: var(--bg-f3f4f6);
   padding: 0.125rem 0.5rem;
@@ -673,11 +673,11 @@ const formatCurrency = (amount) => {
 }
 
 .legend-pnl.profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .legend-pnl.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .legend-pnl.neutral {

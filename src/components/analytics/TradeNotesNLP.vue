@@ -518,7 +518,7 @@ onMounted(() => {
 
 .metric-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
   display: flex;
@@ -566,7 +566,7 @@ onMounted(() => {
 /* Insights Section */
 .insights-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -585,7 +585,7 @@ onMounted(() => {
 
 .insight-card {
   padding: 1.25rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 2px solid var(--bd-e5e7eb);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -663,7 +663,7 @@ onMounted(() => {
 /* Discipline Section */
 .discipline-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -683,7 +683,7 @@ onMounted(() => {
 .discipline-card {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .discipline-header {
@@ -704,11 +704,11 @@ onMounted(() => {
 }
 
 .discipline-score.excellent {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .discipline-score.good {
-  color: #3b82f6;
+  color: var(--color-accent-text);
 }
 
 .discipline-score.fair {
@@ -716,7 +716,7 @@ onMounted(() => {
 }
 
 .discipline-score.poor {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .discipline-bar {
@@ -737,7 +737,7 @@ onMounted(() => {
 }
 
 .discipline-fill.good {
-  background: #3b82f6;
+  background: var(--color-accent);
 }
 
 .discipline-fill.fair {
@@ -795,7 +795,7 @@ onMounted(() => {
 /* Emotions Section */
 .emotions-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -816,7 +816,7 @@ onMounted(() => {
   padding: 1.25rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   transition: transform 0.2s ease;
 }
 
@@ -876,7 +876,7 @@ onMounted(() => {
 /* Keywords Section */
 .keywords-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -969,7 +969,7 @@ onMounted(() => {
 /* Sentiment Trend Section */
 .sentiment-trend-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -1001,16 +1001,16 @@ onMounted(() => {
 
 .correlation-score {
   font-weight: 700;
-  color: #3b82f6;
+  color: var(--color-accent-text);
 }
 
 /* Utility classes */
 .positive {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .negative {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .neutral {

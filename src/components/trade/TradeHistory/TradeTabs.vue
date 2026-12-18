@@ -1,19 +1,23 @@
 <template>
   <div class="tabs-container">
-    <div class="tabs">
+    <div class="tabs" role="tablist" aria-label="Trade status">
       <button
+        role="tab"
         class="tab-button"
         :class="{ active: activeTab === 'open' }"
+        :aria-selected="activeTab === 'open'"
         @click="$emit('update:activeTab', 'open')"
       >
-        Open Trades ({{ openCount }})
+        Open <span class="count num">{{ openCount }}</span>
       </button>
       <button
+        role="tab"
         class="tab-button"
         :class="{ active: activeTab === 'closed' }"
+        :aria-selected="activeTab === 'closed'"
         @click="$emit('update:activeTab', 'closed')"
       >
-        Closed Trades ({{ closedCount }})
+        Closed <span class="count num">{{ closedCount }}</span>
       </button>
     </div>
   </div>
@@ -32,51 +36,48 @@ defineEmits<{
 </script>
 
 <style scoped>
-.tabs-container {
-  margin-bottom: 1.5rem;
-}
-
 .tabs {
   display: flex;
-  background-color: var(--bg-f8fafc);
-  border-radius: 6px;
-  padding: 4px;
-  gap: 4px;
+  gap: 24px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .tab-button {
-  flex: 1;
-  padding: 12px 16px;
-  border: none;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
-  color: var(--fg-6b7280);
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 14px;
-  transition: all 0.2s ease;
-  position: relative;
+  color: var(--color-text-muted);
+  font: 500 14px var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .tab-button:hover {
-  color: var(--fg-374151);
-  background-color: var(--bg-e5e7eb);
+  background: transparent;
+  color: var(--color-text);
+  border-color: transparent;
+  border-bottom-color: var(--color-border-strong);
 }
 
 .tab-button.active {
-  background-color: #3b82f6;
-  color: white;
-  box-shadow: 0 0 0 1px var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom-color: var(--color-focus);
 }
 
-@media (min-width: 768px) {
-  .tabs-container {
-    margin-bottom: 2rem;
-  }
+.count {
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--color-surface-strong);
+  font-size: 12px;
+}
 
-  .tab-button {
-    padding: 14px 20px;
-    font-size: 15px;
-  }
+.tab-button.active .count {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
 }
 </style>

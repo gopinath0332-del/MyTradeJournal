@@ -32,11 +32,16 @@
           v-for="trade in trades"
           :key="trade.id"
           class="trade-card"
-          :class="{ 'profit': trade.pnlAmount > 0, 'loss': trade.pnlAmount < 0 }"
         >
           <div class="trade-card-header">
-            <div class="trade-symbol">{{ trade.symbol }}</div>
-            <div class="trade-date">{{ formatDate(trade.entryDate) }}</div>
+            <div class="trade-symbol">
+              {{ trade.symbol }}
+              <span v-if="trade.fundingType === 'MTF'" class="chip-mtf">MTF</span>
+            </div>
+            <div v-if="activeTab !== 'open'" class="num card-pnl" :class="pnlClass(trade.pnlAmount)">
+              <span aria-hidden="true">{{ pnlArrow(trade.pnlAmount) }}</span> {{ formatSignedINR(trade.pnlAmount) }}
+            </div>
+            <div v-else class="trade-date num">{{ formatDate(trade.entryDate) }}</div>
           </div>
 
           <div class="trade-card-body">
@@ -65,9 +70,9 @@
               <span class="trade-label">Return %:</span>
               <span
                 class="trade-value"
-                :class="{ 'profit': (trade.pnlPercentage || 0) > 0, 'loss': (trade.pnlPercentage || 0) < 0 }"
+                :class="pnlClass(trade.pnlPercentage)"
               >
-                {{ (trade.pnlPercentage || 0).toFixed(2) }}%
+                {{ (trade.pnlPercentage || 0) > 0 ? '+' : '' }}{{ (trade.pnlPercentage || 0).toFixed(2) }}%
               </span>
             </div>
             <div v-if="activeTab === 'open'" class="trade-row">
@@ -119,6 +124,7 @@ import LoadingSpinner from '../../ui/LoadingSpinner.vue'
 import EmptyState from '../../ui/EmptyState.vue'
 import { computed } from 'vue'
 import { formatDate, formatCurrency, daysSince, weightPct } from './tradeHistoryUtils'
+import { formatSignedINR, pnlClass, pnlArrow } from '@/utils/money'
 import { useProfiles } from '@/composables/useProfiles'
 
 const { currencySymbol } = useProfiles()
@@ -137,6 +143,7 @@ interface Trade {
   pnlPercentage?: number
   capitalUsed: number
   remarks?: string
+  fundingType?: string
 }
 
 const props = defineProps<{
@@ -184,7 +191,7 @@ const handleSortChange = (event: any) => {
   margin-bottom: 1rem;
   padding: 12px;
   background-color: var(--bg-f8fafc);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 
 .mobile-sort-controls label {
@@ -196,17 +203,17 @@ const handleSortChange = (event: any) => {
   flex: 1;
   padding: 8px 12px;
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background-color: var(--bg-ffffff);
   font-size: 14px;
 }
 
 .sort-direction-btn {
   padding: 8px 12px;
-  background-color: #3b82f6;
+  background-color: var(--color-accent);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
@@ -214,7 +221,7 @@ const handleSortChange = (event: any) => {
 }
 
 .sort-direction-btn:hover {
-  background-color: #2563eb;
+  background-color: var(--color-accent);
 }
 
 .trade-cards {
@@ -226,7 +233,7 @@ const handleSortChange = (event: any) => {
 .trade-card {
   background-color: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 16px;
   transition: all 0.2s ease;
 }
@@ -235,14 +242,14 @@ const handleSortChange = (event: any) => {
   box-shadow: 0 0 0 1px var(--color-border);
 }
 
-.trade-card.profit {
-  border-left: 4px solid #10b981;
-  background-color: rgba(34, 197, 94, 0.02);
+.trade-symbol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.trade-card.loss {
-  border-left: 4px solid #ef4444;
-  background-color: rgba(239, 68, 68, 0.02);
+.card-pnl {
+  font-weight: 600;
 }
 
 .trade-card-header {
@@ -292,19 +299,19 @@ const handleSortChange = (event: any) => {
 }
 
 .trade-value.type-buy {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .trade-value.type-sell {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .pnl-value.profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .pnl-value.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .trade-card-actions {
@@ -319,7 +326,7 @@ const handleSortChange = (event: any) => {
   padding: 10px 12px;
   font-size: 14px;
   font-weight: 500;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -335,12 +342,12 @@ const handleSortChange = (event: any) => {
 }
 
 .view-btn.has-remarks {
-  background-color: #3b82f6;
+  background-color: var(--color-accent);
   color: #fff;
 }
 
 .view-btn.has-remarks:hover {
-  background-color: #2563eb;
+  background-color: var(--color-accent);
 }
 
 .edit-btn {

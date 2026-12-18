@@ -1,85 +1,100 @@
 <template>
   <div class="login-page">
-    <div class="login-container">
-      <!-- Logo/Header -->
-      <div class="login-header">
-        <h1>Trading Journal</h1>
-        <p class="tagline">Track, Analyze, and Improve Your Trading</p>
+    <section class="pitch" aria-labelledby="pitch-title">
+      <div class="brand">
+        <svg
+          class="brand-mark"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        ><path d="M3 17l6-6 4 4 8-8" /><path d="M14 7h7v7" /></svg>
+        <span>TradeJournal</span>
       </div>
+      <h1 id="pitch-title">
+        See what actually makes you money.
+      </h1>
+      <ul class="points">
+        <li v-for="point in points" :key="point">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          ><path d="M20 6L9 17l-5-5" /></svg>
+          {{ point }}
+        </li>
+      </ul>
+    </section>
 
-      <!-- Error Message -->
-      <div v-if="error" class="error-message">
+    <section class="login-card" aria-labelledby="signin-title">
+      <h2 id="signin-title">
+        Sign in
+      </h2>
+      <p class="subtitle">
+        Your journal is private to your account.
+      </p>
+
+      <button
+        class="google-btn"
+        :disabled="loading"
+        @click="handleGoogleSignIn"
+      >
+        <span v-if="loading" class="loading-spinner" aria-hidden="true" />
+        <svg
+          v-if="!loading"
+          class="google-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            fill="#4285F4"
+            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+          />
+        </svg>
+        <span>{{ loading ? 'Signing in…' : 'Continue with Google' }}</span>
+      </button>
+
+      <div v-if="error" class="error-message" role="alert">
         <p>{{ error }}</p>
-        <button class="close-error" @click="clearError">×</button>
+        <button class="close-error" aria-label="Dismiss" @click="clearError">
+          ×
+        </button>
       </div>
 
-      <!-- Login Card -->
-      <div class="login-card">
-        <div class="card-content">
-          <h2>Welcome Back!</h2>
-          <p class="subtitle">Sign in to access your trading journal</p>
-
-          <!-- Google Sign-In Button -->
-          <button
-            class="google-btn"
-            :disabled="loading"
-            @click="handleGoogleSignIn"
-          >
-            <span v-if="loading" class="loading-spinner" />
-            <template v-else>
-              <svg class="google-icon" viewBox="0 0 24 24">
-                <path
-                  fill="#4285F4"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                />
-              </svg>
-              <span>Sign in with Google</span>
-            </template>
-          </button>
-
-          <!-- Features List -->
-          <div class="features">
-            <h3>Why use our Trading Journal?</h3>
-            <ul>
-              <li>
-                Track all your trades in one place
-              </li>
-              <li>
-                Analyze performance with detailed statistics
-              </li>
-              <li>
-                Learn from your wins and losses
-              </li>
-              <li>
-                Secure and private - your data stays yours
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Footer -->
-      <div class="login-footer">
-        <p>By signing in, you agree to our Terms of Service and Privacy Policy</p>
-      </div>
-    </div>
+      <p class="fine-print">
+        We only read your name and email. Only you can see your trades.
+      </p>
+    </section>
   </div>
 </template>
 
 <script setup>
 import { useAuth } from '@/composables/useAuth'
+import { logger } from '@/utils/logger'
+
+const points = [
+  'Import Zerodha orders in one step, MTF interest included',
+  'P&L by day, strategy and symbol, in rupees and lakhs',
+  'Separate profiles for live, paper and strategy tests'
+]
 
 const { loading, error, signInWithGoogle, clearError } = useAuth()
 
@@ -89,7 +104,7 @@ const handleGoogleSignIn = async() => {
     // Router will handle redirect via AuthGuard
   } catch (err) {
     // Error is already set in the composable
-    console.error('Sign-in failed:', err)
+    logger.error('Sign-in failed', 'LoginPage', err)
   }
 }
 </script>
@@ -97,203 +112,165 @@ const handleGoogleSignIn = async() => {
 <style scoped>
 .login-page {
   min-height: 100vh;
+  box-sizing: border-box;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  background: var(--color-bg);
-  padding: 2rem;
-}
-
-.login-container {
-  max-width: 480px;
-  width: 100%;
-}
-
-.login-header {
-  text-align: center;
-  margin-bottom: 2rem;
+  gap: 48px;
+  padding: 48px 20px;
+  background: radial-gradient(1200px 600px at 70% -10%, color-mix(in srgb, var(--color-accent) 14%, var(--color-bg)) 0%, var(--color-bg) 60%);
   color: var(--color-text);
 }
 
-.login-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+@media (max-width: 480px) {
+  .login-page { padding: 32px 16px; gap: 32px; }
+  .login-card { padding: 20px; }
 }
 
-.tagline {
-  font-size: 1.125rem;
-  opacity: 0.95;
+.pitch {
+  flex: 1 1 340px;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.error-message {
-  background: var(--bg-fee2e2);
-  border: 1px solid var(--bd-fca5a5);
-  border-radius: 6px;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+.brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  position: relative;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 19px;
 }
 
-.error-icon {
-  font-size: 1.5rem;
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  color: var(--color-info);
 }
 
-.error-message p {
-  flex: 1;
-  color: var(--fg-991b1b);
+.pitch h1 {
   margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.close-error {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--fg-991b1b);
-  cursor: pointer;
+.points {
+  margin: 0;
   padding: 0;
-  width: 24px;
-  height: 24px;
+  list-style: none;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  transition: background 0.3s;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--color-text-muted);
 }
 
-.close-error:hover {
-  background: var(--bg-000000-a5);
+.points li {
+  display: flex;
+  gap: 10px;
+}
+
+.points svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--color-profit);
 }
 
 .login-card {
-  background: var(--bg-ffffff);
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px var(--color-border);
-  overflow: hidden;
+  flex: 0 1 380px;
+  box-sizing: border-box;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.card-content {
-  padding: 3rem 2rem;
+.login-card h2 {
+  margin: 0;
+  font-size: 20px;
 }
 
-.card-content h2 {
-  font-size: 1.875rem;
-  color: var(--fg-1e293b);
-  margin-bottom: 0.5rem;
-  text-align: center;
+.subtitle,
+.fine-print {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
 }
 
-.subtitle {
-  color: #64748b;
-  text-align: center;
-  margin-bottom: 2rem;
+.fine-print {
+  font-size: 12px;
 }
 
 .google-btn {
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1.5rem;
-  background: var(--bg-ffffff);
-  border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
-  font-size: 1rem;
+  gap: 10px;
+  min-height: 48px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-strong);
+  background: #fff;
+  color: #0f172a;
   font-weight: 600;
-  color: var(--fg-1f2937);
-  cursor: pointer;
-  transition: all 0.3s;
+  font-size: 15px;
 }
 
 .google-btn:hover:not(:disabled) {
-  background: var(--bg-f9fafb);
-  border-color: var(--bd-d1d5db);
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
-.google-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .google-icon {
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
 }
 
 .loading-spinner {
-  width: 20px;
-  height: 20px;
-  border: 3px solid var(--bd-e5e7eb);
-  border-top-color: #2563eb;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #cbd5e1;
+  border-top-color: #0f172a;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
-.features {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--bd-e5e7eb);
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--color-loss-soft);
+  border: 1px solid color-mix(in srgb, var(--color-loss) 45%, transparent);
+  color: var(--color-loss-text);
+  font-size: 13px;
 }
 
-.features h3 {
-  font-size: 1.125rem;
-  color: var(--fg-1e293b);
-  margin-bottom: 1rem;
-}
-
-.features ul {
-  list-style: none;
-  padding: 0;
+.error-message p {
+  flex: 1;
   margin: 0;
 }
 
-.features li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  color: var(--fg-475569);
-}
-
-.feature-icon {
-  font-size: 1.5rem;
-}
-
-.login-footer {
-  text-align: center;
-  margin-top: 2rem;
-  color: var(--color-text-muted);
-}
-
-.login-footer p {
-  font-size: 0.875rem;
-}
-
-@media (max-width: 640px) {
-  .login-page {
-    padding: 1rem;
-  }
-
-  .login-header h1 {
-    font-size: 2rem;
-  }
-
-  .card-content {
-    padding: 2rem 1.5rem;
-  }
-
-  .features {
-    margin-top: 2rem;
-  }
+.close-error {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
 }
 </style>

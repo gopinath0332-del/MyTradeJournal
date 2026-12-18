@@ -519,7 +519,7 @@ const generatePathD = (path: number[]) => {
   padding: 1.25rem;
   background: var(--bg-f9fafb);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -541,7 +541,7 @@ const generatePathD = (path: number[]) => {
 
 .metric-detail {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
 }
 
 .metric-card.positive {
@@ -555,7 +555,7 @@ const generatePathD = (path: number[]) => {
 .chart-section {
   background: var(--bg-f9fafb);
   padding: 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -658,7 +658,7 @@ const generatePathD = (path: number[]) => {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 
@@ -669,7 +669,7 @@ const generatePathD = (path: number[]) => {
 }
 
 .legend-line.p5 { background: #dc2626; }
-.legend-line.p50 { background: #2563eb; }
+.legend-line.p50 { background: var(--color-accent); }
 .legend-line.p95 { background: #059669; }
 
 @media (max-width: 768px) {

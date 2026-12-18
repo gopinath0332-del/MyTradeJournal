@@ -1,7 +1,65 @@
 <template>
   <div v-if="trade" class="modal" @click.self="$emit('close')">
-    <div class="modal-content">
-      <h3>Trade Details</h3>
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="details-title"
+    >
+      <div class="details-head">
+        <h3 id="details-title">
+          {{ trade.symbol }}
+        </h3>
+        <span class="chip-cash">{{ trade.type }}</span>
+        <span v-if="trade.fundingType === 'MTF'" class="chip-mtf">MTF</span>
+        <button
+          type="button"
+          class="close-x"
+          aria-label="Close"
+          @click="$emit('close')"
+        >
+          ×
+        </button>
+      </div>
+
+      <section v-if="trade.exitDate || trade.exitPrice" class="pnl-hero" aria-label="Profit and loss">
+        <div class="pnl-net">
+          <span class="pnl-label">Net P&amp;L</span>
+          <span class="num pnl-value" :class="pnlClass(trade.pnlAmount)">
+            {{ pnlArrow(trade.pnlAmount) }} {{ formatSignedINR(trade.pnlAmount) }}
+          </span>
+          <span class="num" :class="pnlClass(trade.pnlPercentage)">
+            {{ trade.pnlPercentage > 0 ? '+' : '' }}{{ (trade.pnlPercentage || 0).toFixed(2) }}% on {{ formatINR(trade.capitalUsed) }}
+          </span>
+        </div>
+        <dl class="pnl-breakdown">
+          <div>
+            <dt>Price move</dt>
+            <dd class="num">
+              {{ formatSignedINR(grossPnl) }}
+            </dd>
+          </div>
+          <div v-if="trade.fundingType === 'MTF'">
+            <dt>MTF interest</dt>
+            <dd class="num">
+              {{ formatSignedINR(-(trade.interestPaid || 0)) }}
+            </dd>
+          </div>
+          <div v-if="trade.fundingCharge">
+            <dt>Funding</dt>
+            <dd class="num">
+              {{ formatSignedINR(trade.fundingCharge) }}
+            </dd>
+          </div>
+          <div>
+            <dt>Charges</dt>
+            <dd class="num">
+              {{ formatSignedINR(-(trade.tradingCharge || 0)) }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       <div class="trade-details">
         <div class="detail-row">
           <span class="label">Symbol:</span>
@@ -75,39 +133,16 @@
           <span class="label">Capital Used:</span>
           <span class="value">{{ formatVal(trade.capitalUsed) }}</span>
         </div>
-        <div class="detail-row">
-          <span class="label">P&L:</span>
-          <span
-            class="value"
-            :class="{ 'profit': trade.pnlAmount > 0, 'loss': trade.pnlAmount < 0 }"
-          >
-            {{ formatVal(trade.pnlAmount) }}
-          </span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Return %:</span>
-          <span
-            class="value"
-            :class="{ 'profit': trade.pnlPercentage > 0, 'loss': trade.pnlPercentage < 0 }"
-          >
-            {{ (trade.pnlPercentage || 0).toFixed(2) }}%
-          </span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Funding:</span>
-          <span
-            class="value"
-            :class="{ 'profit': (trade.fundingCharge || 0) > 0, 'loss': (trade.fundingCharge || 0) < 0 }"
-          >
-            {{ formatVal(trade.fundingCharge) }}
-          </span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Trading Fees:</span>
-          <span class="value loss">
-            {{ formatVal(trade.tradingCharge) }}
-          </span>
-        </div>
+        <template v-if="!(trade.exitDate || trade.exitPrice)">
+          <div class="detail-row">
+            <span class="label">Funding:</span>
+            <span class="value">{{ formatVal(trade.fundingCharge) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Trading Fees:</span>
+            <span class="value">{{ formatVal(trade.tradingCharge) }}</span>
+          </div>
+        </template>
         <div class="detail-row">
           <span class="label">Days Held:</span>
           <span class="value">{{ trade.daysHeld }}</span>
@@ -182,10 +217,11 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { formatDate, formatCurrency } from './tradeHistoryUtils'
 import { getFailureModeById } from '@/types/failureMode'
 import { useProfiles } from '@/composables/useProfiles'
+import { formatINR, formatSignedINR, pnlArrow, pnlClass } from '@/utils/money'
 
 const { currencySymbol } = useProfiles()
 const formatVal = (val: number | null | undefined) => formatCurrency(val, currencySymbol.value)
@@ -239,6 +275,14 @@ const emit = defineEmits<{
   close: []
 }>()
 
+// Net P&L minus funding plus charges and MTF interest: what the price move alone made
+const grossPnl = computed(() => {
+  const t = props.trade
+  if (!t) return 0
+  const interest = t.fundingType === 'MTF' ? (t.interestPaid || 0) : 0
+  return Math.round(((t.pnlAmount || 0) - (t.fundingCharge || 0) + (t.tradingCharge || 0) + interest) * 100) / 100
+})
+
 const onKeydown = (e: KeyboardEvent): void => {
   if (e.key === 'Escape' && props.trade) emit('close')
 }
@@ -260,6 +304,69 @@ const getFailureModeColor = (modeId: string): string => {
 </script>
 
 <style scoped>
+.details-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.details-head h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.close-x {
+  margin-left: auto;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  color: var(--color-text-muted);
+}
+
+.pnl-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.pnl-net {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pnl-label,
+.pnl-breakdown dt {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.pnl-value {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.pnl-breakdown {
+  flex: 1 1 200px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.pnl-breakdown dd {
+  margin: 2px 0 0;
+}
+
 .modal {
   position: fixed;
   top: 0;
@@ -276,7 +383,7 @@ const getFailureModeColor = (modeId: string): string => {
 .modal-content {
   background: var(--bg-ffffff);
   padding: 30px;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   max-width: 600px;
   width: 90%;
   max-height: 90vh;
@@ -299,7 +406,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .label {
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 
@@ -308,19 +415,19 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .value.profit {
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .value.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .value.type-buy {
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .value.type-sell {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .detail-notes {
@@ -426,7 +533,7 @@ const getFailureModeColor = (modeId: string): string => {
   margin-top: 12px;
   padding: 12px;
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border-left: 4px solid #ef4444;
 }
 
@@ -466,7 +573,7 @@ const getFailureModeColor = (modeId: string): string => {
   padding: 10px;
   background-color: var(--bg-e2e8f0);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-weight: 500;
 }
@@ -483,7 +590,7 @@ const getFailureModeColor = (modeId: string): string => {
     width: 95%;
     margin: 10px;
     max-height: 85vh;
-    border-radius: 6px;
+    border-radius: var(--radius-card);
   }
 
   .modal-content h3 {
@@ -505,7 +612,7 @@ const getFailureModeColor = (modeId: string): string => {
 
   .detail-row .label {
     font-size: 0.85rem;
-    color: #64748b;
+    color: var(--color-text-muted);
     font-weight: 500;
     flex-shrink: 0;
     min-width: 85px;
@@ -541,15 +648,15 @@ const getFailureModeColor = (modeId: string): string => {
     padding: 12px;
     font-size: 0.9rem;
     font-weight: 600;
-    border-radius: 6px;
-    background-color: #3b82f6;
+    border-radius: var(--radius-control);
+    background-color: var(--color-accent);
     color: white;
     touch-action: manipulation;
     min-height: 44px;
   }
 
   .close-btn:hover {
-    background-color: #2563eb;
+    background-color: var(--color-accent);
   }
 }
 
@@ -559,7 +666,7 @@ const getFailureModeColor = (modeId: string): string => {
   padding: 16px;
   background: var(--bg-fff7ed);
   border: 2px solid #f59e0b;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .section-header {
@@ -576,7 +683,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .value.highlight-blue {
-  color: #2563eb;
+  color: var(--color-accent-text);
   font-weight: 700;
 }
 
@@ -586,7 +693,7 @@ const getFailureModeColor = (modeId: string): string => {
 }
 
 .value.highlight-red {
-  color: #dc2626;
+  color: var(--color-loss-text);
   font-weight: 700;
 }
 

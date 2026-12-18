@@ -28,76 +28,53 @@
       />
     </div>
 
-    <!-- Stats cards when data is available -->
+    <!-- Stats when data is available -->
     <template v-else-if="!isLoading && !error && stats.tradingDays > 0">
-      <div class="stat-card net-pnl" :class="{ 'net-pnl-positive': stats.netPnL > 0, 'net-pnl-negative': stats.netPnL < 0, 'net-pnl-neutral': stats.netPnL === 0 }">
-        <div class="stat-title">Net P&L</div>
-        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.netPnL > 0, 'dashboard-text-negative': stats.netPnL < 0 }">{{ formatCurrency(stats.netPnL, currencySymbol) }}</div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">Net P&amp;L</span>
+          <span class="kpi-value num" :class="pnlClass(stats.netPnL)">
+            <span aria-hidden="true">{{ pnlArrow(stats.netPnL) }}</span> {{ signed(stats.netPnL) }}
+          </span>
+          <span class="kpi-note">{{ stats.tradingDays }} trading days</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Win rate</span>
+          <span class="kpi-value num">{{ stats.winRate }}%</span>
+          <div class="win-bar" role="img" :aria-label="`${stats.winDays} green days, ${stats.lossDays} red days`">
+            <i :style="{ width: `${Math.min(100, Math.max(0, Number(stats.winRate) || 0))}%` }" />
+          </div>
+          <span class="kpi-note">{{ stats.winDays }} green · {{ stats.lossDays }} red days</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Average day</span>
+          <span class="kpi-value num" :class="pnlClass(stats.avgDailyPnL)">{{ signed(stats.avgDailyPnL) }}</span>
+          <span class="kpi-note">
+            Avg green <span class="num pnl-pos">{{ signed(stats.avgProfitDay) }}</span> · red <span class="num pnl-neg">{{ signed(-Math.abs(stats.avgLossDay)) }}</span>
+          </span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Best / worst day</span>
+          <span class="kpi-value kpi-value--pair num">
+            <span class="pnl-pos">{{ signed(stats.maxProfitDay) }}</span>
+            <span class="pnl-neg">{{ signed(-Math.abs(stats.maxLossDay)) }}</span>
+          </span>
+          <span class="kpi-note">Streaks: {{ stats.maxWinStreak }} green · {{ stats.maxLossStreak }} red days</span>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-title">Total Trading Days</div>
-        <div class="stat-value">{{ stats.tradingDays }}</div>
-      </div>
-      <div class="stat-card profit">
-        <div class="stat-title">Winning Days</div>
-        <div class="stat-value">{{ stats.winDays }}</div>
-      </div>
-      <div class="stat-card loss">
-        <div class="stat-title">Loss Days</div>
-        <div class="stat-value">{{ stats.lossDays }}</div>
-      </div>
-      <div class="stat-card streak-win">
-        <div class="stat-title">Max Win Streak</div>
-        <div class="stat-value">{{ stats.maxWinStreak }} days</div>
-      </div>
-      <div class="stat-card streak-loss">
-        <div class="stat-title">Max Loss Streak</div>
-        <div class="stat-value">{{ stats.maxLossStreak }} days</div>
-      </div>
-      <div class="stat-card win-rate">
-        <div class="stat-title">Win Rate</div>
-        <div class="stat-value">{{ stats.winRate }}%</div>
-      </div>
-      <div class="stat-card max-profit">
-        <div class="stat-title">Max Profit in a Day</div>
-        <div class="stat-value">{{ formatCurrency(stats.maxProfitDay, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card max-loss">
-        <div class="stat-title">Max Loss in a Day</div>
-        <div class="stat-value">{{ formatCurrency(stats.maxLossDay, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card avg-profit">
-        <div class="stat-title">Avg Profit per Day</div>
-        <div class="stat-value">{{ formatCurrency(stats.avgProfitDay, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card avg-loss">
-        <div class="stat-title">Avg Loss per Day</div>
-        <div class="stat-value">{{ formatCurrency(stats.avgLossDay, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card total-profit">
-        <div class="stat-title">Total Profit</div>
-        <div class="stat-value">{{ formatCurrency(stats.totalProfit, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card total-loss">
-        <div class="stat-title">Total Loss</div>
-        <div class="stat-value">{{ formatCurrency(stats.totalLoss, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card avg-daily-pnl">
-        <div class="stat-title">Avg Daily P&L</div>
-        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.avgDailyPnL > 0, 'dashboard-text-negative': stats.avgDailyPnL < 0 }">{{ formatCurrency(stats.avgDailyPnL, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card total-funding">
-        <div class="stat-title">Total Funding</div>
-        <div class="stat-value" :class="{ 'dashboard-text-positive': stats.totalFunding > 0, 'dashboard-text-negative': stats.totalFunding < 0 }">{{ formatCurrency(stats.totalFunding, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card total-interest">
-        <div class="stat-title">Total Interest Paid</div>
-        <div class="stat-value dashboard-text-negative">{{ formatCurrency(stats.totalInterestPaid, currencySymbol) }}</div>
-      </div>
-      <div class="stat-card total-fees">
-        <div class="stat-title">Total Trading Fees</div>
-        <div class="stat-value dashboard-text-negative">{{ formatCurrency(stats.totalTradingFees, currencySymbol) }}</div>
-      </div>
+
+      <section class="more-card" aria-labelledby="more-figures">
+        <h3 id="more-figures">More figures</h3>
+        <dl class="more-grid">
+          <div><dt>Total profit</dt><dd class="num pnl-pos">{{ signed(stats.totalProfit) }}</dd></div>
+          <div><dt>Total loss</dt><dd class="num pnl-neg">{{ signed(-Math.abs(stats.totalLoss)) }}</dd></div>
+          <div><dt>Funding received</dt><dd class="num" :class="pnlClass(stats.totalFunding)">{{ signed(stats.totalFunding) }}</dd></div>
+          <div><dt>MTF interest paid</dt><dd class="num" :class="pnlClass(-Math.abs(stats.totalInterestPaid))">{{ signed(-Math.abs(stats.totalInterestPaid)) }}</dd></div>
+          <div><dt>Trading charges</dt><dd class="num" :class="pnlClass(-Math.abs(stats.totalTradingFees))">{{ signed(-Math.abs(stats.totalTradingFees)) }}</dd></div>
+          <div><dt>Longest green streak</dt><dd class="num">{{ stats.maxWinStreak }} days</dd></div>
+          <div><dt>Longest red streak</dt><dd class="num">{{ stats.maxLossStreak }} days</dd></div>
+        </dl>
+      </section>
     </template>
   </div>
 </template>
@@ -106,10 +83,9 @@
 import '../../styles/dashboard.css'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import EmptyState from '../ui/EmptyState.vue'
-import { useProfiles } from '@/composables/useProfiles'
-import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
+import { formatSignedINR, pnlClass, pnlArrow } from '@/utils/money'
 
-const { currencySymbol } = useProfiles()
+const signed = (v) => formatSignedINR(v)
 
 const _props = defineProps({
   stats: {
@@ -152,158 +128,99 @@ const _props = defineProps({
 
 <style scoped>
 .stats-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: 16px;
-  max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 1rem;
-}
-
-@media (min-width: 480px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-}
-
-@media (min-width: 768px) {
-  .stats-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 20px;
-    padding: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .stats-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.stat-card {
-  background-color: var(--bg-ffffff);
-  border: 1px solid var(--border-color);
-  border-radius: var(--dashboard-radius-md);
-  padding: 16px;
-  text-align: center;
-  transition: transform var(--dashboard-transition-normal);
-  min-height: 80px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 16px;
 }
 
-@media (min-width: 768px) {
-  .stat-card {
-    padding: 20px;
-    min-height: 100px;
-  }
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
 }
 
-.stat-card:hover {
+.kpi-card,
+.more-card {
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  min-width: 0;
 }
 
-.stat-title {
-  color: var(--text-muted);
-  font-size: 0.8em;
-  margin-bottom: 6px;
-  line-height: 1.2;
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-@media (min-width: 768px) {
-  .stat-title {
-    font-size: 0.9em;
-    margin-bottom: 8px;
-  }
+.kpi-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
 }
 
-.stat-value {
-  font-size: 1.4em;
+.kpi-value {
+  font-size: 26px;
   font-weight: 600;
-  color: var(--text-color);
-  line-height: 1.1;
+  line-height: 1.15;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
-/* scoped .stat-value outranks the global dashboard-text-* classes */
-.stat-value.dashboard-text-positive {
-  color: var(--color-profit-text);
+.kpi-value.pnl-pos { color: var(--color-profit-text); }
+.kpi-value.pnl-neg { color: var(--color-loss-text); }
+
+.kpi-value--pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 20px;
 }
 
-.stat-value.dashboard-text-negative {
-  color: var(--color-loss-text);
+.kpi-note {
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
-@media (min-width: 768px) {
-  .stat-value {
-    font-size: 1.8em;
-  }
+.win-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-loss) 45%, var(--color-surface));
+  overflow: hidden;
 }
 
-/* Card type variants */
-.stat-card.profit {
+.win-bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-profit);
 }
 
-.stat-card.loss {
+.more-card h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.stat-card.streak-win {
+.more-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px 20px;
 }
 
-.stat-card.streak-loss {
+.more-grid dt {
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
-.stat-card.win-rate {
+.more-grid dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.stat-card.max-profit {
-}
-
-.stat-card.max-loss {
-}
-
-.stat-card.avg-profit {
-}
-
-.stat-card.avg-loss {
-}
-
-.stat-card.total-profit {
-}
-
-.stat-card.total-loss {
-}
-
-.stat-card.net-pnl {
-}
-
-.stat-card.net-pnl.net-pnl-positive {
-}
-
-.stat-card.net-pnl.net-pnl-negative {
-}
-
-.stat-card.net-pnl.net-pnl-neutral {
-}
-
-.stat-card.avg-daily-pnl {
-}
-
-.stat-card.total-funding {
-}
-
-.stat-card.total-interest {
-}
-
-.stat-card.total-fees {
-}
-
-/* Empty state styles */
 .empty-state-container {
-  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: center;

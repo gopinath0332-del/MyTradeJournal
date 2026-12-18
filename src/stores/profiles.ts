@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { profileService } from '@/firebase/profileService'
+import { tradeService } from '@/firebase/tradeService'
 import { logger } from '@/utils/logger'
 import type { Profile, ProfileType } from '@/types/profile'
 
@@ -125,7 +126,9 @@ export const useProfilesStore = defineStore('profiles', () => {
     }
   }
 
-  async function deleteProfile(id: string) {
+  // moveTradesTo: profile that receives the deleted profile's trades. The move runs first, so a
+  // failed move leaves the profile and its trades untouched.
+  async function deleteProfile(id: string, moveTradesTo?: string) {
     loading.value = true
     error.value = null
 
@@ -133,6 +136,11 @@ export const useProfilesStore = defineStore('profiles', () => {
       // Don't allow deleting the last profile
       if (profiles.value.length <= 1) {
         throw new Error('Cannot delete the last profile')
+      }
+
+      if (moveTradesTo) {
+        if (moveTradesTo === id) throw new Error('Pick a different profile for the trades')
+        await tradeService.moveProfileTrades(id, moveTradesTo)
       }
 
       await profileService.deleteProfile(id)

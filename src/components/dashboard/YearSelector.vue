@@ -27,28 +27,24 @@ const emit = defineEmits<{
 .year-selector {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .year-selector label {
   font-weight: 500;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-size: 13px;
 }
 
 .year-selector select {
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--bd-e2e8f0);
-  border-radius: 4px;
-  background: var(--bg-ffffff);
-  color: var(--text-color);
-  font-size: 0.9rem;
+  min-height: 40px;
+  width: auto;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: 500 14px var(--font-sans);
   cursor: pointer;
-}
-
-.year-selector select:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
 }
 </style>

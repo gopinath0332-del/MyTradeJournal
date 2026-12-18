@@ -1,10 +1,28 @@
 <!-- TradeForm.vue - Modular component with sub-components -->
 <template>
   <div class="trade-form" :class="{ 'form-submitting': isSubmitting }">
-    <div class="form-header">
-      <h2>{{ trade.id ? "Edit Trade" : "Log New Trade" }}</h2>
-      <button v-if="!trade.id" class="btn-import" @click="importModal.open()">Import Orders</button>
-    </div>
+    <header class="page-header">
+      <div class="page-title">
+        <h1>{{ trade.id ? 'Edit trade' : 'Log trade' }}</h1>
+        <p>{{ trade.id ? 'Change any field; P&L updates as you type.' : 'Fill in what you know. P&L updates as you type.' }}</p>
+      </div>
+      <button
+        v-if="!trade.id"
+        type="button"
+        class="btn-secondary"
+        @click="importModal.open()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        ><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+        Import from Kite
+      </button>
+    </header>
 
     <!-- Order Import Modal -->
     <OrderImportModal ref="importModal" />
@@ -14,78 +32,105 @@
       <LoadingSpinner message="Saving trade..." size="medium" />
     </div>
 
-    <!-- Toast notification -->
-    <div v-if="showToastOverlay" class="toast" :class="toastVariant">
-      <div class="toast-header">
-        <strong>{{ toastTitle }}</strong>
-        <button
-          type="button"
-          class="close-button"
-          @click="showToastOverlay = false"
-        >
-          &times;
-        </button>
+    <form class="form-layout" @submit.prevent="handleSubmit">
+      <div class="form-main">
+        <section class="form-card" aria-labelledby="sec-instrument">
+          <h2 id="sec-instrument">
+            Instrument
+          </h2>
+          <TradeBasicInfo v-model="trade" />
+        </section>
+
+        <section class="form-card" aria-labelledby="sec-price">
+          <h2 id="sec-price">
+            Dates, price &amp; size
+          </h2>
+          <TradeDates v-model="trade" />
+          <TradePricing v-model="trade" @calculate-pnl="calculatePnL" />
+        </section>
+
+        <!-- Charges and manual P&L override -->
+        <TradeSummary
+          class="form-card"
+          :pnl="pnl"
+          :capital-used="trade.capitalUsed"
+          :funding-charge="trade.fundingCharge"
+          :trading-charge="trade.tradingCharge"
+          @update-pnl="updatePnLFromAmount"
+          @update-charges="updateCharges"
+        />
+
+        <!-- Failure Mode Analysis (show only for losing trades with exit date) -->
+        <FailureModeSelector
+          v-if="trade.exitDate && pnl.amount < 0"
+          v-model="trade.failureModes"
+          :initial-notes="trade.failureNotes"
+          :initial-confidence="trade.failureConfidence"
+          @update:notes="trade.failureNotes = $event"
+          @update:confidence="trade.failureConfidence = $event"
+        />
+
+        <section class="form-card" aria-labelledby="sec-review">
+          <h2 id="sec-review">
+            Review
+          </h2>
+          <TradeMetadata
+            v-model="trade"
+            @screenshot-upload="handleScreenshotUpload"
+          />
+        </section>
       </div>
-      <div class="toast-body">
-        {{ toastMessage }}
-      </div>
-    </div>
 
-    <form @submit.prevent="handleSubmit">
-      <!-- Basic Trade Information -->
-      <TradeBasicInfo v-model="trade" />
+      <!-- Live summary beside the form (below it on phones) -->
+      <aside class="form-aside" aria-labelledby="live-summary">
+        <h2 id="live-summary">
+          Summary
+        </h2>
+        <div class="hero" :class="pnlClass(pnl.amount)">
+          <span class="hero-label">{{ trade.exitDate || trade.exitPrice ? 'Net P&L after charges' : 'Open: P&L at entry price' }}</span>
+          <span class="hero-value num" aria-live="polite">
+            <span aria-hidden="true">{{ pnlArrow(pnl.amount) }}</span> {{ formatSignedINR(pnl.amount) }}
+          </span>
+          <span class="hero-note num">{{ pnl.percentage > 0 ? '+' : '' }}{{ (pnl.percentage || 0).toFixed(2) }}% on capital</span>
+        </div>
+        <dl class="breakdown">
+          <dt>Gross P&amp;L</dt>
+          <dd class="num">{{ formatSignedINR(breakdown.gross) }}</dd>
+          <dt>Capital used</dt>
+          <dd class="num">{{ formatINR(Number(trade.capitalUsed) || 0) }}</dd>
+          <template v-if="breakdown.interest">
+            <dt>MTF interest</dt>
+            <dd class="num pnl-neg">{{ formatSignedINR(-breakdown.interest) }}</dd>
+          </template>
+          <template v-if="breakdown.funding">
+            <dt>Funding</dt>
+            <dd class="num" :class="pnlClass(breakdown.funding)">{{ formatSignedINR(breakdown.funding) }}</dd>
+          </template>
+          <dt>Charges</dt>
+          <dd class="num" :class="{ 'pnl-neg': breakdown.charges > 0 }">{{ formatSignedINR(-breakdown.charges) }}</dd>
+        </dl>
 
-      <!-- Date Information -->
-      <TradeDates v-model="trade" />
-
-      <!-- Pricing Information -->
-      <TradePricing v-model="trade" @calculate-pnl="calculatePnL" />
-
-      <!-- Trade Summary -->
-      <TradeSummary
-        :pnl="pnl"
-        :capital-used="trade.capitalUsed"
-        :funding-charge="trade.fundingCharge"
-        :trading-charge="trade.tradingCharge"
-        @update-pnl="updatePnLFromAmount"
-        @update-charges="updateCharges"
-      />
-
-      <!-- Failure Mode Analysis (show only for losing trades with exit date) -->
-      <FailureModeSelector
-        v-if="trade.exitDate && pnl.amount < 0"
-        v-model="trade.failureModes"
-        :initial-notes="trade.failureNotes"
-        :initial-confidence="trade.failureConfidence"
-        @update:notes="trade.failureNotes = $event"
-        @update:confidence="trade.failureConfidence = $event"
-      />
-
-      <!-- Additional Metadata -->
-      <TradeMetadata
-        v-model="trade"
-        @screenshot-upload="handleScreenshotUpload"
-      />
-
-      <!-- Form Actions -->
-      <TradeActions
-        :is-submitting="isSubmitting"
-        :is-edit-mode="!!trade.id"
-        :show-cancel="!!trade.id"
-        @cancel="handleCancel"
-      />
+        <!-- Form Actions -->
+        <TradeActions
+          :is-submitting="isSubmitting"
+          :is-edit-mode="!!trade.id"
+          :show-cancel="!!trade.id"
+          @cancel="handleCancel"
+        />
+      </aside>
     </form>
   </div>
 </template>
 
 <script setup>
-import { ref, inject, watch, onMounted } from 'vue'
+import { ref, computed, inject, watch, onMounted, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '../../utils/logger'
 import { useProfiles } from '@/composables/useProfiles'
 import { STRATEGIES } from '@/constants/strategies'
 import { calcPnL, localToday } from '@/utils/tradeCalc'
+import { formatINR, formatSignedINR, pnlClass, pnlArrow } from '@/utils/money'
 
 // Import sub-components
 import TradeBasicInfo from './forms/TradeBasicInfo.vue'
@@ -111,6 +156,8 @@ const isSubmitting = ref(false)
 // Injected dependencies
 const editingTrade = inject('editingTrade')
 const refreshDashboard = inject('refreshDashboard')
+// App-wide toast: it stays visible after we navigate away
+const showToast = inject('showToast')
 
 // Profile-based trade counter
 const { activeProfile, updateProfile } = useProfiles()
@@ -141,12 +188,6 @@ const decrementTradeCounter = async() => {
     logger.error('Error decrementing trade counter', err)
   }
 }
-
-// Toast state
-const toastVariant = ref('success')
-const toastTitle = ref('')
-const toastMessage = ref('')
-const showToastOverlay = ref(false)
 
 // P&L calculation state
 const isPnlManuallyEdited = ref(false)
@@ -181,17 +222,6 @@ const pnl = ref({
   percentage: 0
 })
 
-// Toast functionality
-const showToast = (variant, title, message) => {
-  toastVariant.value = variant
-  toastTitle.value = title
-  toastMessage.value = message
-  showToastOverlay.value = true
-  setTimeout(() => {
-    showToastOverlay.value = false
-  }, 5000)
-}
-
 // P&L calculations
 const calculatePnL = () => {
   if (isPnlManuallyEdited.value) {
@@ -209,6 +239,24 @@ const calculatePnL = () => {
     lastCalculatedPnl.value = 0
   }
 }
+
+// Net P&L split back into its parts for the summary panel
+const breakdown = computed(() => {
+  const num = (v) => Number(v) || 0
+  const charges = num(trade.value.tradingCharge)
+  const funding = num(trade.value.fundingCharge)
+  const interest = trade.value.fundingType === 'MTF' ? num(trade.value.interestPaid) : 0
+  return { charges, funding, interest, gross: num(pnl.value.amount) + charges + interest - funding }
+})
+
+// Sidebar "Import from Kite" links here with ?import=kite
+const openImportFromQuery = async() => {
+  if (route.query.import !== 'kite' || trade.value.id) return
+  await nextTick()
+  importModal.value?.open()
+  router.replace({ query: { ...route.query, import: undefined } })
+}
+watch(() => route.query.import, openImportFromQuery)
 
 const updateReturnFromPnL = () => {
   const pnlAmount = parseFloat((pnl.value.amount || 0).toString())
@@ -339,16 +387,14 @@ const handleSubmit = async() => {
       editingTrade.value = null
     }
 
-    setTimeout(() => {
-      router.push({ name: 'TradeHistory' })
-      resetForm()
-    }, 1000)
+    router.push({ name: 'TradeHistory' })
+    resetForm()
   } catch (error) {
     logger.error(
       'Error saving trade:',
       error instanceof Error ? error.message : String(error)
     )
-    showToast('danger', 'Error', 'Failed to save trade. Please try again.')
+    showToast('error', 'Error', 'Failed to save trade. Please try again.')
   } finally {
     isSubmitting.value = false
   }
@@ -458,7 +504,7 @@ onMounted(async() => {
         'Error loading trade for editing:',
         error instanceof Error ? error.message : String(error)
       )
-      showToast('danger', 'Error', 'Failed to load trade for editing.')
+      showToast('error', 'Error', 'Failed to load trade for editing.')
     }
   } else if (editingTrade.value) {
     // Handle editing via injection (legacy)
@@ -469,80 +515,132 @@ onMounted(async() => {
   } else {
     // For new trades, ensure we have today's date
     resetForm()
+    openImportFromQuery()
   }
 })
 </script>
 
 <style scoped>
 .trade-form {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-h2 {
-  margin-bottom: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--text-color);
-}
-
-.toast {
-  margin-bottom: 1rem;
-  padding: 1rem;
-  border-radius: 0.375rem;
-  border: 1px solid transparent;
-}
-
-.toast.success {
-  background-color: var(--bg-dcfce7);
-  border-color: var(--bd-bbf7d0);
-  color: var(--fg-166534);
-}
-
-.toast.danger {
-  background-color: var(--bg-fef2f2);
-  border-color: var(--bd-fecaca);
-  color: var(--fg-991b1b);
-}
-
-.toast-header {
+  max-width: 1200px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.close-button {
-  background: none;
-  border: none;
-  font-size: 1.25rem;
-  cursor: pointer;
-  color: inherit;
-  opacity: 0.7;
+.form-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
 }
 
-.close-button:hover {
-  opacity: 1;
+.form-main {
+  flex: 2 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.toast-body {
-  font-size: 0.875rem;
+.form-card {
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
-/* Loading overlay styles */
+.form-card > h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.form-aside {
+  flex: 1 1 300px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .form-aside {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.form-aside h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.hero.pnl-pos {
+  background: var(--color-profit-soft);
+  border-color: color-mix(in srgb, var(--color-profit) 45%, transparent);
+}
+
+.hero.pnl-neg {
+  background: var(--color-loss-soft);
+  border-color: color-mix(in srgb, var(--color-loss) 45%, transparent);
+}
+
+.hero-label,
+.hero-note {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.hero-value {
+  font-size: 28px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.breakdown {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 12px;
+  font-size: 14px;
+}
+
+.breakdown dt {
+  color: var(--color-text-muted);
+}
+
+.breakdown dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Loading overlay */
 .form-loading-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--bg-ffffff-a90);
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  border-radius: inherit;
 }
 
 .form-submitting {
@@ -552,37 +650,5 @@ h2 {
 
 .form-submitting .form-loading-overlay {
   pointer-events: all;
-}
-
-@media (min-width: 768px) {
-  .trade-form {
-    padding: 2rem;
-  }
-}
-
-.form-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.btn-import {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-import:hover {
-  background: #1d4ed8;
-  box-shadow: 0 0 0 1px var(--color-border);
 }
 </style>

@@ -1,14 +1,28 @@
 <template>
   <div class="dashboard-stats">
-    <div class="dashboard-header">
-      <h2>Trading Statistics</h2>
+    <header class="page-header">
+      <div class="page-title">
+        <h1>{{ greeting }}</h1>
+        <p>Closed trades in {{ selectedYear }}, dated by exit.</p>
+      </div>
       <YearSelector
         v-if="availableYears.length > 0"
         :selected-year="selectedYear"
         :available-years="availableYears"
         @year-change="onYearChange"
       />
-    </div>
+      <RouterLink to="/trade" class="btn-primary">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        ><path d="M12 5v14M5 12h14" /></svg>
+        Log trade
+      </RouterLink>
+    </header>
 
     <!-- Trade Counter (Crypto profiles only) -->
     <TradeCounter ref="tradeCounterRef" />
@@ -48,7 +62,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useAuthStore } from '@/stores'
 import StatsGrid from './StatsGrid.vue'
 import EquityCurve from './EquityCurve.vue'
 import YearSelector from './YearSelector.vue'
@@ -58,6 +73,14 @@ import YearlyPnLOverview from '../charts/YearlyPnLOverview.vue'
 import { useDashboardStats } from '../../composables/useDashboardStats.ts'
 
 const tradeCounterRef = ref(null)
+
+const authStore = useAuthStore()
+const greeting = computed(() => {
+  const hour = new Date().getHours()
+  const part = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  const first = authStore.user?.displayName?.split(' ')[0]
+  return first ? `${part}, ${first}` : part
+})
 
 const {
   // State
@@ -108,39 +131,9 @@ onUnmounted(() => {
 
 <style scoped>
 .dashboard-stats {
-  padding: 1rem;
-}
-
-@media (min-width: 768px) {
-  .dashboard-stats {
-    padding: 2rem;
-  }
-}
-
-.dashboard-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-@media (min-width: 768px) {
-  .dashboard-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-.dashboard-header h2 {
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-@media (min-width: 768px) {
-  .dashboard-header h2 {
-    font-size: 2rem;
-  }
+  gap: 20px;
+  max-width: 1400px;
 }
 </style>

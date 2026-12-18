@@ -1,9 +1,11 @@
 <template>
   <div class="lessons-library">
-    <div class="lessons-header">
-      <h2>Trading Lessons Library</h2>
-      <p class="subtitle">Learn from your trading experiences and improve your strategy</p>
-    </div>
+    <header class="page-header lessons-header">
+      <div class="page-title">
+        <h1>Lessons</h1>
+        <p>What your trades taught you. Lessons come from the Lesson field when you log or close a trade.</p>
+      </div>
+    </header>
 
     <!-- Loading State -->
     <LoadingSpinner
@@ -79,6 +81,13 @@
           <div class="stat-value">{{ categorizedLessons.length }}</div>
           <div class="stat-label">Categories</div>
         </div>
+        <div class="stat-card stat-card--todo">
+          <div class="stat-value">{{ lossesWithoutLesson.length }}</div>
+          <div class="stat-label">Losses with no lesson yet</div>
+          <RouterLink v-if="lossesWithoutLesson.length" to="/history?profitability=loss" class="stat-link">
+            Review them →
+          </RouterLink>
+        </div>
       </div>
 
       <!-- Failure Mode Analysis Section -->
@@ -105,7 +114,10 @@
 
         <!-- Top Failure Modes -->
         <div class="top-failure-modes">
-          <h4>Most Common Failure Patterns</h4>
+          <h4>Most common mistakes</h4>
+          <p class="section-subtitle">
+            Count and total P&amp;L of the losing trades tagged with each mistake. A trade with two mistakes counts under both.
+          </p>
           <div class="failure-mode-list">
             <div
               v-for="mode in topFailureModes.slice(0, 5)"
@@ -114,7 +126,9 @@
             >
               <div class="failure-mode-header">
                 <span class="failure-mode-label">{{ mode.label }}</span>
-                <span class="failure-mode-count">{{ mode.count }}×</span>
+                <span class="failure-mode-count">
+                  {{ mode.count }}× · <span class="num" :class="pnlClass(mode.cost)">{{ formatSignedINR(mode.cost) }}</span>
+                </span>
               </div>
               <div class="failure-mode-bar">
                 <div
@@ -159,7 +173,7 @@
               </div>
 
               <div class="analyzed-lesson-footer">
-                <span class="lesson-pnl-large loss">{{ formatCurrency(lesson.pnl) }}</span>
+                <span class="lesson-pnl-large loss">{{ formatSignedINR(lesson.pnl) }}</span>
                 <span v-if="lesson.trade.failureConfidence" class="confidence-stars" />
               </div>
             </div>
@@ -222,7 +236,7 @@
               </span>
             </div>
             <div class="lesson-pnl" :class="lesson.tradeResult">
-              {{ formatCurrency(lesson.pnl) }}
+              {{ formatSignedINR(lesson.pnl) }}
             </div>
           </div>
         </div>
@@ -238,7 +252,7 @@
               {{ mostProfitableLesson?.text || 'Keep trading to discover!' }}
             </div>
             <div v-if="mostProfitableLesson" class="wisdom-value profit">
-              {{ formatCurrency(mostProfitableLesson.pnl) }}
+              {{ formatSignedINR(mostProfitableLesson.pnl) }}
             </div>
           </div>
 
@@ -248,7 +262,7 @@
               {{ biggestLossLesson?.text || 'Stay disciplined!' }}
             </div>
             <div v-if="biggestLossLesson" class="wisdom-value loss">
-              {{ formatCurrency(biggestLossLesson.pnl) }}
+              {{ formatSignedINR(biggestLossLesson.pnl) }}
             </div>
           </div>
 
@@ -277,7 +291,7 @@
                 <span class="timeline-date">{{ formatDate(lesson.date) }}</span>
                 <span class="timeline-symbol">{{ lesson.symbol }}</span>
                 <span class="timeline-pnl" :class="lesson.tradeResult">
-                  {{ formatCurrency(lesson.pnl) }}
+                  {{ formatSignedINR(lesson.pnl) }}
                 </span>
               </div>
               <p class="timeline-text">{{ lesson.text }}</p>
@@ -299,6 +313,8 @@
 </template>
 
 <script setup>
+import { formatSignedINR, pnlClass } from '@/utils/money'
+import { isOpenTrade } from '@/utils/tradeCalc'
 import { ref, computed, onMounted } from 'vue'
 import { tradeService } from '@/firebase/tradeService'
 import { getFailureModeById } from '@/types/failureMode'
@@ -394,6 +410,15 @@ const allLessons = computed(() => {
     .sort((a, b) => new Date(b.date) - new Date(a.date))
 })
 
+// Closed losing trades nobody has written a lesson for yet
+const lossesWithoutLesson = computed(() =>
+  trades.value.filter(trade =>
+    !isOpenTrade(trade) &&
+    (Number(trade.pnlAmount) || 0) < 0 &&
+    !(trade.lessonsLearned && trade.lessonsLearned.trim())
+  )
+)
+
 const profitableLessons = computed(() =>
   allLessons.value.filter(l => l.tradeResult === 'profit')
 )
@@ -461,10 +486,12 @@ const analyzedLosses = computed(() => {
 
 const topFailureModes = computed(() => {
   const modeCount = {}
+  const modeCost = {}
 
   lessonsWithFailureAnalysis.value.forEach(lesson => {
     lesson.trade.failureModes.forEach(modeId => {
       modeCount[modeId] = (modeCount[modeId] || 0) + 1
+      modeCost[modeId] = (modeCost[modeId] || 0) + (Number(lesson.trade.pnlAmount) || 0)
     })
   })
 
@@ -477,6 +504,7 @@ const topFailureModes = computed(() => {
         icon: mode?.icon || '',
         color: mode?.color || '#6b7280',
         count,
+        cost: modeCost[id] || 0,
         percentage: (count / analyzedLosses.value) * 100
       }
     })
@@ -523,15 +551,6 @@ const formatDate = (dateStr) => {
   })
 }
 
-const formatCurrency = (amount) => {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0
-  }).format(amount)
-}
-
 // Load trades
 const loadTrades = async() => {
   isLoading.value = true
@@ -552,25 +571,11 @@ onMounted(() => {
 
 <style scoped>
 .lessons-library {
-  padding: 1.5rem;
   max-width: 1400px;
-  margin: 0 auto;
 }
 
 .lessons-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.lessons-header h2 {
-  font-size: 2rem;
-  color: var(--fg-1e293b);
-  margin-bottom: 0.5rem;
-}
-
-.subtitle {
-  color: #64748b;
-  font-size: 1rem;
+  margin-bottom: 20px;
 }
 
 /* Empty State Custom */
@@ -581,7 +586,7 @@ onMounted(() => {
 
 .getting-started-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 2rem;
   margin-top: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -611,7 +616,7 @@ onMounted(() => {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  background: #2563eb;
+  background: var(--color-accent);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -633,7 +638,7 @@ onMounted(() => {
 }
 
 .step-content p {
-  color: #64748b;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
@@ -668,37 +673,35 @@ onMounted(() => {
   content: '→';
   position: absolute;
   left: 0;
-  color: #2563eb;
+  color: var(--color-accent-text);
   font-weight: bold;
 }
 
 /* Stats Overview */
 .lessons-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
   margin-bottom: 2rem;
 }
 
 .stat-card {
-  background: #2563eb;
-  padding: 1.5rem;
-  border-radius: 6px;
-  text-align: center;
-  color: white;
-  box-shadow: 0 0 0 1px var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--color-surface);
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
-.stat-card:nth-child(2) {
-  background: #10b981;
-}
+.stat-card:nth-child(2) .stat-value { color: var(--color-profit-text); }
+.stat-card:nth-child(3) .stat-value { color: var(--color-loss-text); }
+.stat-card--todo .stat-value { color: var(--color-warning-text); }
 
-.stat-card:nth-child(3) {
-  background: #ef4444;
-}
-
-.stat-card:nth-child(4) {
-  background: #f59e0b;
+.stat-card .stat-link {
+  font-size: 13px;
 }
 
 .stat-icon {
@@ -707,14 +710,16 @@ onMounted(() => {
 }
 
 .stat-value {
-  font-size: 2.5rem;
-  font-weight: bold;
-  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 0;
 }
 
 .stat-label {
-  font-size: 0.875rem;
-  opacity: 0.9;
+  order: -1;
+  font-size: 13px;
+  color: var(--color-text-muted);
 }
 
 /* Filter Section */
@@ -741,11 +746,11 @@ onMounted(() => {
 
 .filter-btn:hover {
   border-color: #2563eb;
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .filter-btn.active {
-  background: #2563eb;
+  background: var(--color-accent);
   color: white;
   border-color: #2563eb;
 }
@@ -760,7 +765,7 @@ onMounted(() => {
 
 .lesson-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
   border-left: 4px solid #2563eb;
@@ -796,7 +801,7 @@ onMounted(() => {
 
 .lesson-date {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .lesson-symbol {
@@ -807,7 +812,7 @@ onMounted(() => {
 
 .lesson-badge {
   padding: 0.25rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -861,11 +866,11 @@ onMounted(() => {
 }
 
 .lesson-pnl.profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .lesson-pnl.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 /* Wisdom Board */
@@ -887,7 +892,7 @@ onMounted(() => {
 
 .wisdom-card {
   padding: 2rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   text-align: center;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -937,7 +942,7 @@ onMounted(() => {
 }
 
 .wisdom-value.loss {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 /* Timeline */
@@ -966,7 +971,7 @@ onMounted(() => {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #2563eb;
+  background: var(--color-accent);
 }
 
 .timeline-item {
@@ -1010,7 +1015,7 @@ onMounted(() => {
 
 .timeline-date {
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .timeline-symbol {
@@ -1024,11 +1029,11 @@ onMounted(() => {
 }
 
 .timeline-pnl.profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .timeline-pnl.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .timeline-text {
@@ -1055,7 +1060,7 @@ onMounted(() => {
 /* Failure Analysis Section */
 .failure-analysis-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 2rem;
   margin-bottom: 2rem;
   border: 2px solid var(--bd-fef2f2);
@@ -1072,22 +1077,22 @@ onMounted(() => {
 }
 
 .section-subtitle {
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   margin: 0;
 }
 
 .failure-stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
   margin-bottom: 2rem;
 }
 
 .failure-stat-card {
   background: var(--bg-fef2f2);
   padding: 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   text-align: center;
   border: 2px solid var(--bd-fecaca);
 }
@@ -1172,7 +1177,7 @@ onMounted(() => {
 .analyzed-lesson-card {
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-fecaca);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.25rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1196,7 +1201,7 @@ onMounted(() => {
 
 .lesson-date-small {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .failure-modes-tags {
@@ -1243,7 +1248,7 @@ onMounted(() => {
 }
 
 .lesson-pnl-large.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .confidence-stars {

@@ -606,11 +606,10 @@ const onScopeChange = (scope) => {
 
 <style scoped>
 .equity-curve {
-  background: var(--bg-ffffff);
-  border-radius: 6px;
-  padding: 1.5rem;
-  border: 1px solid var(--bd-f1f5f9);
-  margin-bottom: 2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  border: 1px solid var(--color-border);
 }
 
 .equity-curve-header {
@@ -664,7 +663,7 @@ const onScopeChange = (scope) => {
 
 .summary-pill.starting {
   background: var(--bg-f8fafc);
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .summary-pill.profit {
@@ -676,7 +675,7 @@ const onScopeChange = (scope) => {
 .summary-pill.loss {
   background: var(--bg-fef2f2);
   border-color: var(--bd-fecaca);
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .summary-pill .pill-label {
@@ -696,17 +695,17 @@ const onScopeChange = (scope) => {
   display: inline-flex;
   padding: 3px;
   background: var(--bg-f1f5f9);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 
 .scope-button {
   padding: 0.35rem 0.85rem;
   border: 0;
   background: transparent;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 0.825rem;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -726,13 +725,13 @@ const onScopeChange = (scope) => {
 .month-selector label {
   font-size: 0.825rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .month-selector select {
   padding: 0.35rem 0.65rem;
   border: 1px solid var(--bd-cbd5e1);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-ffffff);
   font-size: 0.825rem;
   color: var(--fg-1e293b);
@@ -886,7 +885,7 @@ const onScopeChange = (scope) => {
 
 .tooltip-header {
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -914,7 +913,7 @@ const onScopeChange = (scope) => {
 }
 
 .tooltip-val.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 @media (max-width: 768px) {

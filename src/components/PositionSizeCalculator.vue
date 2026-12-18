@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatINR } from '@/utils/money'
+
 import { ref, computed } from 'vue'
 
 // ── Input states ────────────────────────────────────────────────────────────
@@ -8,6 +10,7 @@ const lotMultiplier = ref<number>(1)  // units per lot: 1 for GOLDPETAL, 10 for 
 const atrMultiplier = ref<number>(1.5)
 const atr = ref<number | null>(50)
 const entryPrice = ref<number | null>(null)
+const inr = (v: number): string => formatINR(v, 2)
 
 // ── Core calculations ───────────────────────────────────────────────────────
 const volatilityStop = computed(() => (atr.value || 0) * atrMultiplier.value)
@@ -90,12 +93,12 @@ const scaledLots = computed(() => {
 
 <template>
   <div class="calculator-container">
-    <h2 class="page-title">
-      Position Size Calculator
-    </h2>
-    <p class="page-subtitle">
-      ATR-Based Risk Model
-    </p>
+    <header class="page-header calc-header">
+      <div class="page-title">
+        <h1>Position size</h1>
+        <p>How many to buy so that hitting your stop loses only the risk you chose. Stop distance comes from ATR.</p>
+      </div>
+    </header>
 
     <div class="calculator-grid">
       <!-- Input Section -->
@@ -105,29 +108,29 @@ const scaledLots = computed(() => {
         </h3>
 
         <div class="input-row">
-          <div class="input-group">
-            <label>Capital (₹)</label>
+          <label class="input-group">
+            <span>Capital (₹)</span>
             <input
               v-model.number="capital"
               type="number"
               min="0"
               step="1000"
             >
-          </div>
-          <div class="input-group">
-            <label>Base Risk (%)</label>
+          </label>
+          <label class="input-group">
+            <span>Base Risk (%)</span>
             <input
               v-model.number="baseRisk"
               type="number"
               min="0.1"
               step="0.1"
             >
-          </div>
+          </label>
         </div>
 
         <div class="input-row">
-          <div class="input-group">
-            <label>ATR (₹)</label>
+          <label class="input-group">
+            <span>ATR (₹)</span>
             <input
               v-model.number="atr"
               type="number"
@@ -135,9 +138,9 @@ const scaledLots = computed(() => {
               step="1"
             >
             <span class="help-text">Used for Volatility Ratio</span>
-          </div>
-          <div class="input-group">
-            <label>ATR Multiplier</label>
+          </label>
+          <label class="input-group">
+            <span>ATR Multiplier</span>
             <input
               v-model.number="atrMultiplier"
               type="number"
@@ -145,12 +148,12 @@ const scaledLots = computed(() => {
               step="0.1"
             >
             <span class="help-text">Multiplier for stop distance</span>
-          </div>
+          </label>
         </div>
 
         <div class="input-row">
-          <div class="input-group">
-            <label>Lot Multiplier</label>
+          <label class="input-group">
+            <span>Lot Multiplier</span>
             <input
               v-model.number="lotMultiplier"
               type="number"
@@ -158,9 +161,9 @@ const scaledLots = computed(() => {
               step="1"
             >
             <span class="help-text">Units per lot — e.g. 1 (GOLDPETAL), 10 (CRUDEOIL Mini)</span>
-          </div>
-          <div class="input-group">
-            <label>Entry Price (₹) <span class="optional-tag">optional</span></label>
+          </label>
+          <label class="input-group">
+            <span>Entry price (₹) <span class="optional-tag">optional</span></span>
             <input
               v-model.number="entryPrice"
               type="number"
@@ -168,51 +171,7 @@ const scaledLots = computed(() => {
               step="0.01"
               placeholder="for capital deployed"
             >
-          </div>
-        </div>
-      </div>
-
-      <!-- Analysis Section -->
-      <div class="card analysis-card">
-        <h3 class="card-title">
-          Analysis &amp; Constraints
-        </h3>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-label">Volatility Stop</span>
-            <span class="stat-value">₹{{ volatilityStop.toFixed(2) }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Effective SL</span>
-            <span class="stat-value">₹{{ effectiveSl.toFixed(2) }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Risk per Lot</span>
-            <span class="stat-value">₹{{ riskPerLot.toFixed(2) }}</span>
-            <span class="stat-sub">SL × ×{{ lotMultiplier }}</span>
-          </div>
-          <div class="stat-box" :class="{'warning': volatilityRatio > 0 && volatilityRatio < 0.5, 'good': volatilityRatio >= 0.5}">
-            <span class="stat-label">Volatility Ratio</span>
-            <span class="stat-value">{{ volatilityRatio.toFixed(2) }}</span>
-          </div>
-          <div class="stat-box" :class="{'warning': suggestedRiskPct < baseRisk}">
-            <span class="stat-label">Suggested Risk %</span>
-            <span class="stat-value">{{ volatilityStop > 0 ? suggestedRiskPct.toFixed(2) + '%' : '—' }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Risk Amount</span>
-            <span class="stat-value">₹{{ riskAmount.toFixed(2) }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Lots by Risk</span>
-            <span class="stat-value">{{ volatilityStop > 0 ? lotsByRisk.toFixed(2) : '—' }}</span>
-          </div>
-        </div>
-
-        <div class="constraint-alert" :class="constraintClass">
-          <strong>Binding Constraint:</strong> {{ constraintLabel }}
-          <div class="constraint-desc">{{ constraintDescription }}</div>
+          </label>
         </div>
       </div>
 
@@ -223,16 +182,19 @@ const scaledLots = computed(() => {
         </h3>
 
         <div class="result-highlight">
-          <div class="big-lots">
+          <div class="big-lots num">
             {{ finalLots }} <span class="unit">lots</span>
           </div>
           <div class="result-details">
-            <p><strong>Actual Risk:</strong> ₹{{ actualRisk.toFixed(2) }} ({{ actualRiskPct.toFixed(2) }}%)</p>
+            <p><strong>Actual Risk:</strong> {{ inr(actualRisk) }} ({{ actualRiskPct.toFixed(2) }}%)</p>
             <p><strong>Lot Multiplier:</strong> ×{{ lotMultiplier }} units/lot</p>
             <p v-if="capitalDeployed !== null">
-              <strong>Capital Deployed:</strong> ₹{{ capitalDeployed.toFixed(2) }}
+              <strong>Capital Deployed:</strong> {{ inr(capitalDeployed) }}
             </p>
             <p v-else class="muted-text">Enter entry price to see capital deployed</p>
+            <RouterLink v-if="finalLots > 0" to="/trade" class="btn-primary log-link">
+              Log this trade
+            </RouterLink>
           </div>
         </div>
 
@@ -251,27 +213,73 @@ const scaledLots = computed(() => {
           <p>The stoploss has a reasonable chance of surviving normal market swings.</p>
         </div>
       </div>
+      <!-- Analysis Section -->
+      <div class="card analysis-card">
+        <h3 class="card-title">
+          Analysis &amp; Constraints
+        </h3>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Volatility Stop</span>
+            <span class="stat-value">{{ inr(volatilityStop) }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Effective SL</span>
+            <span class="stat-value">{{ inr(effectiveSl) }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Risk per Lot</span>
+            <span class="stat-value">{{ inr(riskPerLot) }}</span>
+            <span class="stat-sub">SL × ×{{ lotMultiplier }}</span>
+          </div>
+          <div class="stat-box" :class="{'warning': volatilityRatio > 0 && volatilityRatio < 0.5, 'good': volatilityRatio >= 0.5}">
+            <span class="stat-label">Volatility Ratio</span>
+            <span class="stat-value">{{ volatilityRatio.toFixed(2) }}</span>
+          </div>
+          <div class="stat-box" :class="{'warning': suggestedRiskPct < baseRisk}">
+            <span class="stat-label">Suggested Risk %</span>
+            <span class="stat-value">{{ volatilityStop > 0 ? suggestedRiskPct.toFixed(2) + '%' : '—' }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Risk Amount</span>
+            <span class="stat-value">{{ inr(riskAmount) }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lots by Risk</span>
+            <span class="stat-value">{{ volatilityStop > 0 ? lotsByRisk.toFixed(2) : '—' }}</span>
+          </div>
+        </div>
+
+        <div class="constraint-alert" :class="constraintClass">
+          <strong>Binding Constraint:</strong> {{ constraintLabel }}
+          <div class="constraint-desc">{{ constraintDescription }}</div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
 .calculator-container {
-  padding: 1.5rem;
   max-width: 1200px;
-  margin: 0 auto;
 }
 
-.page-title {
-  color: var(--fg-1f2937);
-  font-size: 1.75rem;
-  margin-bottom: 0.25rem;
+.calc-header {
+  margin-bottom: 20px;
 }
 
-.page-subtitle {
-  color: var(--fg-6b7280);
-  margin-bottom: 2rem;
+.input-group > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
+
+.log-link {
+  margin-top: 8px;
+}
+
+
 
 .calculator-grid {
   display: grid;
@@ -287,7 +295,7 @@ const scaledLots = computed(() => {
 
 .card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -309,7 +317,7 @@ const scaledLots = computed(() => {
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   border: 2px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-ffffff);
   color: var(--fg-374151);
   font-size: 0.875rem;
@@ -320,7 +328,7 @@ const scaledLots = computed(() => {
 
 .inst-btn:hover {
   border-color: #2563eb;
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .inst-btn.active {
@@ -334,7 +342,7 @@ const scaledLots = computed(() => {
   background: var(--bg-e5e7eb);
   color: var(--fg-6b7280);
   padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   font-weight: 600;
 }
 
@@ -369,19 +377,19 @@ const scaledLots = computed(() => {
 .optional-tag {
   font-size: 0.75rem;
   font-weight: 400;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   margin-left: 0.4rem;
 }
 
 .stat-sub {
   display: block;
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   margin-top: 0.15rem;
 }
 
 .muted-text {
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-size: 0.85rem;
 }
 
@@ -400,6 +408,9 @@ const scaledLots = computed(() => {
 }
 
 .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 1.25rem;
 }
 
@@ -415,7 +426,7 @@ const scaledLots = computed(() => {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
@@ -444,7 +455,7 @@ const scaledLots = computed(() => {
 .stat-box {
   background: var(--bg-f9fafb);
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -527,7 +538,7 @@ const scaledLots = computed(() => {
 .big-lots {
   font-size: 4rem;
   font-weight: 700;
-  color: #2563eb;
+  color: var(--color-accent-text);
   line-height: 1;
 }
 

@@ -1,9 +1,19 @@
 <template>
   <div v-if="isOpen" class="modal-overlay" @click.self="close">
-    <div class="modal-content">
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="import-title"
+    >
       <div class="modal-header">
-        <h3>Import Orders (Zerodha Kite)</h3>
-        <button class="close-btn" @click="close">&times;</button>
+        <div>
+          <h3 id="import-title">Import from Kite</h3>
+          <p class="step-label">
+            {{ parsedTrades.length ? 'Step 2 of 2 · Check trades and pick strategies' : 'Step 1 of 2 · Choose your Zerodha orders CSV' }}
+          </p>
+        </div>
+        <button class="close-btn" aria-label="Close" @click="close">&times;</button>
       </div>
 
       <div class="modal-body">
@@ -45,8 +55,9 @@
           <!-- Global Settings -->
           <div class="global-settings">
             <div class="form-group">
-              <label for="global-strategy">Set Strategy for All Trades</label>
+              <label for="global-strategy">Strategy for all trades</label>
               <select id="global-strategy" v-model="defaultStrategy" @change="applyStrategyToAll">
+                <option value="" disabled>Pick a strategy</option>
                 <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
               </select>
             </div>
@@ -71,6 +82,7 @@
                   <th>Entry Price</th>
                   <th>Exit Price</th>
                   <th>Capital</th>
+                  <th>Strategy</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -95,6 +107,17 @@
                   <td>{{ (trade.exitPrice || trade.partialSellPrice) ? currencySymbol + (trade.exitPrice || trade.partialSellPrice) : '-' }}</td>
                   <td>{{ formatCurrency(trade.capitalUsed, currencySymbol) }}</td>
                   <td>
+                    <select
+                      v-model="trade.strategy"
+                      class="row-strategy"
+                      :class="{ missing: !trade.strategy }"
+                      :aria-label="`Strategy for ${trade.symbol}`"
+                    >
+                      <option value="" disabled>Pick…</option>
+                      <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
+                    </select>
+                  </td>
+                  <td>
                     <div class="row-actions">
                       <button class="btn-edit" @click="editTrade(trade, index)">Edit</button>
                       <button class="btn-remove" @click="removeTrade(index)">&times;</button>
@@ -108,12 +131,15 @@
       </div>
 
       <div class="modal-footer">
+        <p v-if="missingStrategyCount" class="footer-hint" role="status">
+          {{ missingStrategyCount }} trade{{ missingStrategyCount === 1 ? '' : 's' }} still need{{ missingStrategyCount === 1 ? 's' : '' }} a strategy
+        </p>
         <button class="btn-secondary" @click="close">Cancel</button>
         <button v-if="parsedTrades.length" class="btn-secondary danger" @click="clear">Clear All</button>
         <button
           v-if="parsedTrades.length"
           class="btn-primary"
-          :disabled="isSaving"
+          :disabled="isSaving || missingStrategyCount > 0"
           @click="saveAllTrades"
         >
           {{ isSaving ? 'Saving...' : 'Save All Trades' }}
@@ -133,14 +159,18 @@ import { loadMTFData, getLeverageBySymbol } from '@/utils/mtfLeverageData'
 import { formatToISODate } from '@/utils/dateUtils'
 import { STRATEGIES } from '@/constants/strategies'
 import { calcPnL, isOpenTrade } from '@/utils/tradeCalc'
+import { useEscapeKey } from '@/composables/useEscapeKey'
 
 const isOpen = ref(false)
+// Not while saving: closing mid-save would hide which rows are left
+useEscapeKey(() => isOpen.value && !isSaving.value, () => close())
 const isSaving = ref(false)
 const parsedTrades = ref([])
 const openPositions = ref([])
 const existingTrades = ref([])
 const skippedDuplicates = ref(0)
-const defaultStrategy = ref(STRATEGIES[0])
+// No preselected strategy: every imported trade must get one on purpose before Save
+const defaultStrategy = ref('')
 const defaultFundingType = ref('CASH')
 const { currencySymbol, activeProfile, updateProfile } = useProfiles()
 
@@ -157,6 +187,8 @@ const stats = computed(() => {
     return acc
   }, { buyCount: 0, sellCount: 0, totalCapital: 0 })
 })
+
+const missingStrategyCount = computed(() => parsedTrades.value.filter(t => !t.strategy).length)
 
 const open = async() => {
   isOpen.value = true
@@ -188,6 +220,8 @@ const clear = () => {
 
 const applyStrategyToAll = () => {
   parsedTrades.value.forEach(t => {
+    // A closure keeps the strategy already saved on the trade it closes
+    if (t.isClosure && t.strategy) return
     t.strategy = defaultStrategy.value
   })
 }
@@ -449,6 +483,7 @@ const decrementTradeCounter = async() => {
 }
 
 const saveAllTrades = async() => {
+  if (missingStrategyCount.value) return
   if (!confirm(`Are you sure you want to save all ${parsedTrades.value.length} trades?`)) return
 
   isSaving.value = true
@@ -506,7 +541,7 @@ defineExpose({ open })
 
 .modal-content {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   width: 100%;
   max-width: 900px;
   max-height: 90vh;
@@ -533,7 +568,7 @@ defineExpose({ open })
   background: none;
   border: none;
   font-size: 1.5rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   cursor: pointer;
 }
 
@@ -551,7 +586,7 @@ defineExpose({ open })
 
 .upload-box {
   border: 2px dashed var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 2.5rem;
   text-align: center;
   cursor: pointer;
@@ -581,7 +616,7 @@ defineExpose({ open })
 .summary-card {
   background: var(--bg-f9fafb);
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
   display: flex;
   flex-direction: column;
@@ -606,10 +641,10 @@ defineExpose({ open })
 }
 
 .global-settings {
-  background: var(--bg-fdf2f8);
+  background: var(--color-surface-muted);
   padding: 1rem;
-  border-radius: 6px;
-  border: 1px solid var(--bd-fbcfe8);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
   margin-bottom: 1.5rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -631,19 +666,19 @@ defineExpose({ open })
 .global-settings label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--fg-9d174d);
+  color: var(--color-text);
 }
 
 .global-settings select {
   padding: 0.6rem;
-  border: 1px solid var(--bd-f9a8d4);
-  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
   font-size: 0.9rem;
 }
 
 .table-container {
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   overflow: hidden;
 }
 
@@ -684,7 +719,7 @@ td {
   color: #5b21b6;
   font-size: 0.6rem;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   font-weight: 700;
   border: 1px solid var(--bd-ddd6fe);
 }
@@ -697,7 +732,7 @@ td {
 
 .type-badge {
   padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -716,7 +751,7 @@ td {
   color: var(--fg-374151);
   border: 1px solid var(--bd-d1d5db);
   padding: 0.4rem 0.8rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   font-size: 0.75rem;
   cursor: pointer;
 }
@@ -724,7 +759,7 @@ td {
 .btn-remove {
   background: none;
   border: none;
-  color: #ef4444;
+  color: var(--color-loss-text);
   font-size: 1.25rem;
   cursor: pointer;
   padding: 0 0.5rem;
@@ -732,39 +767,63 @@ td {
 
 .modal-footer {
   padding: 1.5rem;
-  border-top: 1px solid var(--bd-e5e7eb);
+  border-top: 1px solid var(--color-border);
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   gap: 1rem;
+}
+
+.footer-hint {
+  margin: 0 auto 0 0;
+  font-size: 13px;
+  color: var(--color-warning-text);
+}
+
+.step-label {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.row-strategy {
+  min-width: 140px;
+  padding: 6px 2rem 6px 8px;
+  font-size: 13px;
+}
+
+.row-strategy.missing {
+  border-color: var(--color-warning);
 }
 
 .btn-secondary {
   padding: 0.6rem 1.2rem;
   border: 1px solid var(--bd-d1d5db);
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-weight: 500;
 }
 
 .btn-secondary.danger {
-  color: #dc2626;
+  color: var(--color-loss-text);
   border-color: var(--bd-fecaca);
 }
 
 .btn-primary {
   padding: 0.6rem 1.2rem;
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-weight: 600;
   transition: background 0.2s;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--color-accent);
 }
 
 .btn-primary:disabled {

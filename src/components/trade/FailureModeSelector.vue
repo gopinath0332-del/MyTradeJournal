@@ -195,7 +195,7 @@ watch(() => props.initialConfidence, (newVal) => {
 .failure-mode-selector {
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 1.5rem;
   margin: 1rem 0;
 }
@@ -238,7 +238,7 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 0.625rem 1rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 0.875rem;
@@ -269,7 +269,7 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 0 6px;
   background: var(--bg-ffffff-a90);
   color: var(--category-color);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -290,7 +290,7 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 1rem;
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -354,7 +354,7 @@ watch(() => props.initialConfidence, (newVal) => {
 .selected-summary {
   background: var(--bg-f0fdf4);
   border: 2px solid var(--bd-86efac);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -378,7 +378,7 @@ watch(() => props.initialConfidence, (newVal) => {
   padding: 0.5rem 0.75rem;
   background: var(--bg-ffffff);
   border: 2px solid var(--tag-color);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -417,7 +417,7 @@ watch(() => props.initialConfidence, (newVal) => {
   width: 100%;
   padding: 0.75rem;
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-family: inherit;
   font-size: 0.875rem;
   resize: vertical;

@@ -678,7 +678,7 @@ const hideTooltip = () => {
 .metric-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-f1f5f9);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   transition: all 0.3s ease;
 }
@@ -701,7 +701,7 @@ const hideTooltip = () => {
 .metric-header h4 {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
@@ -723,13 +723,13 @@ const hideTooltip = () => {
 
 .metric-value .percentage {
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .chart-section {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-f1f5f9);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
 }
 
@@ -754,7 +754,7 @@ const hideTooltip = () => {
   align-items: center;
   gap: 1.25rem;
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 
@@ -939,7 +939,7 @@ const hideTooltip = () => {
 
 .tooltip-header {
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -967,14 +967,14 @@ const hideTooltip = () => {
 }
 
 .tooltip-val.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 /* Periods Table */
 .periods-section {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-f1f5f9);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
 }
 
@@ -997,7 +997,7 @@ const hideTooltip = () => {
 
 .periods-table th {
   background: var(--bg-f8fafc);
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 600;
   padding: 0.75rem 1rem;
   text-align: left;
@@ -1016,7 +1016,7 @@ const hideTooltip = () => {
 }
 
 .separator {
-  color: #94a3b8;
+  color: var(--color-text-subtle);
 }
 
 .drawdown-info {
@@ -1047,16 +1047,16 @@ const hideTooltip = () => {
 }
 
 .negative {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .neutral {
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .no-data-message {
   text-align: center;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-style: italic;
   padding: 3rem;
   background: var(--bg-f8fafc);

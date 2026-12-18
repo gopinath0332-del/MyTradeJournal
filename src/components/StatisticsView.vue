@@ -1,7 +1,10 @@
 <template>
   <div class="statistics-view">
-    <div class="stats-header">
-      <h2>Advanced Statistics</h2>
+    <div class="stats-header page-header">
+      <div class="page-title">
+        <h1>Statistics</h1>
+        <p>Closed trades only, dated by exit. Open positions count once they close.</p>
+      </div>
       <div class="stats-controls">
         <YearSelector
           v-if="availableYears.length > 0"
@@ -34,21 +37,28 @@
     <!-- Statistics Content -->
     <div v-else-if="!isLoading && trades.length > 0" class="stats-content">
       <!-- Tab Navigation -->
-      <div class="tab-navigation">
+      <div class="tab-navigation" role="tablist" aria-label="Statistics views">
         <button
-          v-for="tab in tabs"
+          v-for="tab in coreTabs"
           :key="tab.id"
+          role="tab"
           class="tab-button"
           :class="{ active: activeTab === tab.id }"
+          :aria-selected="activeTab === tab.id"
           @click="activeTab = tab.id"
         >
           <span class="tab-label">{{ tab.label }}</span>
         </button>
       </div>
 
-      <!-- Mobile scroll hint -->
-      <div class="tab-scroll-hint mobile-only">
-        <span>← Swipe to see more tabs →</span>
+      <div v-if="activeDeepTab" class="deep-heading">
+        <button type="button" class="btn-secondary" @click="activeTab = 'returns'">
+          ← Back to overview
+        </button>
+        <div>
+          <h2>{{ activeDeepTab.label }}</h2>
+          <p>{{ activeDeepTab.description }}</p>
+        </div>
       </div>
 
       <!-- Tab Content -->
@@ -257,6 +267,30 @@
           <EquityStressTest :trades="trades" />
         </div>
       </div>
+
+      <section class="deep-section" aria-labelledby="deep-title">
+        <h2 id="deep-title">
+          Deeper analysis
+        </h2>
+        <p class="deep-caption">
+          Each one opens on its own and has its own link.
+        </p>
+        <div class="deep-grid">
+          <button
+            v-for="tab in deepTabs"
+            :key="tab.id"
+            type="button"
+            class="deep-card"
+            :class="{ active: activeTab === tab.id }"
+            :aria-pressed="activeTab === tab.id"
+            @click="activeTab = tab.id; scrollToTop()"
+          >
+            <span class="deep-card-title">{{ tab.label }}</span>
+            <span class="deep-card-text">{{ tab.description }}</span>
+            <span class="deep-card-link">{{ activeTab === tab.id ? 'Showing above' : 'Open →' }}</span>
+          </button>
+        </div>
+      </section>
     </div>
 
     <!-- Empty State -->
@@ -271,7 +305,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, provide } from 'vue'
+import { ref, computed, watch, onMounted, provide } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { tradeService } from '@/firebase/tradeService'
 import LoadingSpinner from './ui/LoadingSpinner.vue'
 import EmptyState from './ui/EmptyState.vue'
@@ -309,7 +344,14 @@ const error = ref(null)
 const trades = ref([])
 const selectedYear = ref(new Date().getFullYear())
 const availableYears = ref([])
-const activeTab = ref('returns')
+const route = useRoute()
+const router = useRouter()
+const tabIds = () => tabs.map(t => t.id)
+const activeTab = ref(typeof route.query.view === 'string' ? route.query.view : 'returns')
+// Each view has its own link (/statistics?view=cohort), so it can be bookmarked and shared
+watch(activeTab, (view) => {
+  router.replace({ query: { ...route.query, view: view === 'returns' ? undefined : view } })
+})
 
 // Tab configuration
 const tabs = [
@@ -321,13 +363,18 @@ const tabs = [
   { id: 'risk', label: 'Risk', icon: '' },
   { id: 'patterns', label: 'Patterns', icon: '' },
   { id: 'efficiency', label: 'Efficiency', icon: '' },
-  { id: 'sequences', label: 'Sequences', icon: '' },
-  { id: 'cohort', label: 'Cohort', icon: '' },
-  { id: 'drift', label: 'Drift', icon: '' },
-  { id: 'notes', label: 'Notes', icon: '' },
-  { id: 'psychology', label: 'Psychology', icon: '' },
-  { id: 'stress-test', label: 'Stress Test', icon: '' }
+  { id: 'sequences', label: 'Trade sequence', deep: true, description: 'Does a loss make the next trade more likely to lose? Win/loss chains in order.' },
+  { id: 'cohort', label: 'Cohorts', deep: true, description: 'Trades grouped by the month you opened them, followed over time.' },
+  { id: 'drift', label: 'Equity drift', deep: true, description: 'Gap between your real equity curve and the expected one.' },
+  { id: 'notes', label: 'Notes & mindset', deep: true, description: 'Words in your notes that come before winning and losing trades.' },
+  { id: 'psychology', label: 'Psychology', deep: true, description: 'How confidence and mindset line up with results.' },
+  { id: 'stress-test', label: 'Equity stress test', deep: true, description: 'How deep a run of losses your equity can take, from reshuffles of your trades.' }
 ]
+const coreTabs = tabs.filter(t => !t.deep)
+const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+const deepTabs = tabs.filter(t => t.deep)
+const activeDeepTab = computed(() => deepTabs.find(t => t.id === activeTab.value) || null)
+if (!tabIds().includes(activeTab.value)) activeTab.value = 'returns'
 
 import { useProfiles } from '@/composables/useProfiles'
 
@@ -483,61 +530,93 @@ onMounted(async() => {
 </script>
 
 <style scoped>
+.deep-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.deep-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.deep-heading p,
+.deep-caption {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.deep-section {
+  margin-top: 28px;
+}
+
+.deep-section h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.deep-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.deep-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  text-align: left;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.deep-card:hover,
+.deep-card.active {
+  border-color: var(--color-focus);
+  background: var(--color-surface);
+}
+
+.deep-card-title {
+  font-weight: 600;
+}
+
+.deep-card-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.deep-card-link {
+  font-size: 13px;
+  color: var(--color-accent-text);
+}
+
 .statistics-view {
-  padding: 0.75rem;
+  padding: 0;
   max-width: 1400px;
-  margin: 0 auto;
 }
 
 @media (min-width: 480px) {
   .statistics-view {
-    padding: 1rem;
+    padding: 0;
   }
 }
 
 .stats-header {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-color, var(--bd-e5e7eb));
+  margin-bottom: 20px;
 }
 
-@media (min-width: 480px) {
-  .stats-header {
-    gap: 1.25rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .stats-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-  }
-}
-
-.stats-header h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-color, var(--fg-1f2937));
-  margin: 0;
-  line-height: 1.3;
-}
-
-@media (min-width: 480px) {
-  .stats-header h2 {
-    font-size: 1.625rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .stats-header h2 {
-    font-size: 1.75rem;
-  }
-}
 
 .stats-controls {
   display: flex;
@@ -567,16 +646,16 @@ onMounted(async() => {
 /* Tab Navigation */
 .tab-navigation {
   display: flex;
-  background: var(--bg-ffffff);
-  border-radius: 6px;
-  padding: 0.5rem;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--border-color, var(--bd-e5e7eb));
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 20px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
   overflow-x: auto;
-  gap: 0.5rem;
+  gap: 20px;
+  scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
 }
 
 /* Hide scrollbar for mobile while maintaining functionality */
@@ -601,10 +680,11 @@ onMounted(async() => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.125rem;
+  padding: 0 2px;
   border: none;
+  border-bottom: 2px solid transparent;
   background: transparent;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: pointer;
   transition: all 0.2s ease;
   font-weight: 500;
@@ -623,9 +703,10 @@ onMounted(async() => {
 }
 
 .tab-button.active {
-  background: var(--dashboard-primary, #3b82f6);
-  color: white;
-  box-shadow: 0 0 0 1px var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom-color: var(--color-focus);
 }
 
 .tab-icon {
@@ -637,19 +718,8 @@ onMounted(async() => {
 }
 
 /* Mobile scroll hint */
-.tab-scroll-hint {
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--text-muted, #94a3b8);
-  margin-top: -1rem;
-  margin-bottom: 0.5rem;
-  padding: 0.25rem;
-}
 
 @media (min-width: 768px) {
-  .tab-scroll-hint {
-    display: none;
-  }
 }
 
 /* Tab Content */
@@ -675,7 +745,7 @@ onMounted(async() => {
 
 .stats-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
   position: relative;
@@ -759,7 +829,7 @@ onMounted(async() => {
   width: 100%;
   border-collapse: collapse;
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   overflow: hidden;
 }
 
@@ -933,7 +1003,7 @@ onMounted(async() => {
 }
 
 .good {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .fair {
@@ -941,7 +1011,7 @@ onMounted(async() => {
 }
 
 .poor {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .error-state {
@@ -951,7 +1021,7 @@ onMounted(async() => {
 /* Enhanced mobile-first responsive design */
 @media (max-width: 320px) {
   .statistics-view {
-    padding: 0.375rem;
+    padding: 0;
   }
 
   .stats-header {
@@ -959,9 +1029,6 @@ onMounted(async() => {
     padding-bottom: 0.5rem;
   }
 
-  .stats-header h2 {
-    font-size: 1.25rem;
-  }
 
   .stats-section {
     padding: 0.75rem;
@@ -992,16 +1059,6 @@ onMounted(async() => {
     font-size: 0.875rem;
   }
 
-  .tab-label {
-    display: none;
-    /* Hide labels on very small screens, show only icons */
-  }
-
-  /* Show labels on active tab only */
-  .tab-button.active .tab-label {
-    display: inline;
-    font-size: 0.7rem;
-  }
 
   /* Optimize content spacing */
   .top-symbols-chart {
@@ -1138,7 +1195,7 @@ onMounted(async() => {
 
 @media (max-width: 480px) {
   .statistics-view {
-    padding: 0.5rem;
+    padding: 0;
   }
 
   .stats-header {
@@ -1146,9 +1203,6 @@ onMounted(async() => {
     padding-bottom: 0.75rem;
   }
 
-  .stats-header h2 {
-    font-size: 1.375rem;
-  }
 
   .stats-section {
     padding: 1rem;
@@ -1171,7 +1225,7 @@ onMounted(async() => {
     padding: 0.25rem;
     margin-bottom: 0.75rem;
     gap: 0.25rem;
-    border-radius: 6px;
+    border-radius: var(--radius-control);
   }
 
   .tab-button {
@@ -1212,7 +1266,7 @@ onMounted(async() => {
 
 @media (max-width: 768px) {
   .statistics-view {
-    padding: 0.75rem;
+    padding: 0;
   }
 
   .stats-section {

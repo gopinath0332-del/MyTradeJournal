@@ -72,7 +72,7 @@ const formatValue = (value) => {
 <style scoped>
 .horizontal-bar-chart {
   background: var(--bg-f8fafc);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1rem;
 }
 
@@ -142,7 +142,7 @@ const formatValue = (value) => {
   justify-content: center;
   width: 24px;
   height: 24px;
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
   border-radius: 50%;
   font-size: 0.75rem;
@@ -288,7 +288,7 @@ const formatValue = (value) => {
   }
 
   .bar-item:hover .item-rank {
-    background: #2563eb;
+    background: var(--color-accent);
   }
 }
 

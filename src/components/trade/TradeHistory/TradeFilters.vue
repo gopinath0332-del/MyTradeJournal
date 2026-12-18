@@ -99,83 +99,51 @@ const emitFilters = () => {
 <style scoped>
 .filters {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .filters {
-    flex-direction: row;
-    gap: 20px;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-  }
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .filter-group {
-  flex: 1;
-  min-width: auto;
-}
-
-@media (min-width: 768px) {
-  .filter-group {
-    min-width: 200px;
-  }
+  flex: 1 1 160px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .date-filter {
-  min-width: 200px;
+  flex-basis: 200px;
 }
 
-.filter-group label {
-  display: block;
-  margin-bottom: 5px;
+.filter-group label,
+.date-input label {
+  font-size: 12px;
   font-weight: 500;
+  color: var(--color-text-muted);
 }
 
-.filter-group select {
+.filter-group select,
+.date-input input[type="date"] {
   width: 100%;
-  padding: 12px;
-  border: 1px solid var(--bd-e2e8f0);
-  border-radius: 4px;
-  background-color: var(--bg-ffffff);
-  font-size: 16px;
-  min-height: 44px;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-@media (min-width: 768px) {
-  .filter-group select {
-    padding: 8px;
-    font-size: 14px;
-    min-height: auto;
-  }
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
 }
 
 .custom-date-range {
-  margin-top: 10px;
+  margin-top: 8px;
   display: flex;
   gap: 10px;
 }
 
 .date-input {
   flex: 1;
-}
-
-.date-input label {
-  display: block;
-  font-size: 0.9em;
-  margin-bottom: 4px;
-}
-
-.date-input input[type="date"] {
-  width: 100%;
-  padding: 6px;
-  border: 1px solid var(--bd-dddddd);
-  border-radius: 4px;
-  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 </style>

@@ -168,7 +168,7 @@ const bottomMindset = computed(() => {
 .chart-section {
   background: var(--bg-f9fafb);
   padding: 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -209,7 +209,7 @@ const bottomMindset = computed(() => {
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
 }
 

@@ -86,15 +86,14 @@ const handleContractInput = (event) => {
 <style scoped>
 .form-grid {
   display: grid;
-  grid-template-columns: 2fr 2fr 1fr 1.5fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
   margin-bottom: 1rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .form-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    grid-template-columns: 1fr;
   }
 }
 

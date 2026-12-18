@@ -338,7 +338,7 @@ function formatAmount(amount: number): string {
 
 .heatmap-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   border: 1px solid var(--bd-e5e7eb);
 }
@@ -357,7 +357,7 @@ function formatAmount(amount: number): string {
   align-items: center;
   justify-content: center;
   padding: 3rem 1rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
 }
 
 .empty-icon {
@@ -515,7 +515,7 @@ function formatAmount(amount: number): string {
   display: flex;
   justify-content: space-between;
   font-size: 0.65rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   margin-top: 2px;
   padding: 0 2px;
 }
@@ -541,14 +541,14 @@ function formatAmount(amount: number): string {
   gap: 0.25rem;
   padding: 0.625rem 0.75rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-f3f4f6);
 }
 
 .summary-label {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -564,7 +564,7 @@ function formatAmount(amount: number): string {
 }
 
 .summary-value.negative {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .summary-value.muted {
@@ -575,7 +575,7 @@ function formatAmount(amount: number): string {
 @media (max-width: 639px) {
   .heatmap-card {
     padding: 1rem;
-    border-radius: 6px;
+    border-radius: var(--radius-card);
   }
 
   .heatmap-title {

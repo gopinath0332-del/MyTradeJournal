@@ -574,14 +574,14 @@ input:focus {
 .btn-remove {
   background: none;
   border: none;
-  color: #ef4444;
+  color: var(--color-loss-text);
   font-size: 1.25rem;
   cursor: pointer;
   padding: 0 0.5rem;
 }
 
 .btn-remove:hover {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 /* MTF Specific Styles */
@@ -590,7 +590,7 @@ input:focus {
   padding: 1rem;
   background: var(--bg-fff7ed);
   border: 2px solid #f59e0b;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .mtf-section h3 {
@@ -614,7 +614,7 @@ input:focus {
 }
 
 .help-text a {
-  color: #3b82f6;
+  color: var(--color-accent-text);
   text-decoration: none;
   font-weight: 600;
 }
@@ -679,7 +679,7 @@ input:focus {
 }
 
 .summary-item .value.highlight-blue {
-  color: #2563eb;
+  color: var(--color-accent-text);
   border-left-color: #3b82f6;
 }
 
@@ -689,7 +689,7 @@ input:focus {
 }
 
 .summary-item .value.highlight-red {
-  color: #dc2626;
+  color: var(--color-loss-text);
   border-left-color: #ef4444;
 }
 
@@ -751,12 +751,12 @@ input[disabled] {
 }
 
 .security-warning a {
-  color: #2563eb;
+  color: var(--color-accent-text);
   text-decoration: underline;
   font-weight: 600;
 }
 
 .security-warning a:hover {
-  color: #1d4ed8;
+  color: var(--color-accent-text);
 }
 </style>

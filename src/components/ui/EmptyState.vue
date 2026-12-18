@@ -98,7 +98,7 @@ defineProps({
 }
 
 .empty-state-action {
-  background-color: #3b82f6;
+  background-color: var(--color-accent);
   color: white;
   border: none;
   border-radius: 0.375rem;
@@ -110,7 +110,7 @@ defineProps({
 }
 
 .empty-state-action:hover {
-  background-color: #2563eb;
+  background-color: var(--color-accent);
 }
 
 .empty-state-action:focus {

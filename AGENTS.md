@@ -68,7 +68,7 @@ src/
 │   ├── ui/                # VirtualScroll, LoadingSpinner, EmptyState, …
 │   └── *.vue              # Top-level views: Calendar, Heatmap, Statistics, Lessons, Profiles, Calculator
 ├── types/                 # Shared interfaces (index.ts = Trade etc., profile.ts, nlp.ts, …)
-├── utils/                 # cache.ts (TTL+LRU), tradeCalc.ts (P&L, open/closed, booking date; has tests), logger.ts, dateUtils.ts, …
+├── utils/                 # cache.ts (TTL+LRU), tradeCalc.ts (P&L, open/closed, booking date, profile ownership; has tests), money.ts (formatINR / formatSignedINR / pnlClass; has tests), logger.ts, dateUtils.ts, …
 ├── constants/strategies.js
 └── styles/
 firestore.rules            # Security rules: deploy changes via Firebase console/CLI
@@ -76,6 +76,9 @@ public/mtf-securities.json # Zerodha MTF leverage data used by utils/mtfLeverage
 ```
 
 Routes: `/dashboard`, `/history`, `/statistics`, `/calendar`, `/heatmap`, `/lessons`, `/profiles`, `/profile-migration`, `/trade`, `/trade/edit/:id`, `/calculator`, `/debug`.
+Deep links: `/trade?import=kite` opens the Kite import dialog; `/statistics?view=<tab id>` opens a Statistics view (e.g. `?view=cohort`); `/history?profitability=loss` filters History.
+
+Design tokens (colours, `--font-sans` / `--font-mono`, `--radius-card` / `--radius-control`) and shared classes (`.page-header`, `.page-title`, `.btn-primary`, `.btn-secondary`, `.num`, `.pnl-pos` / `.pnl-neg`, `.chip-mtf`, `.sr-only`) live in `src/styles/theme.css`. Use them instead of hex colours.
 
 ## Where to make common changes
 
@@ -97,7 +100,7 @@ Routes: `/dashboard`, `/history`, `/statistics`, `/calendar`, `/heatmap`, `/less
 
 **Money and numbers (mandatory)**
 - Show all money in the **Indian numbering system**: `₹1,23,456`, `-₹52,302`, `₹12.5 lakh`. Never US grouping, never `₹-500`.
-- Use `formatCurrency()` from `src/components/trade/TradeHistory/tradeHistoryUtils.ts`, or `Number(v).toLocaleString('en-IN')` / `Intl.NumberFormat('en-IN', …)`.
+- Use `formatINR()` / `formatSignedINR()` from `src/utils/money.ts` (signed: `+₹1,250`, `−₹52,302`), `formatCurrency()` from `src/components/trade/TradeHistory/tradeHistoryUtils.ts`, or `Intl.NumberFormat('en-IN', …)`.
 - Never call `toLocaleString()` without a locale, and never use `'en-US'`. Some older code still does; fix it when you touch it.
 
 **Code style**

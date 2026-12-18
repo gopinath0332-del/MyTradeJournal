@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { calcPnL, isOpenTrade, pnlDate, localToday } from './tradeCalc.ts'
+import { calcPnL, isOpenTrade, pnlDate, localToday, belongsToProfile } from './tradeCalc.ts'
 
 test('BUY and SELL P&L, with lot multiplier', () => {
   assert.equal(calcPnL({ type: 'BUY', entryPrice: 100, exitPrice: 110, lots: 10 }).amount, 100)
@@ -29,4 +29,12 @@ test('open / closed and booking date', () => {
 
 test('localToday uses the local date', () => {
   assert.equal(localToday(new Date(2026, 0, 2, 1, 0)), '2026-01-02')
+})
+
+test('trades without a profileId belong to the default profile only', () => {
+  assert.equal(belongsToProfile({ profileId: 'a' }, 'a', 'd'), true)
+  assert.equal(belongsToProfile({ profileId: 'a' }, 'b', 'd'), false)
+  assert.equal(belongsToProfile({}, 'd', 'd'), true)
+  assert.equal(belongsToProfile({ profileId: null }, 'a', 'd'), false)
+  assert.equal(belongsToProfile({}, 'a', null), false)
 })

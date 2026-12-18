@@ -1,6 +1,33 @@
 <template>
   <div class="trade-history">
-    <h2>Trade History</h2>
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Trade history</h1>
+        <p>Every trade in this profile. Open a row for its full breakdown.</p>
+      </div>
+      <RouterLink to="/trade?import=kite" class="btn-secondary">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        ><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+        Import from Kite
+      </RouterLink>
+      <RouterLink to="/trade" class="btn-primary">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        ><path d="M12 5v14M5 12h14" /></svg>
+        Log trade
+      </RouterLink>
+    </header>
 
     <!-- Tabs Component -->
     <TradeTabs
@@ -8,6 +35,19 @@
       :open-count="openTrades.length"
       :closed-count="closedTrades.length"
     />
+
+    <label class="search-box">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      ><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+      <span class="sr-only">Search trades</span>
+      <input v-model="search" type="search" placeholder="Search symbol, strategy, notes or lessons">
+    </label>
 
     <!-- Filters Component -->
     <TradeFilters
@@ -99,8 +139,9 @@ const allOpenTrades = ref([])   // All open trades regardless of date
 const uniqueSymbols = ref([])
 const sortKey = ref('entryDate')
 const sortDir = ref('desc')
-const activeTab = ref('open') // Default to open trades
 const route = useRoute()
+// Open trades by default; links that filter by outcome land on closed trades
+const activeTab = ref(route.query.profitability || route.query.outcome ? 'closed' : 'open')
 const isValidRouteDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
 const routeDate = typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date)
   ? route.query.date
@@ -267,9 +308,19 @@ const closedTrades = computed(() => {
   return sortedTrades.value.filter(trade => !isOpenTrade(trade))
 })
 
+// Free-text search over symbol, strategy, notes, remarks and lessons (client-side, no reload)
+const search = ref('')
+const matchesSearch = (trade) => {
+  const q = search.value.trim().toLowerCase()
+  if (!q) return true
+  return [trade.symbol, trade.strategy, trade.notes, trade.remarks, trade.lessons]
+    .some(field => typeof field === 'string' && field.toLowerCase().includes(q))
+}
+
 // Current tab trades based on active tab
 const currentTabTrades = computed(() => {
-  return activeTab.value === 'open' ? openTrades.value : closedTrades.value
+  const list = activeTab.value === 'open' ? openTrades.value : closedTrades.value
+  return list.filter(matchesSearch)
 })
 
 // Sort trades (filtering is now done server-side)
@@ -337,12 +388,46 @@ const deleteTrade = async(trade) => {
 
 <style scoped>
 .trade-history {
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1400px;
 }
 
-@media (min-width: 768px) {
-  .trade-history {
-    padding: 20px;
-  }
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.search-box:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.search-box svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+}
+
+.search-box input:focus-visible {
+  outline: none;
 }
 </style>

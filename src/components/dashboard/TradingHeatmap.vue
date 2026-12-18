@@ -27,7 +27,7 @@
       :full-height="true"
     />
 
-    <div v-else class="heatmap-container">
+    <div v-else ref="scroller" class="heatmap-container">
       <!-- Display each year's data -->
       <div v-for="yearData in heatmapData" :key="yearData.year" class="year-section">
         <div class="year-header">
@@ -64,16 +64,21 @@
         </div>
       </div>
 
-      <div class="heatmap-legend">
-        <span class="legend-label">Less</span>
-        <div class="legend-levels">
+      <div class="heatmap-legend" aria-label="Legend: red squares lost money, green made money; darker or brighter means a bigger day">
+        <span class="legend-label">Loss</span>
+        <div class="legend-levels" aria-hidden="true">
+          <div class="legend-cell loss-4" />
+          <div class="legend-cell loss-3" />
+          <div class="legend-cell loss-2" />
+          <div class="legend-cell loss-1" />
           <div class="legend-cell no-trade" />
           <div class="legend-cell intensity-1" />
           <div class="legend-cell intensity-2" />
           <div class="legend-cell intensity-3" />
           <div class="legend-cell intensity-4" />
         </div>
-        <span class="legend-label">More</span>
+        <span class="legend-label">Profit</span>
+        <span class="legend-label legend-note">Grey: no trades</span>
       </div>
     </div>
 
@@ -112,7 +117,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import EmptyState from '../ui/EmptyState.vue'
 import { useProfiles } from '@/composables/useProfiles'
@@ -138,6 +143,13 @@ const props = defineProps({
     default: () => {}
   }
 })
+
+// Open scrolled to the latest months: recent trades matter most, and January would otherwise fill the view
+const scroller = ref(null)
+watch(() => [props.heatmapData, props.isLoading], async() => {
+  await nextTick()
+  if (scroller.value) scroller.value.scrollLeft = scroller.value.scrollWidth
+}, { immediate: true })
 
 // Extract available years from heatmap data
 const availableYears = computed(() => {
@@ -201,7 +213,7 @@ const hideTooltip = () => {
   margin: 2rem 0;
   padding: 1.5rem;
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -238,22 +250,22 @@ const hideTooltip = () => {
 }
 
 .error-state {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .retry-button {
   margin-top: 1rem;
   padding: 0.5rem 1rem;
-  background-color: #3b82f6;
+  background-color: var(--color-accent);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-size: 0.875rem;
 }
 
 .retry-button:hover {
-  background-color: #2563eb;
+  background-color: var(--color-accent);
 }
 
 .year-section {
@@ -405,6 +417,7 @@ const hideTooltip = () => {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 4px;
   margin-top: 1rem;
   font-size: 11px;
@@ -462,6 +475,20 @@ const hideTooltip = () => {
 :root[data-theme='dark'] .legend-cell.intensity-4 {
   background-color: #39d353;
 }
+
+.legend-cell.loss-1 { background-color: var(--bg-fecaca); }
+.legend-cell.loss-2 { background-color: var(--bg-fca5a5); }
+.legend-cell.loss-3 { background-color: #ef4444; }
+.legend-cell.loss-4 { background-color: #dc2626; }
+
+.legend-note {
+  margin-left: 12px;
+}
+
+:root[data-theme='dark'] .legend-cell.loss-1 { background-color: #4c1d1d; }
+:root[data-theme='dark'] .legend-cell.loss-2 { background-color: #7f1d1d; }
+:root[data-theme='dark'] .legend-cell.loss-3 { background-color: #dc2626; }
+:root[data-theme='dark'] .legend-cell.loss-4 { background-color: #ef4444; }
 
 :root[data-theme='dark'] .day-cell.loss.intensity-1 {
   background-color: #4c1d1d;
@@ -543,11 +570,11 @@ const hideTooltip = () => {
 }
 
 .profit-text {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .loss-text {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .neutral-text {

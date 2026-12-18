@@ -60,11 +60,11 @@
             <div class="metric-block">
               <div class="metric-labels">
                 <span class="label-profit">{{ formatAmount(row.grossProfit) }}</span>
-                <span class="label-loss">- {{ formatAmount(row.grossLoss) }}</span>
+                <span class="label-loss">−{{ formatAmount(row.grossLoss) }}</span>
               </div>
               <div
                 class="dual-bar"
-                :title="`Net P&L: ${row.netPnL >= 0 ? '+' : '-'}${formatAmount(Math.abs(row.netPnL))}`"
+                :title="`Net P&L: ${row.netPnL >= 0 ? '+' : '−'}${formatAmount(Math.abs(row.netPnL))}`"
               >
                 <div
                   v-if="row.grossProfit > 0"
@@ -143,7 +143,7 @@
       <div class="tooltip-title">{{ tooltip.title }}</div>
       <div v-if="tooltip.hasTrades" class="tooltip-body">
         <div class="tooltip-pnl" :class="tooltip.pnl >= 0 ? 'positive' : 'negative'">
-          {{ tooltip.pnl >= 0 ? '+' : '-' }}{{ formatAmount(Math.abs(tooltip.pnl)) }}
+          {{ tooltip.pnl >= 0 ? '+' : '−' }}{{ formatAmount(Math.abs(tooltip.pnl)) }}
         </div>
         <div class="tooltip-meta">
           {{ tooltip.trades }} {{ tooltip.trades === 1 ? 'trade' : 'trades' }} ({{ tooltip.hits }}W / {{ tooltip.misses }}L)
@@ -476,7 +476,7 @@ const formatAmount = (amount: number): string => {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   }).format(amount)
-  return `${symbol} ${formatted}`
+  return `${symbol}${formatted}`
 }
 
 const tooltip = ref({
@@ -521,7 +521,7 @@ const formatSignedCurrency = (amount: number, decimals = 0): string => {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals
   }).format(Math.abs(amount))
-  const sign = amount < 0 ? '-' : ''
+  const sign = amount < 0 ? '−' : amount > 0 ? '+' : ''
   return `${sign}${symbol}${absFormatted}`
 }
 
@@ -618,7 +618,6 @@ const onTileLeave = () => {
 <style scoped>
 .yearly-pnl-overview {
   width: 100%;
-  margin-bottom: 1.5rem;
 }
 
 .overview-loading,
@@ -632,19 +631,19 @@ const onTileLeave = () => {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
   border-radius: 6px;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 0.925rem;
 }
 
 .overview-error {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .retry-btn {
   padding: 0.35rem 0.75rem;
   min-height: auto;
   font-size: 0.825rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-f1f5f9);
   color: var(--fg-334155);
   border: 1px solid var(--bd-cbd5e1);
@@ -681,7 +680,7 @@ const onTileLeave = () => {
   min-width: 0;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
@@ -723,7 +722,7 @@ const onTileLeave = () => {
 
 .card-subtitle {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 /* Left Panel: Year Rows */
@@ -760,7 +759,7 @@ const onTileLeave = () => {
 .year-label {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -796,7 +795,7 @@ const onTileLeave = () => {
 }
 
 .label-loss {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .dual-bar {
@@ -860,7 +859,7 @@ const onTileLeave = () => {
 .tile-year-label {
   font-size: 0.76rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -901,7 +900,7 @@ const onTileLeave = () => {
   text-align: center;
   font-size: 0.7rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 /* Floating Tooltip */
@@ -935,13 +934,13 @@ const onTileLeave = () => {
 }
 
 .tooltip-pnl.negative {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .tooltip-meta,
 .tooltip-empty {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 /* Detailed Monthly Breakdown Modal */
@@ -961,7 +960,7 @@ const onTileLeave = () => {
   max-width: 400px;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.35rem;
 }
 
@@ -994,7 +993,7 @@ const onTileLeave = () => {
   display: inline-block;
   font-size: 0.78rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--color-text-muted);
   background: var(--bg-f1f5f9);
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
@@ -1004,7 +1003,7 @@ const onTileLeave = () => {
   background: var(--bg-f1f5f9);
   color: var(--fg-475569);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   width: 32px;
   height: 32px;
   min-height: 32px;
@@ -1035,7 +1034,7 @@ const onTileLeave = () => {
 }
 
 .stat-label {
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 
@@ -1050,7 +1049,7 @@ const onTileLeave = () => {
 }
 
 .stat-value.negative {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .stat-value.neutral {

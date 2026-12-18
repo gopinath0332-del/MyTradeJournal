@@ -228,7 +228,7 @@ const testTradeService = async() => {
   margin-bottom: 20px;
   padding: 15px;
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-d1d5db);
 }
 
@@ -256,7 +256,7 @@ const testTradeService = async() => {
 }
 
 .error {
-  color: #dc2626;
+  color: var(--color-loss-text);
   font-weight: bold;
 }
 
@@ -265,11 +265,11 @@ const testTradeService = async() => {
 }
 
 .test-btn {
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
   border: none;
   padding: 10px 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-weight: bold;
 }
@@ -280,7 +280,7 @@ const testTradeService = async() => {
 }
 
 .test-btn:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--color-accent);
 }
 
 .test-result {

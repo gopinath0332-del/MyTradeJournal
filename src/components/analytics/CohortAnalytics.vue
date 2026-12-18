@@ -477,7 +477,7 @@ onMounted(async() => {
 }
 
 .score-value.good {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .score-value.neutral {
@@ -489,7 +489,7 @@ onMounted(async() => {
 }
 
 .score-value.warning {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 /* Cohort Periods */
@@ -502,7 +502,7 @@ onMounted(async() => {
 
 .period-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -554,17 +554,17 @@ onMounted(async() => {
 }
 
 .stat-value.positive {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .stat-value.negative {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 /* Insights */
 .insights-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -585,7 +585,7 @@ onMounted(async() => {
 .insight-card {
   padding: 1rem;
   background: var(--bg-fef3c7);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   font-size: 0.875rem;
   color: var(--fg-78350f);
   font-weight: 500;
@@ -629,7 +629,7 @@ onMounted(async() => {
 
 .metric-card {
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 2px solid var(--bd-e5e7eb);
   background: var(--bg-f9fafb);
 }
@@ -659,7 +659,7 @@ onMounted(async() => {
 
 .significance-badge {
   padding: 0.125rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -737,7 +737,7 @@ onMounted(async() => {
   padding: 0.5rem 1rem;
   background: var(--bg-f3f4f6);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.875rem;
   color: var(--fg-374151);
 }
@@ -745,7 +745,7 @@ onMounted(async() => {
 /* Evolution Chart */
 .evolution-chart {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -794,7 +794,7 @@ onMounted(async() => {
 }
 
 .bar.early {
-  background: #3b82f6;
+  background: var(--color-accent);
 }
 
 .bar.recent {
@@ -830,7 +830,7 @@ onMounted(async() => {
 }
 
 .legend-color.early {
-  background: #3b82f6;
+  background: var(--color-accent);
 }
 
 .legend-color.recent {

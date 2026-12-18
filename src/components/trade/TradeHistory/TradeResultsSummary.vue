@@ -24,7 +24,7 @@
               'loss': netProfit < 0
             }"
           >
-            Net P&L: {{ formatVal(netProfit) }}
+            Net P&amp;L <span class="num">{{ formatSignedINR(netProfit) }}</span>
           </div>
           <div v-if="activeTab === 'open'" class="metric-item invested-total">
             Invested Total: {{ formatVal(totalCapitalUsed) }}
@@ -38,6 +38,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { formatCurrency } from './tradeHistoryUtils'
+import { formatSignedINR } from '@/utils/money'
 import { useProfiles } from '@/composables/useProfiles'
 
 const { currencySymbol } = useProfiles()
@@ -80,11 +81,10 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 
 <style scoped>
 .results-summary {
-  margin: 1rem 0;
-  padding: 1rem;
-  background-color: var(--bg-f8fafc);
-  border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
+  padding: 12px 18px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
 .summary-container {
@@ -94,10 +94,6 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 }
 
 @media (min-width: 768px) {
-  .results-summary {
-    margin: 20px 0;
-    padding: 1.25rem;
-  }
 
   .summary-container {
     flex-direction: row;
@@ -156,12 +152,12 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 
 .net-profit.profit {
   background-color: rgba(37, 99, 235, 0.1);
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .net-profit.loss {
   background-color: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .invested-total {
@@ -171,17 +167,17 @@ const formatVal = (val: number | null | undefined) => formatCurrency(val, curren
 
 .profit-count {
   background-color: rgba(37, 99, 235, 0.1);
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .loss-count {
   background-color: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .breakeven-count {
   background-color: rgba(100, 116, 139, 0.1);
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 767px) {

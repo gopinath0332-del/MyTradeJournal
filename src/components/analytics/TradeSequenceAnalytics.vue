@@ -409,7 +409,7 @@ onMounted(async() => {
 .current-status-card,
 .prediction-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -432,7 +432,7 @@ onMounted(async() => {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-weight: 600;
   font-size: 1.125rem;
 }
@@ -469,11 +469,11 @@ onMounted(async() => {
 }
 
 .streak-pnl.win {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .streak-pnl.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .prediction-bars {
@@ -500,7 +500,7 @@ onMounted(async() => {
   flex: 1;
   height: 24px;
   background: var(--bg-f3f4f6);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -546,14 +546,14 @@ onMounted(async() => {
 }
 
 .sample-size {
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   margin-left: auto;
 }
 
 /* Transition Matrix */
 .transition-matrix-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -652,7 +652,7 @@ onMounted(async() => {
 /* Streak Analysis */
 .streak-analysis-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -672,7 +672,7 @@ onMounted(async() => {
 
 .streak-card {
   padding: 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   text-align: center;
 }
 
@@ -715,7 +715,7 @@ onMounted(async() => {
 }
 
 .streak-card.loss .streak-pnl {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .streak-dates {
@@ -751,7 +751,7 @@ onMounted(async() => {
 /* Patterns Section */
 .patterns-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -779,7 +779,7 @@ onMounted(async() => {
   padding: 1rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -837,17 +837,17 @@ onMounted(async() => {
 }
 
 .pattern-pnl.positive {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .pattern-pnl.negative {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 /* Timeline Section */
 .timeline-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }

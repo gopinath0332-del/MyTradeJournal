@@ -1,6 +1,6 @@
 <template>
   <div class="trade-summary">
-    <h3>Trade Summary</h3>
+    <h3>Charges &amp; P&amp;L</h3>
     <div class="summary-row">
       <div class="summary-label">P&L Amount:</div>
       <div class="summary-value">
@@ -104,18 +104,17 @@ const handlePnLAmountChange = (event) => {
 
 <style scoped>
 .trade-summary {
-  background-color: var(--bg-f8fafc);
-  border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
-  padding: 1rem;
-  margin-bottom: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
 }
 
 .trade-summary h3 {
-  margin: 0 0 1rem 0;
-  font-size: 1.125rem;
+  margin: 0 0 14px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--text-color);
+  color: var(--color-text);
 }
 
 .summary-row {
@@ -168,11 +167,11 @@ const handlePnLAmountChange = (event) => {
 }
 
 .profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 @media (max-width: 768px) {

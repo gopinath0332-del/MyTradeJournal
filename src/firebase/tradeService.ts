@@ -8,13 +8,14 @@ import {
   getDocs,
   query,
   orderBy,
-  where
+  where,
+  writeBatch
 } from 'firebase/firestore'
 import { db } from './config'
 import { logger } from '@/utils/logger'
 import { cacheService } from '@/utils/cache'
 import { formatToISODate } from '@/utils/dateUtils'
-import { pnlDate } from '@/utils/tradeCalc'
+import { pnlDate, belongsToProfile } from '@/utils/tradeCalc'
 import { profileService } from './profileService'
 import { authService } from './authService'
 import type { Trade, TradeFilters } from '@/types'
@@ -82,15 +83,36 @@ export const tradeService = {
     // Get default profile ID for comparison
     const defaultProfileId = await this._getDefaultProfileId()
 
-    return trades.filter(trade => {
-      // If trade has a profileId, match it directly
-      if (trade.profileId) {
-        return trade.profileId === profileId
-      }
+    return trades.filter(trade => belongsToProfile(trade, profileId, defaultProfileId))
+  },
 
-      // If trade has no profileId, it belongs to the default profile
-      return profileId === defaultProfileId
-    })
+  // Every trade of the signed-in user that belongs to a profile (ignores the active profile)
+  async getProfileTrades(profileId: string): Promise<Trade[]> {
+    const userId = authService.getCurrentUserId()
+    if (!userId) throw new Error('User must be authenticated to access trades')
+    const snapshot = await getDocs(query(collection(db, COLLECTION_NAME), where('userId', '==', userId)))
+    const defaultProfileId = await this._getDefaultProfileId()
+    return snapshot.docs
+      .map(d => ({ id: d.id, ...d.data() }) as Trade)
+      .filter(trade => belongsToProfile(trade, profileId, defaultProfileId))
+  },
+
+  // Move all of a profile's trades to another profile (used before deleting a profile)
+  async moveProfileTrades(fromProfileId: string, toProfileId: string): Promise<number> {
+    const trades = await this.getProfileTrades(fromProfileId)
+    // Firestore batches hold at most 500 writes
+    for (let i = 0; i < trades.length; i += 450) {
+      const batch = writeBatch(db)
+      trades.slice(i, i + 450).forEach(trade => {
+        batch.update(doc(db, COLLECTION_NAME, trade.id as string), { profileId: toProfileId })
+      })
+      await batch.commit()
+    }
+    // Trades without a profileId now carry one, so the default-profile guess must be redone
+    this._defaultProfileId = null
+    this._invalidateTradesCaches()
+    logger.info(`Moved ${trades.length} trades from ${fromProfileId} to ${toProfileId}`, 'tradeService')
+    return trades.length
   },
 
   // Create a new trade

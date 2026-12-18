@@ -271,7 +271,7 @@ const formatCurrency = (amount: number) => {
 
 .no-trade {
   background-color: var(--bg-f3f4f6);
-  color: #94a3b8;
+  color: var(--color-text-subtle);
 }
 
 .profit {
@@ -307,7 +307,7 @@ const formatCurrency = (amount: number) => {
 .legend-box {
   width: 16px;
   height: 16px;
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
 }
 
@@ -347,11 +347,11 @@ const formatCurrency = (amount: number) => {
 }
 
 .profit-text { color: var(--fg-16a34a); }
-.loss-text { color: #dc2626; }
+.loss-text { color: var(--color-loss-text); }
 
 .tooltip-trades {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-style: italic;
 }
 </style>

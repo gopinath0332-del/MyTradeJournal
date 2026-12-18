@@ -878,7 +878,7 @@ onMounted(async() => {
   align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border-left: 4px solid;
 }
 
@@ -926,7 +926,7 @@ onMounted(async() => {
 
 .status-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.25rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -958,7 +958,7 @@ onMounted(async() => {
 }
 
 .status-value.critical {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .status-value.warning {
@@ -966,19 +966,19 @@ onMounted(async() => {
 }
 
 .status-value.normal {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .status-info {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   margin-top: 0.25rem;
 }
 
 /* Charts */
 .chart-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   border: 1px solid var(--bd-f1f5f9);
@@ -1143,7 +1143,7 @@ onMounted(async() => {
 
 .tooltip-header {
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1171,7 +1171,7 @@ onMounted(async() => {
 }
 
 .tooltip-val.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .chart-legend {
@@ -1179,7 +1179,7 @@ onMounted(async() => {
   align-items: center;
   gap: 1.25rem;
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 
@@ -1225,7 +1225,7 @@ onMounted(async() => {
 
 .cusum-chart {
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1rem;
 }
 
@@ -1255,7 +1255,7 @@ onMounted(async() => {
 /* Events */
 .events-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -1275,7 +1275,7 @@ onMounted(async() => {
 
 .event-card {
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 2px solid;
 }
 
@@ -1314,7 +1314,7 @@ onMounted(async() => {
 
 .severity-badge {
   padding: 0.125rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1357,7 +1357,7 @@ onMounted(async() => {
 /* Timeline */
 .regime-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -1423,7 +1423,7 @@ onMounted(async() => {
   flex: 1;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .timeline-header {
@@ -1440,7 +1440,7 @@ onMounted(async() => {
 
 .confidence-badge {
   padding: 0.125rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-dbeafe);
   color: #1e40af;
   font-size: 0.625rem;
@@ -1454,7 +1454,7 @@ onMounted(async() => {
 }
 
 .timeline-change .arrow {
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   margin: 0 0.5rem;
 }
 
@@ -1466,7 +1466,7 @@ onMounted(async() => {
 /* Stats Summary */
 .stats-summary {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
 }

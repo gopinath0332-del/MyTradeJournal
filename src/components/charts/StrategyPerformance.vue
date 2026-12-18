@@ -160,7 +160,7 @@ const getStrategyClass = (strategyName) => {
 .strategy-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   transition: all 0.3s ease;
   position: relative;
@@ -289,7 +289,7 @@ const getStrategyClass = (strategyName) => {
 }
 
 .negative {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .neutral {
@@ -305,7 +305,7 @@ const getStrategyClass = (strategyName) => {
 
 .win-rate.good,
 .bar-fill.good {
-  color: #10b981;
+  color: var(--color-profit-text);
   background-color: #10b981;
 }
 
@@ -317,7 +317,7 @@ const getStrategyClass = (strategyName) => {
 
 .win-rate.poor,
 .bar-fill.poor {
-  color: #ef4444;
+  color: var(--color-loss-text);
   background-color: #ef4444;
 }
 
@@ -327,7 +327,7 @@ const getStrategyClass = (strategyName) => {
 }
 
 .good {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .fair {
@@ -335,7 +335,7 @@ const getStrategyClass = (strategyName) => {
 }
 
 .poor {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .no-data-message {

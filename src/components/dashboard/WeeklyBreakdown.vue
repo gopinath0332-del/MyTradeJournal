@@ -213,7 +213,7 @@ const monthNames = [
 .month-selector select {
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   background: var(--bg-ffffff);
   color: var(--text-color);
   font-size: 0.9rem;
@@ -250,7 +250,7 @@ const monthNames = [
 .weekly-card {
   background-color: var(--bg-ffffff);
   border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1rem;
   transition: all 0.2s ease;
   min-height: 140px;
@@ -310,11 +310,11 @@ const monthNames = [
 }
 
 .weekly-stat .stat-value.positive {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .weekly-stat .stat-value.negative {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .weekly-stat .stat-value.neutral {
@@ -347,12 +347,12 @@ const monthNames = [
 
 .wins {
   background: rgba(0, 200, 83, 0.1);
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .losses {
   background: rgba(213, 0, 0, 0.1);
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .loader-container {
@@ -361,7 +361,7 @@ const monthNames = [
   align-items: center;
   padding: 2rem;
   background: var(--bg-ffffff-a90);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   position: relative;
 }
 
@@ -371,14 +371,14 @@ const monthNames = [
   align-items: center;
   padding: 2rem;
   background: var(--bg-ffffff-a90);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   position: relative;
 }
 
 .error-card {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-fecaca);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 2rem;
   text-align: center;
   max-width: 300px;
@@ -390,7 +390,7 @@ const monthNames = [
 }
 
 .error-message {
-  color: #dc2626;
+  color: var(--color-loss-text);
   margin-bottom: 1rem;
   font-weight: 500;
 }
@@ -400,7 +400,7 @@ const monthNames = [
   color: white;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-weight: 500;
   transition: background 0.2s;

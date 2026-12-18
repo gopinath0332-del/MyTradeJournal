@@ -1,38 +1,36 @@
 <template>
-  <div v-if="isCryptoProfile" class="trade-counter-card" :class="urgencyClass">
-    <div class="counter-header">
-      <div class="counter-title-row">
-        <h3 class="counter-title">Trades Remaining</h3>
-      </div>
-      <button
-        class="reset-btn"
-        title="Reset trade counter"
-        @click="showResetConfirm = true"
-      >
-        <span class="reset-icon">↻</span>
-      </button>
+  <div v-if="isCryptoProfile" class="trade-counter" :class="urgencyClass">
+    <span class="counter-label">Trades left</span>
+    <span class="counter-value num">
+      <strong>{{ remainingTrades }}</strong><span class="counter-max">/{{ maxTrades }}</span>
+    </span>
+    <div
+      class="progress-track"
+      role="progressbar"
+      :aria-valuenow="usedTrades"
+      aria-valuemin="0"
+      :aria-valuemax="maxTrades"
+      :aria-label="`${usedTrades} of ${maxTrades} trades used`"
+    >
+      <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
     </div>
-
-    <div class="counter-body">
-      <div class="counter-display">
-        <span class="counter-value" :class="urgencyClass">{{ remainingTrades }}</span>
-        <span class="counter-separator">/</span>
-        <span class="counter-max">{{ maxTrades }}</span>
-      </div>
-
-      <!-- Progress bar (inverted - shows how many are used) -->
-      <div class="progress-track">
-        <div
-          class="progress-fill"
-          :class="urgencyClass"
-          :style="{ width: progressPercent + '%' }"
-        />
-      </div>
-      <div class="progress-label">
-        <span>{{ usedTrades }} trades taken</span>
-        <span>{{ progressPercent }}% used</span>
-      </div>
-    </div>
+    <span class="counter-used">{{ usedTrades }} used · {{ progressPercent }}%</span>
+    <button
+      class="reset-btn"
+      title="Reset trade counter"
+      aria-label="Reset trade counter"
+      @click="showResetConfirm = true"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      ><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+    </button>
 
     <!-- Reset Confirmation Modal -->
     <Teleport to="body">
@@ -69,10 +67,12 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useProfiles } from '@/composables/useProfiles'
+import { useEscapeKey } from '@/composables/useEscapeKey'
 
 const { activeProfile, updateProfile } = useProfiles()
 
 const showResetConfirm = ref(false)
+useEscapeKey(() => showResetConfirm.value, () => { showResetConfirm.value = false })
 const resetValue = ref(100)
 
 // Show trade counter only when explicitly enabled via the profile setting flag
@@ -152,190 +152,101 @@ defineExpose({ decrementCounter })
 </script>
 
 <style scoped>
-.trade-counter-card {
-  background: var(--bg-ffffff);
-  border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
-  padding: 1.25rem;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.trade-counter-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #10b981;
-  transition: background 0.3s ease;
-}
-
-.trade-counter-card.caution::before {
-  background: #f59e0b;
-}
-
-.trade-counter-card.warning::before {
-  background: #f59e0b;
-}
-
-.trade-counter-card.critical::before {
-  background: #ef4444;
-}
-
-.trade-counter-card.depleted::before {
-  background: #64748b;
-}
-
-.trade-counter-card:hover {
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
-/* Header */
-.counter-header {
+/* One slim row: the count matters, not the space */
+.trade-counter {
+  --tc: var(--color-profit);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
+  gap: 8px 14px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
-.counter-title-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.trade-counter.caution { --tc: var(--color-warning); }
+.trade-counter.warning { --tc: var(--color-warning); }
+.trade-counter.critical,
+.trade-counter.depleted { --tc: var(--color-loss); }
+
+.counter-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
-.counter-icon {
-  font-size: 1.25rem;
-}
-
-.counter-title {
-  margin: 0;
-  font-size: 0.875rem;
+.counter-value strong {
+  font-size: 18px;
   font-weight: 600;
-  color: var(--fg-475569);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.reset-btn {
-  background: var(--bg-f1f5f9);
-  border: 1px solid var(--bd-e2e8f0);
-  border-radius: 6px;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  color: #64748b;
-}
-
-.reset-btn:hover {
-  background: var(--bg-e2e8f0);
-  color: var(--fg-334155);
-}
-
-.reset-icon {
-  font-size: 1.125rem;
-  font-weight: bold;
-  line-height: 1;
-}
-
-/* Counter Display */
-.counter-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.counter-display {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.25rem;
-}
-
-.counter-value {
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1;
-  color: #10b981;
-  transition: color 0.3s ease;
-}
-
-.counter-value.caution {
-  color: #f59e0b;
-}
-
-.counter-value.warning {
-  color: #f59e0b;
-}
-
-.counter-value.critical {
-  color: #ef4444;
-}
-
-.counter-value.depleted {
-  color: var(--fg-6b7280);
-}
-
-.counter-separator {
-  font-size: 1.5rem;
-  color: #94a3b8;
-  font-weight: 300;
+  color: var(--tc);
 }
 
 .counter-max {
-  font-size: 1.25rem;
-  color: #94a3b8;
-  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-text-muted);
 }
 
-/* Progress Bar */
 .progress-track {
-  background: var(--bg-e2e8f0);
-  border-radius: 100px;
-  height: 8px;
+  flex: 1 1 120px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-strong);
   overflow: hidden;
-  width: 100%;
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 100px;
-  background: #10b981;
-  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  border-radius: inherit;
+  background: var(--tc);
+  transition: width 0.3s ease;
 }
 
-.progress-fill.caution {
-  background: #f59e0b;
+.counter-used {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
-.progress-fill.warning {
-  background: #f59e0b;
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
 }
 
-.progress-fill.critical {
-  background: #ef4444;
+.reset-btn:hover {
+  background: var(--color-surface-strong);
+  color: var(--color-text);
 }
 
-.progress-fill.depleted {
-  background: #64748b;
+.reset-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: #64748b;
-  font-weight: 500;
+/* phones: bar takes its own line under the count */
+@media (max-width: 480px) {
+  .progress-track {
+    order: 5;
+    flex-basis: 100%;
+  }
+
+  .counter-used {
+    display: none;
+  }
+
+  .reset-btn {
+    margin-left: auto;
+  }
 }
 
-/* Reset Modal */
 .reset-overlay {
   position: fixed;
   inset: 0;
@@ -349,7 +260,7 @@ defineExpose({ decrementCounter })
 
 .reset-modal {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   max-width: 380px;
   width: 100%;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -386,7 +297,7 @@ defineExpose({ decrementCounter })
   width: 100px;
   padding: 0.625rem 0.75rem;
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 1.25rem;
   font-weight: 600;
   text-align: center;
@@ -416,7 +327,7 @@ defineExpose({ decrementCounter })
 .btn-cancel {
   padding: 0.5rem 1.25rem;
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-ffffff);
   color: var(--fg-374151);
   cursor: pointer;
@@ -431,7 +342,7 @@ defineExpose({ decrementCounter })
 .btn-reset {
   padding: 0.5rem 1.25rem;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #10b981;
   color: #ffffff;
   cursor: pointer;

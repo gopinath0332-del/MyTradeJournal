@@ -566,11 +566,11 @@ onMounted(() => {
 
 .view-toggle .toggle-btn:hover {
   border-color: #3b82f6;
-  color: #3b82f6;
+  color: var(--color-accent-text);
 }
 
 .view-toggle .toggle-btn.active {
-  background: #3b82f6;
+  background: var(--color-accent);
   border-color: #3b82f6;
   color: white;
 }
@@ -708,7 +708,7 @@ onMounted(() => {
   transition: all 0.2s ease;
   border-radius: 2px 2px 0 0;
   position: relative;
-  background: #3b82f6;
+  background: var(--color-accent);
 }
 
 .distribution-bin:hover {
@@ -860,11 +860,11 @@ onMounted(() => {
 
 /* Value color classes */
 .positive {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .negative {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .neutral {

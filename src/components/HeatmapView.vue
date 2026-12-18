@@ -1,8 +1,11 @@
 <template>
   <div class="heatmap-view">
-    <div class="heatmap-header">
-      <h2>Trading Heatmap</h2>
-    </div>
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Heatmap</h1>
+        <p>Every trading day at a glance. Green days made money, red days lost; darker means a bigger day.</p>
+      </div>
+    </header>
 
     <YearlyPnLOverview
       v-if="availableYears.length > 0"
@@ -61,47 +64,17 @@ onUnmounted(() => {
 
 <style scoped>
 .heatmap-view {
-  padding: 1rem;
-}
-
-@media (min-width: 768px) {
-  .heatmap-view {
-    padding: 2rem;
-  }
-}
-
-.heatmap-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-@media (min-width: 768px) {
-  .heatmap-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-.heatmap-header h2 {
-  font-size: 1.5rem;
-  margin: 0;
-  color: var(--fg-333333);
-}
-
-@media (min-width: 768px) {
-  .heatmap-header h2 {
-    font-size: 2rem;
-  }
+  gap: 20px;
+  max-width: 1400px;
 }
 
 .no-data {
   text-align: center;
-  color: var(--fg-6b7280);
-  padding: 3rem;
-  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  padding: 48px 16px;
+  border-radius: var(--radius-card);
+  border: 1px dashed var(--color-border-strong);
 }
 </style>

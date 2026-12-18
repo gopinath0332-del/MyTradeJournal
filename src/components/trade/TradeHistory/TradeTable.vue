@@ -22,84 +22,125 @@
             Type
             <span class="sort-arrow">{{ getSortArrow('type') }}</span>
           </th>
-          <th :class="{ active: sortKey === 'entryPrice' }" @click="$emit('sort', 'entryPrice')">
-            Entry Price
+          <th class="r" :class="{ active: sortKey === 'entryPrice' }" @click="$emit('sort', 'entryPrice')">
+            Entry
             <span class="sort-arrow">{{ getSortArrow('entryPrice') }}</span>
           </th>
-          <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'lots' }" @click="$emit('sort', 'lots')">
+          <th
+            v-if="activeTab === 'open'"
+            class="r"
+            :class="{ active: sortKey === 'lots' }"
+            @click="$emit('sort', 'lots')"
+          >
             Qty
             <span class="sort-arrow">{{ getSortArrow('lots') }}</span>
           </th>
-          <th v-if="activeTab !== 'open'" :class="{ active: sortKey === 'exitPrice' }" @click="$emit('sort', 'exitPrice')">
-            Exit Price
+          <th
+            v-if="activeTab !== 'open'"
+            class="r"
+            :class="{ active: sortKey === 'exitPrice' }"
+            @click="$emit('sort', 'exitPrice')"
+          >
+            Exit
             <span class="sort-arrow">{{ getSortArrow('exitPrice') }}</span>
           </th>
-          <th v-if="activeTab !== 'open'" :class="{ active: sortKey === 'pnlPercentage' }" @click="$emit('sort', 'pnlPercentage')">
-            Return %
+          <th
+            v-if="activeTab !== 'open'"
+            class="r"
+            :class="{ active: sortKey === 'pnlAmount' }"
+            @click="$emit('sort', 'pnlAmount')"
+          >
+            P&amp;L
+            <span class="sort-arrow">{{ getSortArrow('pnlAmount') }}</span>
+          </th>
+          <th
+            v-if="activeTab !== 'open'"
+            class="r"
+            :class="{ active: sortKey === 'pnlPercentage' }"
+            @click="$emit('sort', 'pnlPercentage')"
+          >
+            Return
             <span class="sort-arrow">{{ getSortArrow('pnlPercentage') }}</span>
           </th>
-          <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'capitalUsed' }" @click="$emit('sort', 'capitalUsed')">
-            Capital Used
+          <th
+            v-if="activeTab === 'open'"
+            class="r"
+            :class="{ active: sortKey === 'capitalUsed' }"
+            @click="$emit('sort', 'capitalUsed')"
+          >
+            Capital used
             <span class="sort-arrow">{{ getSortArrow('capitalUsed') }}</span>
           </th>
-          <th v-if="activeTab === 'open'" :class="{ active: sortKey === 'weight' }" @click="$emit('sort', 'weight')">
-            Weight %
+          <th
+            v-if="activeTab === 'open'"
+            class="r"
+            :class="{ active: sortKey === 'weight' }"
+            @click="$emit('sort', 'weight')"
+          >
+            Weight
             <span class="sort-arrow">{{ getSortArrow('weight') }}</span>
           </th>
-          <th :class="{ active: sortKey === 'daysHeld' }" @click="$emit('sort', 'daysHeld')">
+          <th class="r" :class="{ active: sortKey === 'daysHeld' }" @click="$emit('sort', 'daysHeld')">
             Days
             <span class="sort-arrow">{{ getSortArrow('daysHeld') }}</span>
           </th>
-          <th>Actions</th>
+          <th><span class="sr-only">Actions</span></th>
         </tr>
       </thead>
       <tbody>
         <tr
           v-for="trade in trades"
           :key="trade.id"
-          :class="{ 'profit': trade.pnlAmount > 0, 'loss': trade.pnlAmount < 0 }"
+          class="trade-row"
+          @click="$emit('view', trade)"
         >
-          <td>{{ formatDate(trade.entryDate) }}</td>
+          <td class="num muted">{{ formatDate(trade.entryDate) }}</td>
           <td>
-            {{ trade.symbol }}
-            <span v-if="trade.failureModes && trade.failureModes.length > 0" class="failure-indicator" title="Has failure analysis" />
+            <span class="symbol-cell">
+              <span class="symbol">{{ trade.symbol }}</span>
+              <span v-if="trade.fundingType === 'MTF'" class="chip-mtf">MTF</span>
+              <span v-if="trade.failureModes && trade.failureModes.length > 0" class="failure-indicator" title="Has failure analysis">●<span class="sr-only">Has failure analysis</span></span>
+            </span>
           </td>
-          <td :class="{ 'type-buy': trade.type === 'BUY', 'type-sell': trade.type === 'SELL' }">
+          <td class="side" :class="{ 'type-sell': trade.type === 'SELL' }">
             {{ trade.type }}
           </td>
-          <td>{{ formatVal(trade.entryPrice) }}</td>
-          <td v-if="activeTab === 'open'">{{ trade.lots }}</td>
-          <td v-if="activeTab !== 'open'">
+          <td class="num r">{{ formatVal(trade.entryPrice) }}</td>
+          <td v-if="activeTab === 'open'" class="num r">{{ trade.lots }}</td>
+          <td v-if="activeTab !== 'open'" class="num r">
             {{ formatVal(trade.exitPrice) }}
           </td>
-          <td v-if="activeTab !== 'open'" :class="{ 'profit': (trade.pnlPercentage || 0) > 0, 'loss': (trade.pnlPercentage || 0) < 0 }">
-            {{ (trade.pnlPercentage || 0).toFixed(2) }}%
+          <td v-if="activeTab !== 'open'" class="num r pnl" :class="pnlClass(trade.pnlAmount)">
+            <span aria-hidden="true">{{ pnlArrow(trade.pnlAmount) }}</span> {{ formatSignedINR(trade.pnlAmount) }}
           </td>
-          <td v-if="activeTab === 'open'">
+          <td v-if="activeTab !== 'open'" class="num r" :class="pnlClass(trade.pnlPercentage)">
+            {{ (trade.pnlPercentage || 0) > 0 ? '+' : '' }}{{ (trade.pnlPercentage || 0).toFixed(2) }}%
+          </td>
+          <td v-if="activeTab === 'open'" class="num r">
             {{ formatVal(trade.capitalUsed) }}
           </td>
-          <td v-if="activeTab === 'open'">{{ weightPct(trade.capitalUsed, totalCapital) }}</td>
-          <td>{{ daysSince(trade.entryDate, trade.exitDate) }}</td>
+          <td v-if="activeTab === 'open'" class="num r">{{ weightPct(trade.capitalUsed, totalCapital) }}</td>
+          <td class="num r">{{ daysSince(trade.entryDate, trade.exitDate) }}</td>
           <td class="actions-cell">
             <div class="actions-container">
               <button
                 class="action-btn view-btn"
                 :class="{ 'has-remarks': trade.remarks }"
-                @click="$emit('view', trade)"
+                @click.stop="$emit('view', trade)"
               >
                 View
               </button>
-              <button class="action-btn edit-btn" @click="$emit('edit', trade)">
+              <button class="action-btn edit-btn" @click.stop="$emit('edit', trade)">
                 Edit
               </button>
-              <button class="action-btn delete-btn" @click="$emit('delete', trade)">
+              <button class="action-btn delete-btn" @click.stop="$emit('delete', trade)">
                 Delete
               </button>
             </div>
           </td>
         </tr>
         <tr v-if="!isLoading && trades.length === 0">
-          <td :colspan="activeTab === 'open' ? 9 : 8" class="empty-state-cell">
+          <td :colspan="activeTab === 'open' ? 9 : 9" class="empty-state-cell">
             <EmptyState
               icon=""
               :title="`No ${activeTab} trades found`"
@@ -118,6 +159,7 @@ import LoadingSpinner from '../../ui/LoadingSpinner.vue'
 import EmptyState from '../../ui/EmptyState.vue'
 import { computed } from 'vue'
 import { formatDate, formatCurrency, daysSince, weightPct } from './tradeHistoryUtils'
+import { formatSignedINR, pnlClass, pnlArrow } from '@/utils/money'
 import { useProfiles } from '@/composables/useProfiles'
 
 const { currencySymbol } = useProfiles()
@@ -138,6 +180,7 @@ interface Trade {
   capitalUsed: number
   remarks?: string
   failureModes?: string[]
+  fundingType?: string
 }
 
 const props = defineProps<{
@@ -165,6 +208,11 @@ const getSortArrow = (key: string) => {
 </script>
 
 <style scoped>
+/* whole row opens the details; the View button stays for keyboard users */
+.trade-row {
+  cursor: pointer;
+}
+
 .desktop-table {
   display: none;
 }
@@ -177,199 +225,130 @@ const getSortArrow = (key: string) => {
 
 .table-container {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin: 1rem -1rem;
-  padding: 0 1rem;
-}
-
-@media (min-width: 768px) {
-  .table-container {
-    margin: 0;
-    padding: 0;
-  }
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
-  background: var(--bg-ffffff);
-  border-radius: 6px;
-  overflow: hidden;
-  min-width: 800px;
-  font-size: 0.875rem;
-}
-
-@media (min-width: 768px) {
-  table {
-    margin-top: 20px;
-    min-width: 100%;
-    font-size: 1rem;
-  }
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
 }
 
 th {
-  background-color: var(--bg-f8fafc);
-  padding: 8px;
+  padding: 12px 14px;
+  background: transparent;
   text-align: left;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--fg-1e293b);
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  font-size: 0.8rem;
 }
 
-@media (min-width: 768px) {
-  th {
-    padding: 12px;
-    font-size: 1rem;
-  }
-}
-
+th:hover,
 th.active {
-  background-color: var(--bg-e2e8f0);
+  color: var(--color-text);
 }
 
 td {
-  padding: 8px;
-  border-top: 1px solid var(--bd-e2e8f0);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
-  font-size: 0.8rem;
 }
 
-.failure-indicator {
-  margin-left: 4px;
-  font-size: 0.875rem;
-  opacity: 0.8;
-  cursor: help;
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
-@media (min-width: 768px) {
-  td {
-    padding: 12px;
-    font-size: 1rem;
-  }
+tbody tr:hover td {
+  background: var(--color-surface-muted);
 }
 
-tr:hover {
-  background-color: var(--bg-f1f5f9);
+.r {
+  text-align: right;
 }
 
-.sort-arrow {
-  margin-left: 5px;
+.muted {
+  color: var(--color-text-muted);
 }
 
-.type-buy {
-  color: #2563eb;
+.symbol-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.symbol {
+  font-weight: 600;
+}
+
+.side {
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
 .type-sell {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
-tr.profit {
-  background-color: rgba(37, 99, 235, 0.05);
-}
-
-tr.loss {
-  background-color: rgba(239, 68, 68, 0.05);
-}
-
-td.profit {
-  color: #2563eb;
+.pnl {
   font-weight: 600;
 }
 
-td.loss {
-  color: #ef4444;
-  font-weight: 600;
+.failure-indicator {
+  color: var(--color-warning);
+  font-size: 10px;
+  cursor: help;
+}
+
+.sort-arrow {
+  margin-left: 4px;
 }
 
 .actions-cell {
-  min-width: 200px;
+  text-align: right;
 }
 
 .actions-container {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   gap: 4px;
-  justify-content: center;
-}
-
-@media (min-width: 768px) {
-  .actions-container {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    gap: 0;
-  }
 }
 
 .action-btn {
-  padding: 6px 10px;
-  margin: 2px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  min-height: 36px;
-  min-width: 60px;
-  touch-action: manipulation;
-  display: inline-block;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
 }
 
-@media (min-width: 768px) {
-  .action-btn {
-    padding: 4px 8px;
-    margin: 0 4px;
-    font-size: 14px;
-    min-height: auto;
-    min-width: auto;
-  }
-}
-
-.view-btn {
-  background-color: var(--bg-e5e7eb);
-  color: var(--fg-374151);
-  border: none;
-}
-
-.view-btn:hover {
-  background-color: var(--bg-d1d5db);
+.action-btn:hover {
+  background: var(--color-surface-strong);
+  border-color: var(--color-border);
+  color: var(--color-text);
 }
 
 .view-btn.has-remarks {
-  background-color: #3b82f6;
-  color: #fff;
-}
-
-.view-btn.has-remarks:hover {
-  background-color: #2563eb;
-}
-
-.edit-btn {
-  background-color: #10b981;
-  color: white;
-  border: none;
-}
-
-.edit-btn:hover {
-  background-color: #45a049;
-}
-
-.delete-btn {
-  background-color: #ef4444;
-  color: white;
-  border: none;
+  color: var(--color-accent-text);
 }
 
 .delete-btn:hover {
-  background-color: #dc2626;
+  color: var(--color-loss-text);
+  border-color: color-mix(in srgb, var(--color-loss) 40%, transparent);
 }
 
 .empty-state-cell {
   border: none !important;
   padding: 0 !important;
 }
-
-
 </style>

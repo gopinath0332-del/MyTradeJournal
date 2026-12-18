@@ -1,12 +1,14 @@
 <template>
   <div class="profile-manager">
-    <div class="manager-header">
-      <h2>📊 Profile Management</h2>
-      <p class="subtitle">Create and manage your trading workspaces</p>
-      <RouterLink to="/profile-migration" class="migration-link">
-        🔄 Migrate Data Between Profiles
+    <header class="page-header manager-header">
+      <div class="page-title">
+        <h1>Profiles</h1>
+        <p>Keep live, paper and test trades apart. Every page shows the active profile only.</p>
+      </div>
+      <RouterLink to="/profile-migration" class="btn-secondary">
+        Move data between profiles
       </RouterLink>
-    </div>
+    </header>
 
     <!-- Profile List -->
     <div class="profiles-grid">
@@ -261,17 +263,44 @@
     <!-- Delete Confirmation Modal -->
     <Transition name="modal">
       <div v-if="showDeleteConfirm" class="modal-overlay" @click.self="showDeleteConfirm = false">
-        <div class="modal-content small">
+        <div
+          class="modal-content small"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-title"
+        >
           <div class="modal-header">
-            <h3>⚠️ Confirm Deletion</h3>
+            <h3 id="delete-title">
+              Delete “{{ profileToDelete?.name }}”?
+            </h3>
           </div>
           <div class="modal-body">
-            <p>Are you sure you want to delete the profile <strong>{{ profileToDelete?.name }}</strong>?</p>
-            <p class="warning-text">This action cannot be undone.</p>
+            <p v-if="tradeCount === null" class="muted-text">
+              Counting this profile’s trades…
+            </p>
+            <template v-else-if="tradeCount > 0">
+              <p>
+                It has <strong>{{ tradeCount }}</strong> trade{{ tradeCount === 1 ? '' : 's' }}. They move to the profile you pick, so nothing is lost.
+              </p>
+              <label class="move-label">
+                <span>Move trades to</span>
+                <select v-model="moveTargetId">
+                  <option v-for="p in otherProfiles" :key="p.id" :value="p.id">{{ p.name }}</option>
+                </select>
+              </label>
+            </template>
+            <p v-else>
+              It has no trades.
+            </p>
+            <p class="warning-text">
+              The profile itself can’t be restored.
+            </p>
           </div>
           <div class="modal-footer">
             <button class="btn-secondary" @click="showDeleteConfirm = false">Cancel</button>
-            <button class="btn-danger" @click="deleteProfile">Delete</button>
+            <button class="btn-danger" :disabled="tradeCount === null || isDeleting || (tradeCount > 0 && !moveTargetId)" @click="deleteProfile">
+              {{ isDeleting ? 'Deleting…' : tradeCount ? 'Move trades and delete' : 'Delete profile' }}
+            </button>
           </div>
         </div>
       </div>
@@ -290,9 +319,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, watch } from 'vue'
+import { ref, reactive, watch, computed } from 'vue'
+import { tradeService } from '@/firebase/tradeService'
+import { useUIStore } from '@/stores'
 import { useProfiles } from '@/composables/useProfiles'
 import type { Profile, ProfileType } from '@/types/profile'
+import { useEscapeKey } from '@/composables/useEscapeKey'
 
 const {
   profiles,
@@ -307,6 +339,11 @@ const {
 
 const showModal = ref(false)
 const showDeleteConfirm = ref(false)
+// Esc closes the top dialog: the delete confirmation first, then the edit modal
+useEscapeKey(() => showDeleteConfirm.value || showModal.value, () => {
+  if (showDeleteConfirm.value) showDeleteConfirm.value = false
+  else closeModal()
+})
 const isEditing = ref(false)
 const editingProfileId = ref<string | null>(null)
 const profileToDelete = ref<Profile | null>(null)
@@ -437,20 +474,35 @@ async function saveProfile() {
   }
 }
 
-function confirmDelete(profile: Profile) {
+const tradeCount = ref<number | null>(null)
+const moveTargetId = ref('')
+const isDeleting = ref(false)
+const otherProfiles = computed(() => profiles.value.filter(p => p.id && p.id !== profileToDelete.value?.id))
+
+async function confirmDelete(profile: Profile) {
   profileToDelete.value = profile
+  tradeCount.value = null
+  moveTargetId.value = otherProfiles.value[0]?.id || ''
   showDeleteConfirm.value = true
+  try {
+    tradeCount.value = profile.id ? (await tradeService.getProfileTrades(profile.id)).length : 0
+  } catch {
+    showDeleteConfirm.value = false
+    useUIStore().showToast('error', 'Profile not deleted', 'Could not count this profile’s trades. Try again.')
+  }
 }
 
 async function deleteProfile() {
-  if (profileToDelete.value?.id) {
-    try {
-      await deleteProfileService(profileToDelete.value.id)
-      showDeleteConfirm.value = false
-      profileToDelete.value = null
-    } catch {
-      // Error handled by composable
-    }
+  if (!profileToDelete.value?.id || tradeCount.value === null) return
+  isDeleting.value = true
+  try {
+    await deleteProfileService(profileToDelete.value.id, tradeCount.value > 0 ? moveTargetId.value : undefined)
+    showDeleteConfirm.value = false
+    profileToDelete.value = null
+  } catch {
+    // Error handled by composable
+  } finally {
+    isDeleting.value = false
   }
 }
 
@@ -461,19 +513,24 @@ async function switchToProfile(profileId: string) {
 
 <style scoped>
 .profile-manager {
-  padding: 2rem;
   max-width: 1400px;
-  margin: 0 auto;
 }
 
 .manager-header {
-  margin-bottom: 2rem;
+  margin-bottom: 20px;
 }
 
-.manager-header h2 {
-  font-size: 2rem;
-  margin: 0 0 0.5rem;
-  color: var(--fg-111827);
+.move-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.muted-text {
+  color: var(--color-text-muted);
 }
 
 .subtitle {
@@ -484,7 +541,7 @@ async function switchToProfile(profileId: string) {
 .migration-link {
   display: inline-block;
   padding: 0.5rem 1rem;
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
   text-decoration: none;
   border-radius: 6px;
@@ -495,7 +552,7 @@ async function switchToProfile(profileId: string) {
 }
 
 .migration-link:hover {
-  background: #2563eb;
+  background: var(--color-accent);
   box-shadow: 0 0 0 1px var(--color-border);
 }
 
@@ -508,7 +565,7 @@ async function switchToProfile(profileId: string) {
 .profile-card {
   background: var(--bg-ffffff);
   border: 2px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   transition: all 0.3s ease;
 }
@@ -519,8 +576,8 @@ async function switchToProfile(profileId: string) {
 }
 
 .profile-card.active {
-  border-color: #10b981;
-  background: var(--bg-f0fdf4);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 1px var(--color-focus);
 }
 
 .card-header {
@@ -543,16 +600,16 @@ async function switchToProfile(profileId: string) {
 .type-badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   font-size: 0.7rem;
   text-transform: uppercase;
   font-weight: 600;
 }
 
-.type-live { background: var(--bg-fee2e2); color: #dc2626; }
-.type-paper { background: var(--bg-dbeafe); color: #2563eb; }
-.type-strategy { background: var(--bg-f3e8ff); color: #2563eb; }
-.type-custom { background: var(--bg-f3f4f6); color: var(--fg-6b7280); }
+.type-live { background: var(--color-profit-soft); color: var(--color-profit-text); }
+.type-paper { background: var(--color-accent-soft); color: var(--color-accent-text); }
+.type-strategy { background: var(--color-warning-soft); color: var(--color-warning-text); }
+.type-custom { background: var(--color-surface-muted); color: var(--color-text-muted); }
 
 .card-description {
   color: var(--fg-6b7280);
@@ -566,7 +623,7 @@ async function switchToProfile(profileId: string) {
   margin-bottom: 1rem;
   padding: 0.75rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .stat-item {
@@ -594,7 +651,7 @@ async function switchToProfile(profileId: string) {
   flex: 1;
   padding: 0.5rem 1rem;
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-f9fafb);
   color: var(--fg-374151);
   cursor: pointer;
@@ -609,22 +666,22 @@ async function switchToProfile(profileId: string) {
 }
 
 .action-btn.primary {
-  background: #10b981;
-  border-color: #10b981;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #fff;
 }
 
 .action-btn.primary:hover {
-  background: #45a049;
+  background: var(--color-accent-hover);
 }
 
 .action-btn.danger {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .action-btn.danger:hover:not(:disabled) {
-  background: var(--bg-fee2e2);
-  border-color: var(--bd-fca5a5);
+  background: var(--color-loss-soft);
+  border-color: var(--color-loss);
 }
 
 .action-btn:disabled {
@@ -635,10 +692,10 @@ async function switchToProfile(profileId: string) {
 .current-badge {
   flex: 1;
   padding: 0.5rem 1rem;
-  background: var(--bg-dcfce7);
-  border: 1px solid #10b981;
-  border-radius: 6px;
-  color: var(--fg-166534);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-focus);
+  border-radius: var(--radius-control);
+  color: var(--color-accent-text);
   text-align: center;
   font-weight: 600;
   font-size: 0.85rem;
@@ -668,7 +725,7 @@ async function switchToProfile(profileId: string) {
   font-size: 3rem;
   display: block;
   margin-bottom: 0.5rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
 }
 
 .add-content h3 {
@@ -696,7 +753,7 @@ async function switchToProfile(profileId: string) {
 .modal-content {
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   max-width: 600px;
   width: 100%;
   max-height: 90vh;
@@ -725,7 +782,7 @@ async function switchToProfile(profileId: string) {
   background: none;
   border: none;
   font-size: 2rem;
-  color: #94a3b8;
+  color: var(--color-text-subtle);
   cursor: pointer;
   line-height: 1;
   padding: 0;
@@ -759,7 +816,7 @@ async function switchToProfile(profileId: string) {
   padding: 0.75rem;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   color: var(--fg-111827);
   font-size: 1rem;
 }
@@ -806,7 +863,7 @@ async function switchToProfile(profileId: string) {
   padding: 0.5rem;
   background: var(--bg-f9fafb);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 1.2rem;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -866,7 +923,7 @@ async function switchToProfile(profileId: string) {
 .advanced-settings summary {
   cursor: pointer;
   font-weight: 500;
-  color: #10b981;
+  color: var(--color-profit-text);
   margin-bottom: 1rem;
 }
 
@@ -939,7 +996,7 @@ async function switchToProfile(profileId: string) {
 .btn-danger {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-size: 1rem;
   font-weight: 500;

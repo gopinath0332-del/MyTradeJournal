@@ -3,18 +3,28 @@
     <button
       class="selector-trigger"
       :class="{ active: isOpen }"
+      aria-haspopup="true"
+      :aria-expanded="isOpen"
+      :aria-label="activeProfile ? `Profile: ${activeProfile.name} (${activeProfile.type}). Switch profile` : 'Select profile'"
       @click="toggleDropdown"
     >
       <span v-if="activeProfile" class="profile-info">
-        <span class="profile-icon">{{ activeProfile.icon || getTypeIcon(activeProfile.type) }}</span>
+        <span class="type-dot" :class="`dot-${activeProfile.type}`" aria-hidden="true" />
         <span class="profile-name">{{ activeProfile.name }}</span>
         <span class="profile-type">{{ activeProfile.type }}</span>
       </span>
       <span v-else class="profile-info">
-        <span class="profile-icon">📊</span>
-        <span class="profile-name">Select Profile</span>
+        <span class="type-dot" aria-hidden="true" />
+        <span class="profile-name">Select profile</span>
       </span>
-      <span class="dropdown-arrow">▼</span>
+      <svg
+        class="dropdown-arrow"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      ><path d="M6 9l6 6 6-6" /></svg>
     </button>
 
     <Transition name="dropdown">
@@ -42,7 +52,7 @@
 
         <div class="dropdown-footer">
           <button class="manage-btn" @click="openManager">
-            ⚙️ Manage Profiles
+            Manage profiles
           </button>
         </div>
       </div>
@@ -115,39 +125,49 @@ onUnmounted(() => {
 .profile-selector {
   position: relative;
   display: inline-block;
+  max-width: 100%;
 }
 
 .selector-trigger {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--bg-ffffff);
-  border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
-  color: var(--fg-1f2937);
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text);
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-  min-width: 200px;
+  font-size: 14px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.selector-trigger:hover {
-  background: var(--bg-f9fafb);
-  border-color: #10b981;
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
+.selector-trigger:hover,
 .selector-trigger.active {
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  background: var(--color-surface-strong);
+  border-color: var(--color-focus);
 }
+
+.type-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.dot-live { background: var(--color-profit); }
+.dot-paper { background: var(--color-info); }
+.dot-strategy { background: var(--color-warning); }
 
 .profile-info {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
   flex: 1;
+  min-width: 0;
 }
 
 .profile-icon {
@@ -157,22 +177,28 @@ onUnmounted(() => {
 .profile-name {
   font-weight: 500;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-align: left;
-  color: var(--fg-111827);
+  color: var(--color-text);
 }
 
 .profile-type {
   font-size: 0.75rem;
   padding: 0.15rem 0.4rem;
-  background: var(--bg-f3f4f6);
-  border-radius: 4px;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-chip);
   text-transform: uppercase;
-  color: var(--fg-6b7280);
+  color: var(--color-text-muted);
   font-weight: 600;
 }
 
 .dropdown-arrow {
-  font-size: 0.7rem;
+  flex: none;
+  width: 16px;
+  height: 16px;
   transition: transform 0.2s ease;
   color: var(--fg-6b7280);
 }
@@ -257,7 +283,7 @@ onUnmounted(() => {
 }
 
 .check-mark {
-  color: #10b981;
+  color: var(--color-profit-text);
   font-size: 1.2rem;
   font-weight: bold;
 }
@@ -272,7 +298,7 @@ onUnmounted(() => {
   padding: 0.6rem;
   background: var(--bg-f9fafb);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   color: var(--fg-374151);
   cursor: pointer;
   font-size: 0.85rem;
@@ -305,8 +331,12 @@ onUnmounted(() => {
 /* Mobile responsive */
 @media (max-width: 768px) {
   .selector-trigger {
-    min-width: 150px;
     padding: 0.4rem 0.75rem;
+  }
+
+  /* phone header is tight: the name matters more than the type chip */
+  .profile-type {
+    display: none;
   }
 
   .profile-name {

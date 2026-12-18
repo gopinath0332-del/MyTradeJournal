@@ -774,7 +774,7 @@ onMounted(() => {
 
 .export-btn:hover {
   border-color: #3b82f6;
-  color: #3b82f6;
+  color: var(--color-accent-text);
 }
 
 .export-icon {
@@ -794,7 +794,7 @@ onMounted(() => {
 
 .metric-card {
   padding: 1.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
   background: var(--bg-f8fafc);
   transition: all 0.2s ease;
@@ -913,7 +913,7 @@ onMounted(() => {
 
 .streak-card {
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
   background: var(--bg-ffffff);
   text-align: center;
@@ -1016,7 +1016,7 @@ onMounted(() => {
 
 .profitability-card {
   padding: 1.25rem;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--bd-e5e7eb);
   background: var(--bg-f8fafc);
 }
@@ -1071,7 +1071,7 @@ onMounted(() => {
 
 .distribution-bar {
   flex: 1;
-  background: #3b82f6;
+  background: var(--color-accent);
   border-radius: 2px 2px 0 0;
   position: relative;
   cursor: pointer;
@@ -1176,11 +1176,11 @@ onMounted(() => {
 
 /* Value color classes */
 .positive {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .negative {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .neutral {

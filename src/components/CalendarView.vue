@@ -1,7 +1,10 @@
 <template>
   <div class="calendar-view">
     <div class="calendar-header">
-      <h2><span class="calendar-title-icon">▦</span> Calendar</h2>
+      <div class="page-title">
+        <h1>Calendar</h1>
+        <p>Daily P&amp;L of closed trades. Pick a day to see its trades.</p>
+      </div>
       <div class="calendar-toolbar">
         <label class="account-select">
           <span class="sr-only">Account scope</span>
@@ -233,14 +236,14 @@
           >
             <span class="day-number">{{ day.dayNumber }}</span>
             <template v-if="day.trades.length > 0">
-              <strong class="daily-pnl" :class="pnlClass(day.totalPnL)">
-                {{ formatSignedCurrency(day.totalPnL) }}
+              <strong class="daily-pnl" :class="pnlClass(day.totalPnL)" :title="formatSignedCurrency(day.totalPnL)">
+                {{ formatCompactSignedINR(day.totalPnL, selectedCurrencySymbol) }}
               </strong>
               <span class="trade-count">{{ day.trades.length }} trade{{ day.trades.length !== 1 ? 's' : '' }}</span>
             </template>
           </div>
           <div class="week-total">
-            <strong :class="pnlClass(week.pnl)">{{ formatSignedCurrency(week.pnl) }}</strong>
+            <strong :class="pnlClass(week.pnl)" :title="formatSignedCurrency(week.pnl)">{{ formatCompactSignedINR(week.pnl, selectedCurrencySymbol) }}</strong>
             <span>{{ week.tradeCount }} trade{{ week.tradeCount !== 1 ? 's' : '' }}</span>
           </div>
         </template>
@@ -359,7 +362,7 @@
                   'neutral': selectedDay.totalPnL === 0
                 }"
               >
-                {{ selectedDay.totalPnL >= 0 ? '+' : '' }}{{ selectedCurrencySymbol }}{{ formatCurrency(Math.abs(selectedDay.totalPnL)) }}
+                {{ formatSignedCurrency(selectedDay.totalPnL) }}
               </span>
             </div>
           </div>
@@ -409,12 +412,14 @@
 </template>
 
 <script setup>
+import { formatCompactSignedINR } from '@/utils/money'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCalendar } from '@/composables/useCalendar'
 import { useProfiles } from '@/composables/useProfiles'
 import { formatToISODate } from '@/utils/dateUtils'
 import { isOpenTrade } from '@/utils/tradeCalc'
+import { useEscapeKey } from '@/composables/useEscapeKey'
 
 const { currencySymbol, activeProfiles, activeProfileId } = useProfiles()
 const router = useRouter()
@@ -444,6 +449,7 @@ const {
 
 // Selected day for details modal
 const selectedDay = ref(null)
+useEscapeKey(() => !!selectedDay.value, () => closeTradeDetails())
 const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const dateRanges = [
   { value: '7d', label: '7D' },
@@ -838,7 +844,7 @@ onMounted(() => {
 .calendar-view {
   display: flex;
   flex-direction: column;
-  padding: 1rem;
+  padding: 0;
   width: 100%;
   max-width: none;
   margin: 0;
@@ -847,34 +853,15 @@ onMounted(() => {
 
 .calendar-header {
   display: flex;
+  flex-wrap: wrap;
   order: 0;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--bd-e5e7eb);
+  gap: 12px 16px;
+  margin-bottom: 16px;
 }
 
-.calendar-header h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  color: var(--fg-242424);
-  font-size: 1.15rem;
-  font-weight: 650;
-}
 
-.calendar-title-icon {
-  display: inline-grid;
-  width: 1.55rem;
-  height: 1.55rem;
-  place-items: center;
-  border-radius: 0.4rem;
-  background: var(--bg-f1f3f5);
-  color: var(--fg-555555);
-}
 
 .calendar-toolbar {
   display: flex;
@@ -889,7 +876,7 @@ onMounted(() => {
 .month-nav-button {
   min-height: 2rem;
   border: 1px solid var(--bd-dedede);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--bg-ffffff);
   color: var(--fg-262626);
   font: inherit;
@@ -987,7 +974,7 @@ onMounted(() => {
   margin: 0 0 0.75rem;
   padding: 0.85rem;
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   background: var(--bg-ffffff);
 }
 
@@ -1032,7 +1019,7 @@ onMounted(() => {
   order: 2;
   overflow: hidden;
   border: 1px solid var(--bd-dedede);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   background: var(--bg-ffffff);
 }
 
@@ -1117,9 +1104,11 @@ onMounted(() => {
 }
 
 .daily-pnl {
+  font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .trade-count {
@@ -1154,7 +1143,9 @@ onMounted(() => {
 }
 
 .week-total strong {
+  font-family: var(--font-mono);
   font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .week-total span {
@@ -1243,7 +1234,7 @@ onMounted(() => {
   gap: 0.4rem;
   padding: 0.9rem 1rem;
   border: 1px solid var(--bd-dedede);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   background: var(--bg-ffffff);
 }
 
@@ -1401,7 +1392,7 @@ onMounted(() => {
   padding: 1rem;
   background: var(--bg-ffffff);
   border: 1px solid var(--bd-e5e7eb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .insight-card h4 {
@@ -1424,7 +1415,7 @@ onMounted(() => {
 }
 
 .insight-error {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .weekly-list,
@@ -1472,7 +1463,7 @@ onMounted(() => {
 .weekly-row strong.loss,
 .weekday-row strong.loss,
 .intraday-row strong.loss {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .weekly-row strong.neutral,
@@ -1589,7 +1580,7 @@ onMounted(() => {
 
 .total-pnl-card {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   border: 1px solid var(--bd-e5e7eb);
   text-align: center;
@@ -1612,11 +1603,11 @@ onMounted(() => {
 }
 
 .total-pnl-amount.profit {
-  color: #10b981;
+  color: var(--color-profit-text);
 }
 
 .total-pnl-amount.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .total-pnl-amount.neutral {
@@ -1655,12 +1646,6 @@ onMounted(() => {
   color: var(--fg-991b1b);
 }
 
-.calendar-header h2 {
-  margin: 0;
-  font-size: 1.5rem;
-  color: var(--fg-374151);
-  font-weight: 600;
-}
 
 .month-navigation {
   display: flex;
@@ -1672,7 +1657,7 @@ onMounted(() => {
   padding: 0.5rem 1rem;
   background: var(--bg-f3f4f6);
   border: 1px solid var(--bd-d1d5db);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -1702,17 +1687,17 @@ onMounted(() => {
 
 .retry-button {
   padding: 0.5rem 1rem;
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   margin-top: 1rem;
 }
 
 .calendar-container {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--bd-e5e7eb);
   overflow: hidden;
 }
@@ -1758,7 +1743,7 @@ onMounted(() => {
 
 .calendar-day.other-month {
   background: var(--bg-f9fafb);
-  color: #94a3b8;
+  color: var(--color-text-subtle);
 }
 
 .calendar-day.today {
@@ -1834,7 +1819,7 @@ onMounted(() => {
 }
 
 .daily-pnl.loss {
-  color: #dc2626;
+  color: var(--color-loss-text);
   /* background: rgba(239, 68, 68, 0.1); */
   padding: 0.125rem 0.25rem;
   border-radius: 4px;
@@ -1866,7 +1851,7 @@ onMounted(() => {
 
 .trade-details-modal {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   max-width: 600px;
   width: 100%;
   max-height: 80vh;
@@ -1911,7 +1896,7 @@ onMounted(() => {
   align-items: center;
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   margin-bottom: 1.5rem;
 }
 
@@ -1937,7 +1922,7 @@ onMounted(() => {
 }
 
 .summary-item .value.loss {
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .summary-item .value.neutral {
@@ -2000,7 +1985,7 @@ onMounted(() => {
 
 .trade-type.sell {
   background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  color: var(--color-loss-text);
 }
 
 .trade-prices {
@@ -2026,7 +2011,7 @@ onMounted(() => {
   padding: 0;
   border: 0;
   background: none;
-  color: #2563eb;
+  color: var(--color-accent-text);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
@@ -2077,6 +2062,11 @@ onMounted(() => {
     padding: 0.25rem;
   }
 
+  /* stacked header: the shared 240px basis would become a 240px height */
+  .calendar-header .page-title {
+    flex-basis: auto;
+  }
+
   .calendar-header {
     flex-direction: column;
     gap: 0.5rem;
@@ -2103,7 +2093,7 @@ onMounted(() => {
   }
 
   .calendar-container {
-    border-radius: 6px;
+    border-radius: var(--radius-card);
   }
 
   .day-header {
@@ -2142,7 +2132,7 @@ onMounted(() => {
   .trade-details-modal {
     margin: 0.25rem;
     max-height: 95vh;
-    border-radius: 6px;
+    border-radius: var(--radius-card);
   }
 
   .modal-header {
@@ -2195,11 +2185,6 @@ onMounted(() => {
   }
 }
 
-.calendar-header h2 {
-  font-size: 1.15rem;
-  color: var(--fg-242424);
-  font-weight: 650;
-}
 
 .month-navigation {
   gap: 0.4rem;

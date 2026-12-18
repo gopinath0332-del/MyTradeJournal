@@ -269,7 +269,7 @@ const topStrategyStreaks = computed(() => {
 .metric-card {
     background: var(--bg-ffffff);
     border: 1px solid var(--bd-e5e7eb);
-    border-radius: 6px;
+    border-radius: var(--radius-card);
     padding: 1.25rem;
     display: flex;
     gap: 1rem;
@@ -330,7 +330,7 @@ const topStrategyStreaks = computed(() => {
 
 .metric-sublabel {
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: var(--color-text-subtle);
     margin-top: 0.25rem;
 }
 
@@ -367,7 +367,7 @@ const topStrategyStreaks = computed(() => {
 /* Streak Sections */
 .streak-section {
     background: var(--bg-ffffff);
-    border-radius: 6px;
+    border-radius: var(--radius-card);
     padding: 1.5rem;
     box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -442,12 +442,12 @@ const topStrategyStreaks = computed(() => {
 }
 
 .positive {
-    color: #10b981;
+    color: var(--color-profit-text);
     font-weight: 600;
 }
 
 .negative {
-    color: #ef4444;
+    color: var(--color-loss-text);
     font-weight: 600;
 }
 
@@ -486,7 +486,7 @@ const topStrategyStreaks = computed(() => {
 .streak-card {
     background: var(--bg-ffffff);
     border: 1px solid var(--bd-e5e7eb);
-    border-radius: 6px;
+    border-radius: var(--radius-card);
     padding: 1rem;
 }
 

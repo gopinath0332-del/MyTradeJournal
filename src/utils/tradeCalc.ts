@@ -76,3 +76,12 @@ export function localToday(now: Date = new Date()): string {
   const dd = String(now.getDate()).padStart(2, '0')
   return `${now.getFullYear()}-${mm}-${dd}`
 }
+
+/** Trades saved without a profileId belong to the default profile. */
+export function belongsToProfile(
+  trade: { profileId?: string | null },
+  profileId: string,
+  defaultProfileId: string | null
+): boolean {
+  return trade.profileId ? trade.profileId === profileId : profileId === defaultProfileId
+}

@@ -101,20 +101,20 @@ td {
 }
 
 .type-buy {
-  color: #2563eb;
+  color: var(--color-accent-text);
 }
 
 .type-sell {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 td.profit {
-  color: #2563eb;
+  color: var(--color-accent-text);
   font-weight: 600;
 }
 
 td.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
   font-weight: 600;
 }
 
@@ -140,7 +140,7 @@ td.loss {
 .action-btn {
   padding: 6px 10px;
   margin: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-size: 12px;
   min-height: 36px;
@@ -170,12 +170,12 @@ td.loss {
 }
 
 .view-btn.has-remarks {
-  background-color: #3b82f6;
+  background-color: var(--color-accent);
   color: #fff;
 }
 
 .view-btn.has-remarks:hover {
-  background-color: #2563eb;
+  background-color: var(--color-accent);
 }
 
 .edit-btn {

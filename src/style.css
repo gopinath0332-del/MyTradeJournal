@@ -1,9 +1,9 @@
 :root {
   /* Colour variables live in styles/theme.css */
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
-  color: var(--text-color);
+  color: var(--color-text);
   background-color: var(--color-canvas);
 
   font-synthesis: none;
@@ -37,13 +37,14 @@ label {
   color: var(--text-muted);
 }
 
-input:not([type="checkbox"]),
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
 select,
 textarea {
   padding: 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
   font-size: 1rem;
+  font-family: inherit;
   width: 100%;
   box-sizing: border-box;
   -webkit-appearance: none;
@@ -51,28 +52,39 @@ textarea {
   appearance: none;
 }
 
-input[type="checkbox"] {
+/* appearance: none removes the native arrow, so draw one */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 2.25rem !important;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-focus);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
   width: 1rem;
   height: 1rem;
   cursor: pointer;
-  accent-color: #4CAF50;
+  accent-color: var(--color-accent);
+}
+
+input[type="range"] {
+  cursor: pointer;
+  accent-color: var(--color-accent);
 }
 
 button {
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  cursor: pointer;
-  background-color: var(--primary-color);
-  color: white;
-  transition: opacity 0.2s;
   min-height: 44px; /* Touch-friendly minimum */
   touch-action: manipulation;
-}
-
-button:hover {
-  opacity: 0.9;
 }
 
 button.secondary {
@@ -88,8 +100,9 @@ button.secondary {
   right: 1rem;
   left: 1rem;
   min-width: auto;
-  background: var(--bg-ffffff);
-  border-radius: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
   box-shadow: var(--shadow);
   z-index: 1000;
 }
@@ -148,7 +161,7 @@ th,
 td {
   padding: 0.5rem;
   text-align: left;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--color-border);
   word-wrap: break-word;
 }
 
@@ -161,12 +174,17 @@ td {
 
 th {
   font-weight: 600;
-  color: var(--text-muted);
-  background-color: var(--bg-light);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+}
+
+a {
+  color: var(--color-accent-text);
 }
 
 a:hover {
-  color: #535bf2;
+  color: var(--color-accent-hover);
 }
 
 body {
@@ -181,27 +199,28 @@ h1 {
   line-height: 1.1;
 }
 
+/* Default (secondary) button; primary actions set the accent in their component */
 button {
-  border-radius: 8px;
-  border: 1px solid var(--bd-e2e8f0);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-strong);
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: var(--bg-f8fafc);
-  color: var(--fg-213547);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
 
 button:hover {
-  border-color: #42b883;
-  background-color: var(--bg-f1f5f9);
+  border-color: var(--color-text-subtle);
+  background-color: var(--color-surface-strong);
 }
 
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .card {
@@ -269,14 +288,4 @@ button:focus-visible {
   input[type="color"] {
     font-size: 16px;
   }
-}
-
-/* Formerly inside a prefers-color-scheme: light query (Vite template leftover).
-   Kept unconditional so light-theme buttons and links look as they did. */
-a:hover {
-  color: #747bff;
-}
-
-button {
-  background-color: var(--bg-f9f9f9);
 }

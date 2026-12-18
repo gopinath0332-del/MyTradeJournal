@@ -225,7 +225,7 @@ const resetMigration = () => {
 .stat-card {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border: 2px solid var(--bd-e5e7eb);
   text-align: center;
 }
@@ -286,7 +286,7 @@ const resetMigration = () => {
 .btn {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -299,12 +299,12 @@ const resetMigration = () => {
 }
 
 .btn-primary {
-  background: #3b82f6;
+  background: var(--color-accent);
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--color-accent);
 }
 
 .btn-success {

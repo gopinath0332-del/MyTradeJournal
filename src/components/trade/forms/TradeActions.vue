@@ -49,9 +49,8 @@ defineEmits(['cancel'])
   display: flex;
   gap: 1rem;
   justify-content: flex-end;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
 }
 
 @media (max-width: 768px) {
@@ -62,10 +61,12 @@ defineEmits(['cancel'])
 }
 
 .cancel-button, .submit-button {
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.375rem;
-  font-weight: 500;
-  font-size: 1rem;
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
   transition: all 0.2s ease;
   display: inline-flex;
@@ -75,9 +76,9 @@ defineEmits(['cancel'])
 }
 
 .cancel-button {
-  background-color: var(--bg-f9fafb);
-  color: var(--fg-374151);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
 }
 
 .cancel-button:hover:not(:disabled) {
@@ -85,13 +86,14 @@ defineEmits(['cancel'])
 }
 
 .submit-button {
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
+  flex: 2;
+  background-color: var(--color-accent);
+  color: #fff;
+  border: 1px solid var(--color-accent);
 }
 
 .submit-button:hover:not(:disabled) {
-  background-color: #2563eb;
+  background-color: var(--color-accent-hover);
 }
 
 .cancel-button:disabled, .submit-button:disabled {

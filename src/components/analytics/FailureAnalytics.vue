@@ -397,7 +397,7 @@ onMounted(async() => {
   gap: 1rem;
   padding: 1.25rem;
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   box-shadow: 0 0 0 1px var(--color-border);
 }
 
@@ -429,7 +429,7 @@ onMounted(async() => {
 .recent-failures-section,
 .insights-section {
   background: var(--bg-ffffff);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 0 0 1px var(--color-border);
@@ -480,7 +480,7 @@ onMounted(async() => {
 .failure-bar-container {
   height: 12px;
   background: var(--bg-f3f4f6);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -498,7 +498,7 @@ onMounted(async() => {
 }
 
 .stat.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
   font-weight: 600;
 }
 
@@ -513,7 +513,7 @@ onMounted(async() => {
   padding: 1rem;
   background: var(--bg-f9fafb);
   border: 2px solid var(--category-color);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   text-align: center;
   transition: transform 0.2s ease;
 }
@@ -555,7 +555,7 @@ onMounted(async() => {
 
 .category-loss {
   font-size: 0.875rem;
-  color: #ef4444;
+  color: var(--color-loss-text);
   font-weight: 600;
   margin-top: 0.5rem;
 }
@@ -570,7 +570,7 @@ onMounted(async() => {
 .recent-trade-card {
   padding: 1rem;
   background: var(--bg-f9fafb);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   border-left: 4px solid #ef4444;
 }
 
@@ -599,7 +599,7 @@ onMounted(async() => {
 }
 
 .trade-pnl.loss {
-  color: #ef4444;
+  color: var(--color-loss-text);
 }
 
 .trade-failure-tags {

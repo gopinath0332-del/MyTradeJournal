@@ -1,53 +1,30 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
 import { formatINR } from '@/utils/money'
 
-import { ref, computed } from 'vue'
-
-// ── Input states ────────────────────────────────────────────────────────────
+// ── Inputs ──────────────────────────────────────────────────────────────────
 const capital = ref<number>(100000)
 const baseRisk = ref<number>(2)
-const lotMultiplier = ref<number>(1)  // units per lot: 1 for GOLDPETAL, 10 for CRUDEOIL Mini, etc.
+const lotMultiplier = ref<number>(1) // units per lot: 1 for GOLDPETAL, 10 for CRUDEOIL Mini, etc.
 const atrMultiplier = ref<number>(1.5)
 const atr = ref<number | null>(50)
 const entryPrice = ref<number | null>(null)
-const inr = (v: number): string => formatINR(v, 2)
 
-// ── Core calculations ───────────────────────────────────────────────────────
-const volatilityStop = computed(() => (atr.value || 0) * atrMultiplier.value)
+const STOP_PRESETS = [1, 1.5, 2, 3]
 
-const volatilityRatio = computed(() => {
-  if (volatilityStop.value > 0 && atr.value) return volatilityStop.value / atr.value
-  return 0
-})
+const rupees = (v: number): string => formatINR(v, 0)
+const paise = (v: number): string => formatINR(v, 2)
 
-const effectiveSl = computed(() => volatilityStop.value)
+// ── Calculations (unchanged rules) ──────────────────────────────────────────
+const stopDistance = computed(() => (atr.value || 0) * (atrMultiplier.value || 0))
+const riskAmount = computed(() => (capital.value || 0) * ((baseRisk.value || 0) / 100))
+// Risk per lot = stop distance × units per lot
+const riskPerLot = computed(() => stopDistance.value * (lotMultiplier.value || 1))
+const lotsByRisk = computed(() => (riskPerLot.value > 0 ? riskAmount.value / riskPerLot.value : 0))
+const finalLots = computed(() => (lotsByRisk.value > 0 ? Math.floor(lotsByRisk.value) : 0))
+const actualRisk = computed(() => finalLots.value * riskPerLot.value)
+const actualRiskPct = computed(() => (capital.value ? (actualRisk.value / capital.value) * 100 : 0))
 
-const suggestedRiskPct = computed(() => {
-  if (volatilityRatio.value > 0 && volatilityRatio.value < 0.5) {
-    return baseRisk.value * 0.5
-  }
-  return baseRisk.value
-})
-
-const riskAmount = computed(() => capital.value * (baseRisk.value / 100))
-
-// Risk per lot = SL distance × lot multiplier
-const riskPerLot = computed(() => effectiveSl.value * (lotMultiplier.value || 1))
-
-const lotsByRisk = computed(() => {
-  if (riskPerLot.value > 0) return riskAmount.value / riskPerLot.value
-  return 0
-})
-
-const finalLots = computed(() => {
-  if (lotsByRisk.value > 0) return Math.floor(lotsByRisk.value)
-  return 0
-})
-
-const actualRisk    = computed(() => finalLots.value * riskPerLot.value)
-const actualRiskPct = computed(() => (actualRisk.value / capital.value) * 100)
-
-// Capital deployed (entry price × lots × lot multiplier)
 const capitalDeployed = computed(() => {
   if (entryPrice.value && finalLots.value > 0) {
     return entryPrice.value * finalLots.value * (lotMultiplier.value || 1)
@@ -55,555 +32,481 @@ const capitalDeployed = computed(() => {
   return null
 })
 
-// ── Constraint display ──────────────────────────────────────────────────────
-const constraintType = computed(() => finalLots.value === 0 ? 'None' : 'Risk')
-
-const constraintLabel = computed(() =>
-  constraintType.value === 'None' ? 'Waiting for Inputs' : 'Risk (Risk Limit)'
-)
-
-const constraintDescription = computed(() =>
-  constraintType.value === 'None'
-    ? 'Please enter ATR and ATR Multiplier.'
-    : 'Your position size is capped by your maximum allowed loss per trade (Base Risk %).'
-)
-
-const constraintClass = computed(() =>
-  constraintType.value === 'None' ? 'neutral' : 'success'
-)
-
-// ── Scaling recommendations ─────────────────────────────────────────────────
-const scaleRecommendationText = computed(() => {
-  if (volatilityRatio.value === 0) return '-'
-  if (volatilityRatio.value < 0.5) return '50% - 75% (Tight Stop, High Noise)'
-  if (volatilityRatio.value <= 1.0) return '100% (Moderate Stop)'
-  return '100% (Wide/Robust Stop)'
+// ── Stop check: stop distance in ATRs ───────────────────────────────────────
+// Under 0.5× ATR the stop sits inside normal noise, so trade 50–75% of the size
+const stopAtrs = computed(() => (stopDistance.value > 0 && atr.value ? stopDistance.value / atr.value : 0))
+const stopZone = computed<'none' | 'tight' | 'normal' | 'wide'>(() => {
+  if (stopAtrs.value === 0) return 'none'
+  if (stopAtrs.value < 0.5) return 'tight'
+  if (stopAtrs.value <= 1) return 'normal'
+  return 'wide'
+})
+const stopMarker = computed(() => `${Math.min(stopAtrs.value / 3, 1) * 100}%`)
+const tightAdvice = computed(() => {
+  const low = Math.max(1, Math.floor(finalLots.value * 0.5))
+  const high = Math.floor(finalLots.value * 0.75)
+  if (high < 1) return 'Consider a wider stop.'
+  return low === high ? `Consider ${low} lot${low === 1 ? '' : 's'}.` : `Consider ${low}–${high} lots.`
 })
 
-const scaledLots = computed(() => {
-  if (finalLots.value === 0) return '0'
-  if (volatilityRatio.value > 0 && volatilityRatio.value < 0.5) {
-    const minScaled = Math.floor(finalLots.value * 0.5)
-    const maxScaled = Math.floor(finalLots.value * 0.75)
-    return `${minScaled} - ${maxScaled} lots`
-  }
-  return `${finalLots.value} lots`
+const emptyReason = computed(() => {
+  if (!capital.value || !baseRisk.value) return 'Enter your capital and risk per trade.'
+  if (!stopDistance.value) return 'Enter the ATR and a stop distance.'
+  return `One lot risks ${paise(riskPerLot.value)}, more than your ${rupees(riskAmount.value)} budget. Use a closer stop or more capital.`
 })
 </script>
 
 <template>
-  <div class="calculator-container">
+  <div class="calculator">
     <header class="page-header calc-header">
       <div class="page-title">
         <h1>Position size</h1>
-        <p>How many to buy so that hitting your stop loses only the risk you chose. Stop distance comes from ATR.</p>
+        <p>How many lots to take so that hitting your stop loses only the risk you chose.</p>
       </div>
     </header>
 
-    <div class="calculator-grid">
-      <!-- Input Section -->
-      <div class="card input-card">
-        <h3 class="card-title">
-          Trade Inputs
-        </h3>
-
-        <div class="input-row">
-          <label class="input-group">
-            <span>Capital (₹)</span>
-            <input
-              v-model.number="capital"
-              type="number"
-              min="0"
-              step="1000"
-            >
-          </label>
-          <label class="input-group">
-            <span>Base Risk (%)</span>
-            <input
-              v-model.number="baseRisk"
-              type="number"
-              min="0.1"
-              step="0.1"
-            >
-          </label>
-        </div>
-
-        <div class="input-row">
-          <label class="input-group">
-            <span>ATR (₹)</span>
-            <input
-              v-model.number="atr"
-              type="number"
-              min="1"
-              step="1"
-            >
-            <span class="help-text">Used for Volatility Ratio</span>
-          </label>
-          <label class="input-group">
-            <span>ATR Multiplier</span>
-            <input
-              v-model.number="atrMultiplier"
-              type="number"
-              min="0.1"
-              step="0.1"
-            >
-            <span class="help-text">Multiplier for stop distance</span>
-          </label>
-        </div>
-
-        <div class="input-row">
-          <label class="input-group">
-            <span>Lot Multiplier</span>
-            <input
-              v-model.number="lotMultiplier"
-              type="number"
-              min="1"
-              step="1"
-            >
-            <span class="help-text">Units per lot — e.g. 1 (GOLDPETAL), 10 (CRUDEOIL Mini)</span>
-          </label>
-          <label class="input-group">
-            <span>Entry price (₹) <span class="optional-tag">optional</span></span>
-            <input
-              v-model.number="entryPrice"
-              type="number"
-              min="0"
-              step="0.01"
-              placeholder="for capital deployed"
-            >
-          </label>
-        </div>
-      </div>
-
-      <!-- Final Output Section -->
-      <div class="card result-card full-width">
-        <h3 class="card-title">
-          Final Position Size
-        </h3>
-
-        <div class="result-highlight">
-          <div class="big-lots num">
-            {{ finalLots }} <span class="unit">lots</span>
+    <div class="calc-layout">
+      <form class="inputs surface-card" @submit.prevent>
+        <fieldset>
+          <legend>Account</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Capital (₹)</span>
+              <input
+                v-model.number="capital"
+                type="number"
+                min="0"
+                step="1000"
+                inputmode="decimal"
+              >
+            </label>
+            <label class="field">
+              <span>Risk per trade (%)</span>
+              <input
+                v-model.number="baseRisk"
+                type="number"
+                min="0.1"
+                step="0.1"
+                inputmode="decimal"
+              >
+              <small>Most traders use 0.5–2%.</small>
+            </label>
           </div>
-          <div class="result-details">
-            <p><strong>Actual Risk:</strong> {{ inr(actualRisk) }} ({{ actualRiskPct.toFixed(2) }}%)</p>
-            <p><strong>Lot Multiplier:</strong> ×{{ lotMultiplier }} units/lot</p>
-            <p v-if="capitalDeployed !== null">
-              <strong>Capital Deployed:</strong> {{ inr(capitalDeployed) }}
+        </fieldset>
+
+        <fieldset>
+          <legend>Instrument</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Entry price (₹) <em>optional</em></span>
+              <input
+                v-model.number="entryPrice"
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="e.g. 2450"
+              >
+            </label>
+            <label class="field">
+              <span>Units per lot</span>
+              <input
+                v-model.number="lotMultiplier"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+              >
+              <small>1 for GOLDPETAL, 10 for CRUDEOIL Mini.</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Stop</legend>
+          <div class="field-row field-row--stop">
+            <label class="field">
+              <span>ATR (₹)</span>
+              <input
+                v-model.number="atr"
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+              >
+              <small>Average true range of the instrument.</small>
+            </label>
+            <div class="field">
+              <span id="stop-label">Stop distance (× ATR)</span>
+              <div class="stop-picker" role="group" aria-labelledby="stop-label">
+                <button
+                  v-for="preset in STOP_PRESETS"
+                  :key="preset"
+                  type="button"
+                  class="preset"
+                  :class="{ active: atrMultiplier === preset }"
+                  :aria-pressed="atrMultiplier === preset"
+                  @click="atrMultiplier = preset"
+                >
+                  {{ preset }}×
+                </button>
+                <input
+                  v-model.number="atrMultiplier"
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  inputmode="decimal"
+                  aria-label="Custom stop distance in ATRs"
+                  class="preset-input"
+                >
+              </div>
+              <small>= {{ paise(stopDistance) }} per unit</small>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="result surface-card" aria-live="polite" aria-labelledby="result-title">
+        <h2 id="result-title" class="result-label">
+          Position size
+        </h2>
+        <template v-if="finalLots > 0">
+          <p class="result-lots num">
+            {{ finalLots }} <span>lot{{ finalLots === 1 ? '' : 's' }}</span>
+          </p>
+
+          <dl class="figures">
+            <div>
+              <dt>Money at risk</dt>
+              <dd class="num">
+                {{ rupees(actualRisk) }} <span>{{ actualRiskPct.toFixed(2) }}%</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Stop distance</dt>
+              <dd class="num">
+                {{ paise(stopDistance) }} <span>{{ atrMultiplier }}× ATR</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Risk per lot</dt>
+              <dd class="num">
+                {{ paise(riskPerLot) }}
+              </dd>
+            </div>
+            <div>
+              <dt>Capital needed</dt>
+              <dd class="num">
+                {{ capitalDeployed !== null ? rupees(capitalDeployed) : '—' }}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="stop-check" :class="`zone-${stopZone}`">
+            <div class="stop-scale" aria-hidden="true">
+              <span class="stop-marker" :style="{ left: stopMarker }" />
+            </div>
+            <div class="stop-scale-labels" aria-hidden="true">
+              <span>Tight</span><span>Normal</span><span>Wide</span>
+            </div>
+            <p v-if="stopZone === 'tight'">
+              <strong>Tight stop.</strong> Under 0.5× ATR it sits inside normal noise and gets hit often. {{ tightAdvice }}
             </p>
-            <p v-else class="muted-text">Enter entry price to see capital deployed</p>
-            <RouterLink v-if="finalLots > 0" to="/trade" class="btn-primary log-link">
-              Log this trade
-            </RouterLink>
+            <p v-else-if="stopZone === 'normal'">
+              <strong>Normal stop.</strong> Some room for everyday swings.
+            </p>
+            <p v-else>
+              <strong>Wide stop.</strong> Likely to survive normal market swings.
+            </p>
           </div>
-        </div>
 
-        <div v-if="volatilityRatio > 0 && volatilityRatio < 0.5" class="scaling-alert warning">
-          <h4>Low Volatility Ratio ({{ volatilityRatio.toFixed(2) }})</h4>
-          <p>The stoploss is inside normal market noise range. Expect more frequent stop-outs before trailing stop moves.</p>
-          <div class="scaling-recommendation">
-            <span>Recommended Lot Scaling:</span>
-            <strong>{{ scaleRecommendationText }}</strong>
-            <span class="scaled-lots">→ Trade <strong>{{ scaledLots }}</strong></span>
-          </div>
-        </div>
+          <RouterLink to="/trade" class="btn-primary log-link">
+            Log this trade
+          </RouterLink>
 
-        <div v-if="volatilityRatio >= 0.5" class="scaling-alert good">
-          <h4>Robust Stoploss (Ratio: {{ volatilityRatio.toFixed(2) }})</h4>
-          <p>The stoploss has a reasonable chance of surviving normal market swings.</p>
-        </div>
-      </div>
-      <!-- Analysis Section -->
-      <div class="card analysis-card">
-        <h3 class="card-title">
-          Analysis &amp; Constraints
-        </h3>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-label">Volatility Stop</span>
-            <span class="stat-value">{{ inr(volatilityStop) }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Effective SL</span>
-            <span class="stat-value">{{ inr(effectiveSl) }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Risk per Lot</span>
-            <span class="stat-value">{{ inr(riskPerLot) }}</span>
-            <span class="stat-sub">SL × ×{{ lotMultiplier }}</span>
-          </div>
-          <div class="stat-box" :class="{'warning': volatilityRatio > 0 && volatilityRatio < 0.5, 'good': volatilityRatio >= 0.5}">
-            <span class="stat-label">Volatility Ratio</span>
-            <span class="stat-value">{{ volatilityRatio.toFixed(2) }}</span>
-          </div>
-          <div class="stat-box" :class="{'warning': suggestedRiskPct < baseRisk}">
-            <span class="stat-label">Suggested Risk %</span>
-            <span class="stat-value">{{ volatilityStop > 0 ? suggestedRiskPct.toFixed(2) + '%' : '—' }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Risk Amount</span>
-            <span class="stat-value">{{ inr(riskAmount) }}</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Lots by Risk</span>
-            <span class="stat-value">{{ volatilityStop > 0 ? lotsByRisk.toFixed(2) : '—' }}</span>
-          </div>
-        </div>
-
-        <div class="constraint-alert" :class="constraintClass">
-          <strong>Binding Constraint:</strong> {{ constraintLabel }}
-          <div class="constraint-desc">{{ constraintDescription }}</div>
-        </div>
-      </div>
+          <details class="workings">
+            <summary>How it’s worked out</summary>
+            <ol>
+              <li>Risk budget: {{ rupees(capital) }} × {{ baseRisk }}% = <strong>{{ rupees(riskAmount) }}</strong></li>
+              <li>Risk per lot: {{ paise(stopDistance) }} stop × {{ lotMultiplier }} unit{{ lotMultiplier === 1 ? '' : 's' }} = <strong>{{ paise(riskPerLot) }}</strong></li>
+              <li>{{ rupees(riskAmount) }} ÷ {{ paise(riskPerLot) }} = {{ lotsByRisk.toFixed(2) }}, rounded down to <strong>{{ finalLots }}</strong></li>
+            </ol>
+          </details>
+        </template>
+        <template v-else>
+          <p class="result-lots num result-empty">
+            —
+          </p>
+          <p class="empty-reason">
+            {{ emptyReason }}
+          </p>
+        </template>
+      </aside>
     </div>
   </div>
 </template>
 
 <style scoped>
-.calculator-container {
-  max-width: 1200px;
+.calculator {
+  max-width: 1100px;
 }
 
 .calc-header {
   margin-bottom: 20px;
 }
 
-.input-group > span {
+.calc-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .calc-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .result {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.inputs,
+.result {
+  padding: 20px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* a border-top would be cut by the legend; the inset shadow draws the divider instead */
+fieldset + fieldset {
+  margin-top: 20px;
+  padding-top: 20px;
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
+/* float takes the legend out of the fieldset border so it sits inside like a heading */
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field-row {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field-row--stop {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+@media (max-width: 560px) {
+  .field-row,
+  .field-row--stop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field > span {
   font-size: 13px;
   font-weight: 500;
   color: var(--color-text-muted);
 }
 
-.log-link {
-  margin-top: 8px;
+.field em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--color-text-subtle, var(--color-text-muted));
 }
 
-
-
-.calculator-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+.field small {
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
-@media (min-width: 1024px) {
-  .calculator-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.card {
-  background: var(--bg-ffffff);
-  border-radius: var(--radius-card);
-  padding: 1.5rem;
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-/* Instrument selector */
-.instrument-selector {
+.stop-picker {
   display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.inst-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--bd-d1d5db);
-  border-radius: var(--radius-control);
-  background: var(--bg-ffffff);
-  color: var(--fg-374151);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
+.preset {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
 }
 
-.inst-btn:hover {
-  border-color: #2563eb;
+.preset.active {
+  background: var(--color-accent-soft);
+  border-color: var(--color-focus);
   color: var(--color-accent-text);
 }
 
-.inst-btn.active {
-  border-color: #2563eb;
-  background: var(--bg-f0fdf4);
-  color: var(--fg-166534);
-}
-
-.inst-badge {
-  font-size: 0.75rem;
-  background: var(--bg-e5e7eb);
-  color: var(--fg-6b7280);
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-control);
-  font-weight: 600;
-}
-
-.inst-btn.active .inst-badge {
-  background: var(--bg-bbf7d0);
-  color: var(--fg-166534);
-}
-
-/* Multiplier info bar */
-.multiplier-info {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--bg-f0fdf4);
-  border: 1px solid var(--bd-bbf7d0);
-  border-radius: 6px;
-  padding: 0.6rem 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-  color: var(--fg-166534);
-}
-
-.multiplier-info strong {
-  font-size: 1rem;
-}
-
-/* Full-row input inside a 2-col grid */
-.input-group.full-row {
-  grid-column: 1 / -1;
-}
-
-.optional-tag {
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--color-text-subtle);
-  margin-left: 0.4rem;
-}
-
-.stat-sub {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--color-text-subtle);
-  margin-top: 0.15rem;
-}
-
-.muted-text {
-  color: var(--color-text-subtle);
-  font-size: 0.85rem;
-}
-
-.card-title {
-  font-size: 1.25rem;
-  color: var(--fg-374151);
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid var(--bd-f3f4f6);
-  padding-bottom: 0.5rem;
-}
-
-.input-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 1.25rem;
-}
-
-.input-group label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--fg-4b5563);
-  margin-bottom: 0.5rem;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--bd-d1d5db);
-  border-radius: var(--radius-control);
-  font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  box-sizing: border-box;
-}
-
-.input-group input:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-}
-
-.help-text {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--fg-6b7280);
-  margin-top: 0.25rem;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.stat-box {
-  background: var(--bg-f9fafb);
-  padding: 1rem;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--bd-e5e7eb);
-}
-
-.stat-box.warning {
-  background: var(--bg-fffbeb);
-  border-color: #f59e0b;
-}
-
-.stat-box.good {
-  background: var(--bg-f0fdf4);
-  border-color: var(--bd-86efac);
-}
-
-.stat-label {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--fg-6b7280);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.25rem;
-}
-
-.stat-value {
-  display: block;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--fg-111827);
-}
-
-.constraint-alert {
-  padding: 1rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.constraint-alert.info {
-  background: var(--bg-eff6ff);
-  color: var(--fg-1e3a8a);
-  border: 1px solid var(--bd-bfdbfe);
-}
-
-.constraint-alert.success {
-  background: var(--bg-f0fdf4);
-  color: var(--fg-166534);
-  border: 1px solid var(--bd-bbf7d0);
-}
-
-.constraint-alert.neutral {
-  background: var(--bg-f3f4f6);
-  color: var(--fg-374151);
-  border: 1px solid var(--bd-d1d5db);
-}
-
-.constraint-desc {
-  margin-top: 0.25rem;
-  font-size: 0.8rem;
-  opacity: 0.9;
-}
-
-.result-card {
+.preset-input {
+  flex: 1.3;
+  min-width: 0;
   text-align: center;
 }
 
-.result-highlight {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .result-highlight {
-    flex-direction: row;
-    justify-content: space-around;
-  }
-}
-
-.big-lots {
-  font-size: 4rem;
-  font-weight: 700;
-  color: var(--color-accent-text);
-  line-height: 1;
-}
-
-.big-lots .unit {
-  font-size: 1.5rem;
-  color: var(--fg-6b7280);
+/* ---------- Result ---------- */
+.result-label {
+  margin: 0;
+  font-size: 13px;
   font-weight: 500;
+  color: var(--color-text-muted);
 }
 
-.result-details {
-  text-align: left;
-  background: var(--bg-f8f9fa);
-  padding: 1rem 1.5rem;
-  border-radius: 6px;
-  border: 1px solid var(--bd-e5e7eb);
+.result-lots {
+  margin: 4px 0 16px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-text);
 }
 
-.result-details p {
-  margin: 0.25rem 0;
-  color: var(--fg-374151);
+.result-lots span {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
-.scaling-alert {
-  text-align: left;
-  padding: 1.25rem;
-  border-radius: 6px;
-  margin-top: 1rem;
+.result-empty {
+  color: var(--color-text-muted);
 }
 
-.scaling-alert h4 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.1rem;
+.empty-reason {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
 }
 
-.scaling-alert.warning {
-  background: var(--bg-fffbeb);
-  border: 1px solid #f59e0b;
-  color: var(--fg-92400e);
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  margin: 0 0 16px;
 }
 
-.scaling-alert.warning h4 {
-  color: var(--fg-b45309);
+.figures dt {
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
-.scaling-alert.good {
-  background: var(--bg-f0fdf4);
-  border: 1px solid var(--bd-bbf7d0);
-  color: var(--fg-166534);
+.figures dd {
+  margin: 2px 0 0;
+  font-size: 15px;
 }
 
-.scaling-alert.good h4 {
-  color: var(--fg-15803d);
+.figures dd span {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
-.scaling-recommendation {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--bd-000000-a10);
+.stop-check {
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.stop-scale {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  /* tight under 0.5× (1/6 of the 0–3× scale), normal to 1× (1/3) */
+  background: linear-gradient(
+    to right,
+    var(--color-warning) 0 16.6%,
+    var(--color-info) 16.6% 33.3%,
+    var(--color-profit) 33.3% 100%
+  );
+}
+
+.stop-marker {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-text);
+  transform: translate(-50%, -50%);
+}
+
+.stop-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.stop-check p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.stop-check strong {
+  color: var(--color-text);
+}
+
+.zone-tight strong {
+  color: var(--color-warning-text);
+}
+
+.log-link {
+  width: 100%;
+  justify-content: center;
+}
+
+.workings {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.workings summary {
+  cursor: pointer;
+  color: var(--color-accent-text);
+}
+
+.workings ol {
+  margin: 10px 0 0;
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
-.scaled-lots {
-  font-size: 1.25rem;
-  color: var(--fg-b45309);
+.workings strong {
+  color: var(--color-text);
 }
 </style>

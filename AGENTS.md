@@ -127,3 +127,7 @@ Design tokens (colours, `--font-sans` / `--font-mono`, `--radius-card` / `--radi
 ## Git
 
 Conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`). `main` deploys to GitHub Pages automatically, so keep it green.
+
+## Shared backtest data (mandatory)
+
+Market data for backtests is shared by all projects in `../backtest-data/`, next to this repo. Read `../backtest-data/README.md` before downloading or looking for price history. Save new downloads there with meaningful folder names and add a README row. Keep results, state and keys in this project, and never point a live bot at that folder.

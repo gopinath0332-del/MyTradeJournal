@@ -19,16 +19,16 @@
       <div class="modal-body">
         <!-- File Selector -->
         <div v-if="!parsedTrades.length" class="upload-section">
-          <div class="upload-box" @click="$refs.fileInput.click()">
-            <p>Click to select Zerodha orders CSV file</p>
+          <label class="upload-box">
             <input
               ref="fileInput"
+              class="upload-input"
               type="file"
               accept=".csv"
-              style="display: none"
               @change="handleFileSelect"
             >
-          </div>
+            <p>Click to select Zerodha orders CSV file</p>
+          </label>
         </div>
 
         <!-- Preview List -->
@@ -270,20 +270,32 @@ const calculateHoldingDays = (entryDate, exitDate) => {
 }
 
 const handleFileSelect = (event) => {
-  const file = event.target.files[0]
+  const input = event.target
+  const file = input.files?.[0]
   if (!file) return
 
+  input.value = ''
   const reader = new FileReader()
   reader.onload = (e) => {
-    const text = e.target.result
+    const text = e.target?.result
+    if (typeof text !== 'string') {
+      showToast('error', 'Import Failed', 'The selected file could not be read. Please try again.')
+      return
+    }
     processCSV(text)
+  }
+  reader.onerror = () => {
+    showToast('error', 'Import Failed', 'The selected file could not be read. Please try again.')
   }
   reader.readAsText(file)
 }
 
 const processCSV = (text) => {
   const lines = text.split(/\r?\n/)
-  if (lines.length < 2) return
+  if (lines.length < 2) {
+    showToast('error', 'Import Failed', 'The selected CSV is empty or has no order rows.')
+    return
+  }
 
   const orders = []
   for (let i = 1; i < lines.length; i++) {
@@ -303,6 +315,11 @@ const processCSV = (text) => {
     if (qty > 0 && status === 'COMPLETE') {
       orders.push({ time, type: type.toUpperCase(), symbol: instrument, qty, avgPrice })
     }
+  }
+
+  if (!orders.length) {
+    showToast('error', 'No Orders Found', 'No completed orders were found in this CSV.')
+    return
   }
 
   consolidateOrders(orders)
@@ -585,6 +602,7 @@ defineExpose({ open })
 }
 
 .upload-box {
+  position: relative;
   border: 2px dashed var(--bd-d1d5db);
   border-radius: var(--radius-card);
   padding: 2.5rem;
@@ -593,6 +611,20 @@ defineExpose({ open })
   transition: all 0.2s;
   width: 100%;
   max-width: 400px;
+}
+
+.upload-box:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.upload-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .upload-box:hover {

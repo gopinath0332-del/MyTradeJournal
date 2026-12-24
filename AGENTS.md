@@ -61,7 +61,7 @@ src/
 ├── composables/           # use*.ts: business logic / derived stats (12 files)
 ├── components/
 │   ├── dashboard/         # Stats grid, equity curve, monthly/weekly breakdowns, heatmap
-│   ├── trade/             # TradeForm, TradeHistory, OrderImportModal (Zerodha CSV), forms/ sections
+│   ├── trade/             # TradeForm, TradeHistory, OrderImport (Zerodha CSV page), forms/ sections
 │   ├── charts/            # Chart components (hand-rolled SVG/CSS, no chart library)
 │   ├── analytics/         # Advanced analytics (cohort, NLP, Markov, stress test, …)
 │   ├── auth/              # AuthGuard, LoginPage
@@ -75,8 +75,8 @@ firestore.rules            # Security rules: deploy changes via Firebase console
 public/mtf-securities.json # Zerodha MTF leverage data used by utils/mtfLeverageData.ts
 ```
 
-Routes: `/dashboard`, `/history`, `/statistics`, `/calendar`, `/heatmap`, `/lessons`, `/profiles`, `/profile-migration`, `/trade`, `/trade/edit/:id`, `/calculator`, `/debug`.
-Deep links: `/trade?import=kite` opens the Kite import dialog; `/statistics?view=<tab id>` opens a Statistics view (e.g. `?view=cohort`); `/history?profitability=loss` filters History.
+Routes: `/dashboard`, `/history`, `/statistics`, `/calendar`, `/heatmap`, `/lessons`, `/profiles`, `/profile-migration`, `/trade`, `/import`, `/trade/edit/:id`, `/calculator`, `/debug`.
+Deep links: `/trade?import=kite` redirects to `/import`; `/statistics?view=<tab id>` opens a Statistics view (e.g. `?view=cohort`); `/history?profitability=loss` filters History.
 
 Design tokens (colours, `--font-sans` / `--font-mono`, `--radius-card` / `--radius-control`) and shared classes (`.page-header`, `.page-title`, `.btn-primary`, `.btn-secondary`, `.num`, `.pnl-pos` / `.pnl-neg`, `.chip-mtf`, `.sr-only`) live in `src/styles/theme.css`. Use them instead of hex colours.
 
@@ -89,7 +89,7 @@ Design tokens (colours, `--font-sans` / `--font-mono`, `--radius-card` / `--radi
 | New Trade field | `src/types/index.ts` → `src/components/trade/forms/*` → `TradeForm.vue` → `tradeService.ts` (and handle older trades without the field) |
 | Firestore query | `src/firebase/*Service.ts` only, never inside components |
 | Profile behaviour | `stores/profiles.ts`, `firebase/profileService.ts`, `utils/profileMigration.ts` |
-| Broker CSV import | `components/trade/OrderImportModal.vue` |
+| Broker CSV import | `components/trade/OrderImport.vue` |
 
 ## Rules
 

@@ -7,6 +7,7 @@ const StatisticsView = () => import('../components/StatisticsView.vue')
 const CalendarView = () => import('../components/CalendarView.vue')
 const HeatmapView = () => import('../components/HeatmapView.vue')
 const TradeForm = () => import('../components/trade/TradeForm.vue')
+const OrderImport = () => import('../components/trade/OrderImport.vue')
 const LessonsLibrary = () => import('../components/LessonsLibrary.vue')
 const ProfileManager = () => import('../components/ProfileManager.vue')
 const ProfileMigrationTool = () => import('../components/ProfileMigrationTool.vue')
@@ -94,8 +95,18 @@ const routes = [
     path: '/trade',
     name: 'LogTrade',
     component: TradeForm,
+    // Old import links and bookmarks
+    beforeEnter: (to) => to.query.import === 'kite' ? { path: '/import' } : true,
     meta: {
       title: 'Log Trade'
+    }
+  },
+  {
+    path: '/import',
+    name: 'OrderImport',
+    component: OrderImport,
+    meta: {
+      title: 'Import from Kite'
     }
   },
   {

@@ -1,156 +1,153 @@
 <template>
-  <div v-if="isOpen" class="modal-overlay" @click.self="close">
-    <div
-      class="modal-content"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="import-title"
-    >
-      <div class="modal-header">
-        <div>
-          <h3 id="import-title">Import from Kite</h3>
-          <p class="step-label">
-            {{ parsedTrades.length ? 'Step 2 of 2 · Check trades and pick strategies' : 'Step 1 of 2 · Choose your Zerodha orders CSV' }}
-          </p>
-        </div>
-        <button class="close-btn" aria-label="Close" @click="close">&times;</button>
+  <div class="order-import">
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Import from Kite</h1>
+        <p>{{ parsedTrades.length ? 'Step 2 of 2 · Check trades and pick strategies' : 'Step 1 of 2 · Choose your Zerodha orders CSV' }}</p>
       </div>
-
-      <div class="modal-body">
-        <!-- File Selector -->
-        <div v-if="!parsedTrades.length" class="upload-section">
-          <label class="upload-box">
-            <input
-              ref="fileInput"
-              class="upload-input"
-              type="file"
-              accept=".csv"
-              @change="handleFileSelect"
-            >
-            <p>Click to select Zerodha orders CSV file</p>
-          </label>
-        </div>
-
-        <!-- Preview List -->
-        <div v-else class="preview-section">
-          <div class="import-summary">
-            <div class="summary-card">
-              <span class="label">Total Trades</span>
-              <span class="value">{{ parsedTrades.length }}</span>
-            </div>
-            <div class="summary-card">
-              <span class="label">Buy Orders</span>
-              <span class="value">{{ stats.buyCount }}</span>
-            </div>
-            <div class="summary-card">
-              <span class="label">Sell Orders</span>
-              <span class="value">{{ stats.sellCount }}</span>
-            </div>
-            <div class="summary-card primary">
-              <span class="label">Total Capital Invested</span>
-              <span class="value">{{ formatCurrency(stats.totalCapital, currencySymbol) }}</span>
-            </div>
-          </div>
-
-          <!-- Global Settings -->
-          <div class="global-settings">
-            <div class="form-group">
-              <label for="global-strategy">Strategy for all trades</label>
-              <select id="global-strategy" v-model="defaultStrategy" @change="applyStrategyToAll">
-                <option value="" disabled>Pick a strategy</option>
-                <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="global-funding">Set Funding Type for All Trades</label>
-              <select id="global-funding" v-model="defaultFundingType" @change="applyFundingTypeToAll">
-                <option value="CASH">Cash</option>
-                <option value="MTF">MTF (Margin Trade Funding)</option>
-                <option value="MARGIN">Margin</option>
-                <option value="MARGIN_PLUS">Margin+</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>Instrument</th>
-                  <th>Type</th>
-                  <th>Qty</th>
-                  <th>Entry Price</th>
-                  <th>Exit Price</th>
-                  <th>Capital</th>
-                  <th>Strategy</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(trade, index) in parsedTrades" :key="index">
-                  <td>
-                    <div class="symbol-info">
-                      <div class="symbol-header">
-                        <strong>{{ trade.symbol }}</strong>
-                        <span v-if="trade.isClosure" class="closure-badge">{{ trade.isPartial ? 'PARTIAL EXIT' : 'CLOSURE' }}</span>
-                      </div>
-                      <span class="trade-date">{{ trade.entryDate }}</span>
-                    </div>
-                  </td>
-                  <td>
-                    <span class="type-badge" :class="trade.type.toLowerCase()">
-                      {{ trade.type }}
-                    </span>
-                  </td>
-                  <td>{{ trade.lots }}</td>
-                  <td>{{ currencySymbol }}{{ trade.entryPrice }}</td>
-                  <td>{{ (trade.exitPrice || trade.partialSellPrice) ? currencySymbol + (trade.exitPrice || trade.partialSellPrice) : '-' }}</td>
-                  <td>{{ formatCurrency(trade.capitalUsed, currencySymbol) }}</td>
-                  <td>
-                    <select
-                      v-model="trade.strategy"
-                      class="row-strategy"
-                      :class="{ missing: !trade.strategy }"
-                      :aria-label="`Strategy for ${trade.symbol}`"
-                    >
-                      <option value="" disabled>Pick…</option>
-                      <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
-                    </select>
-                  </td>
-                  <td>
-                    <div class="row-actions">
-                      <button class="btn-edit" @click="editTrade(trade, index)">Edit</button>
-                      <button class="btn-remove" @click="removeTrade(index)">&times;</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <p v-if="missingStrategyCount" class="footer-hint" role="status">
-          {{ missingStrategyCount }} trade{{ missingStrategyCount === 1 ? '' : 's' }} still need{{ missingStrategyCount === 1 ? 's' : '' }} a strategy
-        </p>
-        <button class="btn-secondary" @click="close">Cancel</button>
-        <button v-if="parsedTrades.length" class="btn-secondary danger" @click="clear">Clear All</button>
+      <template v-if="parsedTrades.length">
+        <button type="button" class="btn-secondary danger" @click="clear">Clear All</button>
         <button
-          v-if="parsedTrades.length"
+          type="button"
           class="btn-primary"
           :disabled="isSaving || missingStrategyCount > 0"
           @click="saveAllTrades"
         >
-          {{ isSaving ? 'Saving...' : 'Save All Trades' }}
+          Save All Trades
         </button>
+      </template>
+    </header>
+    <p v-if="missingStrategyCount" class="strategy-hint" role="status">
+      {{ missingStrategyCount }} trade{{ missingStrategyCount === 1 ? '' : 's' }} still need{{ missingStrategyCount === 1 ? 's' : '' }} a strategy
+    </p>
+
+    <!-- File Selector -->
+    <div v-if="!parsedTrades.length" class="upload-section">
+      <label class="upload-box">
+        <input
+          class="upload-input"
+          type="file"
+          accept=".csv"
+          :disabled="isReading"
+          @change="handleFileSelect"
+        >
+        <p>{{ isReading ? 'Reading orders…' : 'Click to select Zerodha orders CSV file' }}</p>
+      </label>
+    </div>
+
+    <!-- Preview List -->
+    <div v-else class="preview-section">
+      <div class="import-summary">
+        <div class="summary-card">
+          <span class="label">Total Trades</span>
+          <span class="value">{{ parsedTrades.length }}</span>
+        </div>
+        <div class="summary-card">
+          <span class="label">Buy Orders</span>
+          <span class="value">{{ stats.buyCount }}</span>
+        </div>
+        <div class="summary-card">
+          <span class="label">Sell Orders</span>
+          <span class="value">{{ stats.sellCount }}</span>
+        </div>
+        <div class="summary-card primary">
+          <span class="label">Total Capital Invested</span>
+          <span class="value">{{ formatCurrency(stats.totalCapital, currencySymbol) }}</span>
+        </div>
+      </div>
+
+      <!-- Global Settings -->
+      <div class="global-settings">
+        <div class="form-group">
+          <label for="global-strategy">Strategy for all trades</label>
+          <select id="global-strategy" v-model="defaultStrategy" @change="applyStrategyToAll">
+            <option value="" disabled>Pick a strategy</option>
+            <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="global-funding">Set Funding Type for All Trades</label>
+          <select id="global-funding" v-model="defaultFundingType" @change="applyFundingTypeToAll">
+            <option value="CASH">Cash</option>
+            <option value="MTF">MTF (Margin Trade Funding)</option>
+            <option value="MARGIN">Margin</option>
+            <option value="MARGIN_PLUS">Margin+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th>Type</th>
+              <th>Qty</th>
+              <th>Entry Price</th>
+              <th>Exit Price</th>
+              <th>Capital</th>
+              <th>Strategy</th>
+              <th class="col-action">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(trade, index) in parsedTrades" :key="index">
+              <td>
+                <div class="symbol-info">
+                  <div class="symbol-header">
+                    <strong>{{ trade.symbol }}</strong>
+                    <span v-if="trade.isClosure" class="closure-badge">{{ trade.isPartial ? 'PARTIAL EXIT' : 'CLOSURE' }}</span>
+                  </div>
+                  <span class="trade-date">{{ trade.entryDate }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="type-badge" :class="trade.type.toLowerCase()">
+                  {{ trade.type }}
+                </span>
+              </td>
+              <td>{{ trade.lots }}</td>
+              <td>{{ formatCurrency(trade.entryPrice, currencySymbol) }}</td>
+              <td>{{ formatCurrency(trade.exitPrice || trade.partialSellPrice || null, currencySymbol) || '-' }}</td>
+              <td>{{ formatCurrency(trade.capitalUsed, currencySymbol) }}</td>
+              <td>
+                <select
+                  v-model="trade.strategy"
+                  class="row-strategy"
+                  :class="{ missing: !trade.strategy }"
+                  :aria-label="`Strategy for ${trade.symbol}`"
+                >
+                  <option value="" disabled>Pick…</option>
+                  <option v-for="s in STRATEGIES" :key="s" :value="s">{{ s }}</option>
+                </select>
+              </td>
+              <td class="col-action">
+                <button
+                  type="button"
+                  class="btn-remove"
+                  :aria-label="`Remove ${trade.symbol} from import`"
+                  @click="removeTrade(index)"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
+
+    <Teleport to="body">
+      <div v-if="isSaving" class="saving-overlay" role="status">
+        <LoadingSpinner message="Saving trades..." />
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, inject } from 'vue'
+import { ref, computed, inject, watch } from 'vue'
+import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import { useProfiles } from '@/composables/useProfiles'
 import { formatCurrency } from '@/components/trade/TradeHistory/tradeHistoryUtils'
 import { tradeService } from '../../firebase/tradeService'
@@ -159,11 +156,10 @@ import { loadMTFData, getLeverageBySymbol } from '@/utils/mtfLeverageData'
 import { formatToISODate } from '@/utils/dateUtils'
 import { STRATEGIES } from '@/constants/strategies'
 import { calcPnL, isOpenTrade } from '@/utils/tradeCalc'
-import { useEscapeKey } from '@/composables/useEscapeKey'
+import LoadingSpinner from '../ui/LoadingSpinner.vue'
 
-const isOpen = ref(false)
-// Not while saving: closing mid-save would hide which rows are left
-useEscapeKey(() => isOpen.value && !isSaving.value, () => close())
+const router = useRouter()
+const isReading = ref(false)
 const isSaving = ref(false)
 const parsedTrades = ref([])
 const openPositions = ref([])
@@ -174,10 +170,7 @@ const defaultStrategy = ref('')
 const defaultFundingType = ref('CASH')
 const { currencySymbol, activeProfile, updateProfile } = useProfiles()
 
-const startEditingTrade = inject('startEditingTrade')
 const showToast = inject('showToast')
-const refreshDashboard = inject('refreshDashboard')
-
 
 const stats = computed(() => {
   return parsedTrades.value.reduce((acc, trade) => {
@@ -190,28 +183,19 @@ const stats = computed(() => {
 
 const missingStrategyCount = computed(() => parsedTrades.value.filter(t => !t.strategy).length)
 
-const open = async() => {
-  isOpen.value = true
-  await Promise.all([
-    fetchOpenPositions(),
-    loadMTFData()
-  ])
-}
+// Each trade is saved to the profile active at that moment, so nothing else may be used mid-save
+watch(isSaving, (saving) => {
+  document.getElementById('app').inert = saving
+})
 
-const fetchOpenPositions = async() => {
-  try {
-    existingTrades.value = await tradeService.getAllTrades()
-    openPositions.value = existingTrades.value.filter(isOpenTrade)
-  } catch (err) {
-    logger.error('Failed to fetch open positions', 'OrderImport', err)
-  }
-}
+onBeforeRouteLeave(() => {
+  if (isSaving.value) return false
+  return !parsedTrades.value.length || confirm(`Leave without saving? ${parsedTrades.value.length} imported trade(s) will be lost.`)
+})
 
-const close = () => {
-  isOpen.value = false
-  if (!parsedTrades.value.length) {
-    clear()
-  }
+const loadExistingTrades = async() => {
+  existingTrades.value = await tradeService.getAllTrades()
+  openPositions.value = existingTrades.value.filter(isOpenTrade)
 }
 
 const clear = () => {
@@ -275,16 +259,22 @@ const handleFileSelect = (event) => {
   if (!file) return
 
   input.value = ''
+  isReading.value = true
   const reader = new FileReader()
-  reader.onload = (e) => {
-    const text = e.target?.result
-    if (typeof text !== 'string') {
-      showToast('error', 'Import Failed', 'The selected file could not be read. Please try again.')
-      return
+  reader.onload = async(e) => {
+    try {
+      // Needed first: without them duplicates get in and sells are dropped
+      await Promise.all([loadExistingTrades(), loadMTFData()])
+      processCSV(e.target.result)
+    } catch (err) {
+      logger.error('Failed to read orders', 'OrderImport', err)
+      showToast('error', 'Import Failed', 'The orders could not be checked against your existing trades. Check your connection and the file, then try again.')
+    } finally {
+      isReading.value = false
     }
-    processCSV(text)
   }
   reader.onerror = () => {
+    isReading.value = false
     showToast('error', 'Import Failed', 'The selected file could not be read. Please try again.')
   }
   reader.readAsText(file)
@@ -523,8 +513,8 @@ const saveAllTrades = async() => {
     }
 
     showToast('success', 'Import Successful', `Successfully processed ${savedCount} trades.`)
-    refreshDashboard()
-    close()
+    isSaving.value = false // the leave guard blocks navigation while saving
+    router.push({ name: 'TradeHistory' })
   } catch (error) {
     logger.error('Error in bulk save', 'OrderImport', error)
     showToast('error', 'Import Failed', `Saved ${savedCount} trades. The ${parsedTrades.value.length} unsaved trade(s) are still listed; press Save to retry.`)
@@ -533,70 +523,30 @@ const saveAllTrades = async() => {
   }
 }
 
-const editTrade = (trade, _index) => {
-  startEditingTrade(trade)
-}
-
 const removeTrade = (index) => {
   parsedTrades.value.splice(index, 1)
 }
-
-defineExpose({ open })
 </script>
 
 <style scoped>
-.modal-overlay {
+.order-import {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.saving-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2000;
-  padding: 1rem;
-}
-
-.modal-content {
-  background: var(--bg-ffffff);
-  border-radius: var(--radius-card);
-  width: 100%;
-  max-width: 900px;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
-.modal-header {
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--bd-e5e7eb);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-header h3 {
-  margin: 0;
-  font-size: 1.25rem;
-  color: var(--fg-111827);
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--color-text-subtle);
-  cursor: pointer;
-}
-
-.modal-body {
-  padding: 1.5rem;
-  overflow-y: auto;
-  flex: 1;
+  background: color-mix(in srgb, var(--color-bg) 80%, transparent);
 }
 
 .upload-section {
-  padding: 3rem;
+  padding: 3rem 0;
   display: flex;
   justify-content: center;
 }
@@ -630,12 +580,6 @@ defineExpose({ open })
 .upload-box:hover {
   border-color: #3b82f6;
   background: var(--bg-f0f9ff);
-}
-
-.upload-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  display: block;
 }
 
 .import-summary {
@@ -711,7 +655,8 @@ defineExpose({ open })
 .table-container {
   border: 1px solid var(--bd-e5e7eb);
   border-radius: var(--radius-control);
-  overflow: hidden;
+  background: var(--color-surface);
+  overflow-x: auto;
 }
 
 table {
@@ -772,51 +717,31 @@ td {
 .type-badge.buy { background: var(--bg-dcfce7); color: var(--fg-166534); }
 .type-badge.sell { background: var(--bg-fee2e2); color: var(--fg-991b1b); }
 
-.row-actions {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+/* Stays in view while the table scrolls sideways */
+.col-action {
+  position: sticky;
+  right: 0;
 }
 
-.btn-edit {
-  background: var(--bg-f3f4f6);
-  color: var(--fg-374151);
-  border: 1px solid var(--bd-d1d5db);
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-control);
-  font-size: 0.75rem;
-  cursor: pointer;
+td.col-action {
+  background: var(--color-surface);
 }
 
 .btn-remove {
+  min-height: 36px;
+  padding: 0 12px;
   background: none;
-  border: none;
+  border: 1px solid var(--bd-fecaca);
+  border-radius: var(--radius-control);
   color: var(--color-loss-text);
-  font-size: 1.25rem;
+  font-size: 13px;
   cursor: pointer;
-  padding: 0 0.5rem;
 }
 
-.modal-footer {
-  padding: 1.5rem;
-  border-top: 1px solid var(--color-border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1rem;
-}
-
-.footer-hint {
-  margin: 0 auto 0 0;
+.strategy-hint {
+  margin: 0;
   font-size: 13px;
   color: var(--color-warning-text);
-}
-
-.step-label {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--color-text-muted);
 }
 
 .row-strategy {
@@ -829,38 +754,13 @@ td {
   border-color: var(--color-warning);
 }
 
-.btn-secondary {
-  padding: 0.6rem 1.2rem;
-  border: 1px solid var(--bd-d1d5db);
-  background: var(--bg-ffffff);
-  border-radius: var(--radius-control);
-  cursor: pointer;
-  font-weight: 500;
-}
-
 .btn-secondary.danger {
   color: var(--color-loss-text);
   border-color: var(--bd-fecaca);
-}
-
-.btn-primary {
-  padding: 0.6rem 1.2rem;
-  background: var(--color-accent);
-  color: white;
-  border: none;
-  border-radius: var(--radius-control);
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.2s;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--color-accent);
 }
 
 .btn-primary:disabled {
   background: #94a3b8;
   cursor: not-allowed;
 }
-
 </style>

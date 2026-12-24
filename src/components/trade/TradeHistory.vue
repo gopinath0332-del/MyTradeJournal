@@ -5,7 +5,7 @@
         <h1>Trade history</h1>
         <p>Every trade in this profile. Open a row for its full breakdown.</p>
       </div>
-      <RouterLink to="/trade?import=kite" class="btn-secondary">
+      <RouterLink to="/import" class="btn-secondary">
         <svg
           viewBox="0 0 24 24"
           fill="none"

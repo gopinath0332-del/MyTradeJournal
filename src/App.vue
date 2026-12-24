@@ -60,7 +60,7 @@ const navGroups: NavGroup[] = [
   ] },
   { title: 'Trades', items: [
     { to: '/history', label: 'History', icon: ICON.history },
-    { to: '/trade?import=kite', label: 'Import from Kite', icon: ICON.import }
+    { to: '/import', label: 'Import from Kite', icon: ICON.import }
   ] },
   { title: 'Grow', items: [
     { to: '/lessons', label: 'Lessons', icon: ICON.lessons },
@@ -253,8 +253,8 @@ provide('navigateTo', navigateTo)
                 <RouterLink
                   :to="item.to"
                   class="nav-link"
-                  :active-class="item.to.includes('?') ? '' : 'active'"
-                  :exact-active-class="item.to.includes('?') ? '' : 'active'"
+                  active-class="active"
+                  exact-active-class="active"
                   :title="isSidebarCollapsed ? item.label : undefined"
                   @click="isMobileMenuOpen = false"
                 >

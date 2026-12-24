@@ -6,12 +6,7 @@
         <h1>{{ trade.id ? 'Edit trade' : 'Log trade' }}</h1>
         <p>{{ trade.id ? 'Change any field; P&L updates as you type.' : 'Fill in what you know. P&L updates as you type.' }}</p>
       </div>
-      <button
-        v-if="!trade.id"
-        type="button"
-        class="btn-secondary"
-        @click="importModal.open()"
-      >
+      <RouterLink v-if="!trade.id" to="/import" class="btn-secondary">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -21,11 +16,8 @@
           aria-hidden="true"
         ><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
         Import from Kite
-      </button>
+      </RouterLink>
     </header>
-
-    <!-- Order Import Modal -->
-    <OrderImportModal ref="importModal" />
 
     <!-- Loading overlay for form submission -->
     <div v-if="isSubmitting" class="form-loading-overlay">
@@ -123,7 +115,7 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, watch, onMounted, nextTick } from 'vue'
+import { ref, computed, inject, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { tradeService } from '../../firebase/tradeService'
 import { logger } from '../../utils/logger'
@@ -141,10 +133,6 @@ import TradeMetadata from './forms/TradeMetadata.vue'
 import TradeActions from './forms/TradeActions.vue'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import FailureModeSelector from './FailureModeSelector.vue'
-import OrderImportModal from './OrderImportModal.vue'
-
-// Refs
-const importModal = ref(null)
 
 // Router setup
 const router = useRouter()
@@ -248,15 +236,6 @@ const breakdown = computed(() => {
   const interest = trade.value.fundingType === 'MTF' ? num(trade.value.interestPaid) : 0
   return { charges, funding, interest, gross: num(pnl.value.amount) + charges + interest - funding }
 })
-
-// Sidebar "Import from Kite" links here with ?import=kite
-const openImportFromQuery = async() => {
-  if (route.query.import !== 'kite' || trade.value.id) return
-  await nextTick()
-  importModal.value?.open()
-  router.replace({ query: { ...route.query, import: undefined } })
-}
-watch(() => route.query.import, openImportFromQuery)
 
 const updateReturnFromPnL = () => {
   const pnlAmount = parseFloat((pnl.value.amount || 0).toString())
@@ -520,7 +499,6 @@ onMounted(async() => {
   } else {
     // For new trades, ensure we have today's date
     startNewTrade()
-    openImportFromQuery()
   }
 })
 </script>
